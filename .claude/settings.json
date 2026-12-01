@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(flutter analyze:*)",
+      "Bash(flutter test:*)",
+      "Bash(flutter pub get:*)",
+      "Bash(flutter pub add:*)",
+      "Bash(flutter pub remove:*)",
+      "Bash(flutter pub outdated:*)",
+      "Bash(flutter pub deps:*)",
+      "Bash(flutter gen-l10n:*)",
+      "Bash(flutter doctor:*)",
+      "Bash(flutter devices:*)",
+      "Bash(flutter build:*)",
+      "Bash(flutter run:*)",
+      "Bash(flutter clean:*)",
+      "Bash(flutter --version:*)",
+      "Bash(dart format:*)",
+      "Bash(dart analyze:*)",
+      "Bash(dart fix --dry-run:*)",
+      "Bash(dart run build_runner:*)",
+      "Bash(dart run .claude/scripts/:*)",
+      "Bash(bash .claude/scripts/:*)",
+      "Bash(pwsh .claude/scripts/:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .claude/scripts/:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git shortlog:*)",
+      "Bash(git branch:*)",
+      "Bash(git switch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(npm --prefix functions run:*)",
+      "Bash(npm --prefix functions install:*)",
+      "Bash(npm --prefix functions test:*)",
+      "Bash(firebase emulators:*)",
+      "PowerShell(flutter analyze:*)",
+      "PowerShell(flutter test:*)",
+      "PowerShell(flutter pub get:*)",
+      "PowerShell(flutter gen-l10n:*)",
+      "PowerShell(dart format:*)",
+      "PowerShell(dart run build_runner:*)",
+      "PowerShell(dart run .claude/scripts/:*)",
+      "PowerShell(powershell -ExecutionPolicy Bypass -File .claude/scripts/:*)",
+      "PowerShell(git status:*)",
+      "PowerShell(git diff:*)",
+      "PowerShell(git log:*)"
+    ],
+    "ask": [
+      "Bash(firebase deploy:*)",
+      "Bash(firebase functions:secrets:*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(gh pr:*)",
+      "PowerShell(firebase deploy:*)",
+      "PowerShell(git push:*)"
+    ],
+    "deny": [
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Read(./env/prod.json)",
+      "Read(./env/dev.json)",
+      "Read(./**/key.properties)",
+      "Read(./**/*.jks)",
+      "Read(./**/*.keystore)",
+      "Read(./functions/.secret.local)",
+      "Read(./functions/.runtimeconfig.json)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-dart.mjs\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+// ===== lib/features/spot/domain/entities/spot.dart =====
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'spot.freezed.dart';
+
+@freezed
+abstract class Spot with _$Spot {
+  const factory Spot({
+    required String id,
+    required String authorId,
+    required String title,
+    required String description,
+    required SpotCategory category,
+    required double lat,
+    required double lng,
+    required String address,
+    @Default(<String>[]) List<String> photoUrls,
+    @Default(<String>[]) List<String> tags,
+    @Default(0) double ratingAvg,
+    @Default(0) int ratingCount,
+    @Default(0) int likesCount,
+    required DateTime createdAt,
+    @Default(false) bool isPendingSync, // créé hors ligne, pas encore sur le serveur
+  }) = _Spot;
+}
+
+enum SpotCategory { cafe, viewpoint, streetArt, restaurant, park, other }
+
+// ===== lib/features/spot/domain/repositories/spot_repository.dart =====
+abstract interface class SpotRepository {
+  /// Stream issu de la base locale (source de vérité), rafraîchi depuis Firestore.
+  Stream<List<Spot>> watchFeed({int limit = 20});
+  Stream<Spot?> watchSpot(String id);
+  Future<Result<List<Spot>>> getNearby({required double lat, required double lng, required double radiusKm});
+  Future<Result<Spot>> create(SpotDraft draft);
+  Future<Result<void>> delete(String id);
+}
+
+// ===== lib/features/spot/domain/usecases/create_spot.dart =====
+class CreateSpot {
+  const CreateSpot(this._repository);
+  final SpotRepository _repository;
+
+  Future<Result<Spot>> call(SpotDraft draft) async {
+    final title = draft.title.trim();
+    if (title.length < 3 || title.length > 80) {
+      return const Err(ValidationFailure('title-length', field: 'title'));
+    }
+    if (draft.localPhotoPaths.isEmpty) {
+      return const Err(ValidationFailure('photo-required', field: 'photo'));
+    }
+    return _repository.create(draft.copyWith(title: title));
+  }
+}

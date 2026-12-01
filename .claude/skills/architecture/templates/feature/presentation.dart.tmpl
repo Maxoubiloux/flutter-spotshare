@@ -1,0 +1,82 @@
+// ===== lib/features/spot/presentation/spot_providers.dart (câblage DI) =====
+final spotRepositoryProvider = Provider<SpotRepository>((ref) => SpotRepositoryImpl(
+      remote: SpotRemoteDataSource(ref.watch(firestoreProvider)),
+      local: ref.watch(appDatabaseProvider).spotDao,
+      outbox: ref.watch(appDatabaseProvider).outboxDao,
+      connectivity: ref.watch(connectivityServiceProvider),
+    ));
+final createSpotProvider = Provider((ref) => CreateSpot(ref.watch(spotRepositoryProvider)));
+
+final feedProvider = StreamProvider.autoDispose<List<Spot>>(
+  (ref) => ref.watch(spotRepositoryProvider).watchFeed(),
+);
+
+final spotProvider = StreamProvider.autoDispose.family<Spot?, String>(
+  (ref, id) => ref.watch(spotRepositoryProvider).watchSpot(id),
+);
+
+// ===== lib/features/spot/presentation/controllers/spot_detail_controller.dart =====
+class SpotDetailController extends AsyncNotifier<SpotDetailState> { ... }
+
+// ===== lib/features/spot/presentation/pages/spot_detail_page.dart =====
+class SpotDetailPage extends ConsumerWidget {
+  const SpotDetailPage({super.key, required this.spotId});
+  final String spotId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final spot = ref.watch(spotProvider(spotId));
+    return Scaffold(
+      body: SafeArea(
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 250),
+          child: switch (spot) {
+            AsyncData(value: final s?) => SpotDetailView(key: ValueKey(s.id), spot: s),
+            AsyncData() => const AppEmptyState(key: ValueKey('empty')),
+            AsyncError(:final error) => AppErrorView(
+                key: const ValueKey('error'),
+                error: error,
+                onRetry: () => ref.invalidate(spotProvider(spotId)),
+              ),
+            _ => const AppLoader(key: ValueKey('loading')),
+          },
+        ),
+      ),
+    );
+  }
+}
+
+// SpotDetailView : StatelessWidget qui compose SpotGallery, SpotHeader, SpotTags,
+// SpotActionsBar (likes isolés dans leur propre Consumer), SpotReviewsList.
+
+// ===== test/features/spot/domain/usecases/create_spot_test.dart =====
+class MockSpotRepository extends Mock implements SpotRepository {}
+
+void main() {
+  late MockSpotRepository repo;
+  late CreateSpot createSpot;
+
+  setUpAll(() => registerFallbackValue(SpotDraft.empty()));
+  setUp(() {
+    repo = MockSpotRepository();
+    createSpot = CreateSpot(repo);
+  });
+
+  test('rejects a title shorter than 3 chars without calling the repository', () async {
+    // Arrange
+    final draft = SpotDraft.empty().copyWith(title: 'ab', localPhotoPaths: ['a.jpg']);
+    // Act
+    final result = await createSpot(draft);
+    // Assert
+    expect(result, isA<Err<Spot>>());
+    verifyNever(() => repo.create(any()));
+  });
+
+  test('delegates a valid draft to the repository', () async {
+    final draft = SpotDraft.empty().copyWith(title: 'Café Lomi', localPhotoPaths: ['a.jpg']);
+    when(() => repo.create(any())).thenAnswer((_) async => Success(fakeSpot));
+    final result = await createSpot(draft);
+    expect(result, isA<Success<Spot>>());
+    verify(() => repo.create(any())).called(1);
+  });
+}
