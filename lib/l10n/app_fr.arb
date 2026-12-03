@@ -1,0 +1,7 @@
+{
+  "@@locale": "fr",
+  "appTitle": "SpotShare",
+  "@appTitle": {
+    "description": "Application name, shown in the task switcher."
+  }
+}
