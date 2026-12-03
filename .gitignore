@@ -46,3 +46,18 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# SpotShare: environments and secrets (never committed)
+env/*.json
+!env/*.example.json
+coverage/
+**/key.properties
+*.jks
+*.keystore
+ios/Flutter/Secrets.xcconfig
+functions/.secret.local
+functions/lib/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+emulator-data/

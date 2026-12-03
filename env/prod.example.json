@@ -1,0 +1,6 @@
+{
+  "USE_EMULATORS": false,
+  "FUNCTIONS_REGION": "europe-west1",
+  "EMULATOR_HOST": "10.0.2.2",
+  "DEEP_LINK_HOST": "spotshare.web.app"
+}
