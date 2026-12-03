@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- Helpers shared by every collection (used by the next tickets) ----
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    // True when the client does not try to change `field` on update.
+    function unchanged(field) {
+      return !(field in request.resource.data) || request.resource.data[field] == resource.data[field];
+    }
+    function validString(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+
+    // ---- Collection blocks are added by later tickets above this line ----
+
+    // Deny-all by default: anything not explicitly allowed is refused.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

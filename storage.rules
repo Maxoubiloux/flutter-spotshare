@@ -1,0 +1,14 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ---- Helpers shared by every path (used by the next tickets) ----
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // ---- Path blocks are added by later tickets above this line ----
+
+    // Deny-all by default: anything not explicitly allowed is refused.
+    match /{all=**} { allow read, write: if false; }
+  }
+}
