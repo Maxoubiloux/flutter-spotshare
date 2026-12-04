@@ -7,6 +7,7 @@ import 'package:spotshare/core/router/placeholder_page.dart';
 import 'package:spotshare/core/router/router_refresh.dart';
 import 'package:spotshare/core/router/routes.dart';
 import 'package:spotshare/features/auth/presentation/auth_providers.dart';
+import 'package:spotshare/features/auth/presentation/pages/login_page.dart';
 
 /// The application router.
 ///
@@ -36,7 +37,7 @@ GoRouterWidgetBuilder _placeholder(String title) =>
 
 final _routes = <RouteBase>[
   // Public routes (F10).
-  GoRoute(path: Routes.login, builder: _placeholder(Routes.login)),
+  GoRoute(path: Routes.login, builder: (context, state) => const LoginPage()),
   GoRoute(path: Routes.register, builder: _placeholder(Routes.register)),
   GoRoute(
     path: Routes.forgotPassword,
