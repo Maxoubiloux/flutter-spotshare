@@ -187,6 +187,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Profil'**
   String get navProfile;
+
+  /// Tooltip of the floating button that opens the spot creation form.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un spot'**
+  String get shellCreateSpot;
+
+  /// Body of a temporary page whose screen is not built yet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt disponible'**
+  String get placeholderComingSoon;
 }
 
 class _AppLocalizationsDelegate

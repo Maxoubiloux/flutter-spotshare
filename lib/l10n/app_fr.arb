@@ -59,5 +59,13 @@
   "navProfile": "Profil",
   "@navProfile": {
     "description": "Navigation destination: the user profile."
+  },
+  "shellCreateSpot": "Ajouter un spot",
+  "@shellCreateSpot": {
+    "description": "Tooltip of the floating button that opens the spot creation form."
+  },
+  "placeholderComingSoon": "Bientôt disponible",
+  "@placeholderComingSoon": {
+    "description": "Body of a temporary page whose screen is not built yet."
   }
 }
