@@ -41,9 +41,17 @@ class FirebaseAuthDataSource {
       password: password,
     );
     final user = credential.user!;
-    await user.updateDisplayName(displayName);
-    // `reload` refreshes the local copy so that it includes the new name.
-    await user.reload();
+    // The account exists and the user is signed in at this point: a failure
+    // to store the name must not turn the sign-up into an error (the router
+    // already opens the app). Best effort; the name can be edited in the
+    // profile (F11).
+    try {
+      await user.updateDisplayName(displayName);
+      // `reload` refreshes the local copy so that it includes the new name.
+      await user.reload();
+    } on Exception {
+      return user;
+    }
     return _auth.currentUser ?? user;
   }
 

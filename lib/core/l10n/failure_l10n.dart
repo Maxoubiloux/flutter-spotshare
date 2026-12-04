@@ -33,6 +33,8 @@ extension FailureL10n on Failure {
         'email-already-in-use' => l10n.authErrorEmailInUse,
         'too-many-requests' => l10n.authErrorTooManyRequests,
         'user-disabled' => l10n.authErrorUserDisabled,
+        // Firebase's own minimum (6) is below ours (8, checked first by the
+        // use case), so showing our rule is always accurate.
         'weak-password' => l10n.validationPassword,
         _ => l10n.errorAuth,
       },
