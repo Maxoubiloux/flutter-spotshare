@@ -3,16 +3,33 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:spotshare/core/theme/app_theme.dart';
+import 'package:spotshare/l10n/app_localizations.dart';
 
-/// Pumps [widget] inside a [ProviderScope] and a [MaterialApp].
+/// Pumps [widget] inside a [ProviderScope] and a [MaterialApp] configured
+/// like the real app (themes and localizations).
 ///
-/// Theme and localizations are added in F02.
+/// Tests run in French by default; pass [locale] to check another language
+/// and [themeMode] to render the dark theme.
 extension PumpApp on WidgetTester {
-  Future<void> pumpApp(Widget widget, {List<Override> overrides = const []}) {
+  Future<void> pumpApp(
+    Widget widget, {
+    List<Override> overrides = const [],
+    Locale locale = const Locale('fr'),
+    ThemeMode themeMode = ThemeMode.light,
+  }) {
     return pumpWidget(
       ProviderScope(
         overrides: overrides,
-        child: MaterialApp(home: widget),
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          darkTheme: AppTheme.dark(),
+          themeMode: themeMode,
+          locale: locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: widget,
+        ),
       ),
     );
   }

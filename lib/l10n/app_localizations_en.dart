@@ -11,4 +11,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appTitle => 'SpotShare';
+
+  @override
+  String get commonRetry => 'Retry';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonDelete => 'Delete';
+
+  @override
+  String get commonEmpty => 'Nothing to show yet';
+
+  @override
+  String get errorNetwork => 'No network connection';
+
+  @override
+  String get errorPermission => 'Action not allowed';
+
+  @override
+  String get errorNotFound => 'Item not found';
+
+  @override
+  String get errorValidation => 'Invalid data';
+
+  @override
+  String get errorAuth => 'Authentication error';
+
+  @override
+  String get errorUnknown => 'Something went wrong';
+
+  @override
+  String get navFeed => 'Discover';
+
+  @override
+  String get navMap => 'Map';
+
+  @override
+  String get navProfile => 'Profile';
 }
