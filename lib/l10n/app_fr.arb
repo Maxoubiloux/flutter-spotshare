@@ -3,5 +3,61 @@
   "appTitle": "SpotShare",
   "@appTitle": {
     "description": "Application name, shown in the task switcher."
+  },
+  "commonRetry": "Réessayer",
+  "@commonRetry": {
+    "description": "Button that retries a failed action."
+  },
+  "commonCancel": "Annuler",
+  "@commonCancel": {
+    "description": "Button that cancels an action or closes a dialog."
+  },
+  "commonSave": "Enregistrer",
+  "@commonSave": {
+    "description": "Button that saves a form."
+  },
+  "commonDelete": "Supprimer",
+  "@commonDelete": {
+    "description": "Button that deletes an item."
+  },
+  "commonEmpty": "Rien à afficher pour le moment",
+  "@commonEmpty": {
+    "description": "Default message of an empty list."
+  },
+  "errorNetwork": "Pas de connexion réseau",
+  "@errorNetwork": {
+    "description": "Shown for a NetworkFailure."
+  },
+  "errorPermission": "Action non autorisée",
+  "@errorPermission": {
+    "description": "Shown for a PermissionFailure."
+  },
+  "errorNotFound": "Élément introuvable",
+  "@errorNotFound": {
+    "description": "Shown for a NotFoundFailure."
+  },
+  "errorValidation": "Données invalides",
+  "@errorValidation": {
+    "description": "Shown for a ValidationFailure."
+  },
+  "errorAuth": "Erreur d'authentification",
+  "@errorAuth": {
+    "description": "Shown for an AuthFailure."
+  },
+  "errorUnknown": "Une erreur est survenue",
+  "@errorUnknown": {
+    "description": "Shown for an UnknownFailure or any unexpected error."
+  },
+  "navFeed": "Découvrir",
+  "@navFeed": {
+    "description": "Navigation destination: the immersive feed."
+  },
+  "navMap": "Carte",
+  "@navMap": {
+    "description": "Navigation destination: the map."
+  },
+  "navProfile": "Profil",
+  "@navProfile": {
+    "description": "Navigation destination: the user profile."
   }
 }

@@ -1,0 +1,23 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:spotshare/core/error/failure.dart';
+import 'package:spotshare/core/l10n/l10n_extension.dart';
+
+/// Translates a domain [Failure] into a message for the user.
+///
+/// Lives in core (not in the domain) because it needs a [BuildContext]:
+/// the domain stays free of Flutter and only knows the failure type.
+extension FailureL10n on Failure {
+  String toMessage(BuildContext context) {
+    final l10n = context.l10n;
+    // Exhaustive switch on the sealed class, without `default`: adding a new
+    // Failure subclass breaks compilation here until it gets a message.
+    return switch (this) {
+      NetworkFailure() => l10n.errorNetwork,
+      PermissionFailure() => l10n.errorPermission,
+      NotFoundFailure() => l10n.errorNotFound,
+      ValidationFailure() => l10n.errorValidation,
+      AuthFailure() => l10n.errorAuth,
+      UnknownFailure() => l10n.errorUnknown,
+    };
+  }
+}

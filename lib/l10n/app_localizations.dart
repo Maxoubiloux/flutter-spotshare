@@ -103,6 +103,90 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'SpotShare'**
   String get appTitle;
+
+  /// Button that retries a failed action.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get commonRetry;
+
+  /// Button that cancels an action or closes a dialog.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get commonCancel;
+
+  /// Button that saves a form.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get commonSave;
+
+  /// Button that deletes an item.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get commonDelete;
+
+  /// Default message of an empty list.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à afficher pour le moment'**
+  String get commonEmpty;
+
+  /// Shown for a NetworkFailure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de connexion réseau'**
+  String get errorNetwork;
+
+  /// Shown for a PermissionFailure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Action non autorisée'**
+  String get errorPermission;
+
+  /// Shown for a NotFoundFailure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Élément introuvable'**
+  String get errorNotFound;
+
+  /// Shown for a ValidationFailure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Données invalides'**
+  String get errorValidation;
+
+  /// Shown for an AuthFailure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur d\'authentification'**
+  String get errorAuth;
+
+  /// Shown for an UnknownFailure or any unexpected error.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur est survenue'**
+  String get errorUnknown;
+
+  /// Navigation destination: the immersive feed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Découvrir'**
+  String get navFeed;
+
+  /// Navigation destination: the map.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte'**
+  String get navMap;
+
+  /// Navigation destination: the user profile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil'**
+  String get navProfile;
 }
 
 class _AppLocalizationsDelegate

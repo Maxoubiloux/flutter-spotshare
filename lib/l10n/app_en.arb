@@ -1,4 +1,18 @@
 {
   "@@locale": "en",
-  "appTitle": "SpotShare"
+  "appTitle": "SpotShare",
+  "commonRetry": "Retry",
+  "commonCancel": "Cancel",
+  "commonSave": "Save",
+  "commonDelete": "Delete",
+  "commonEmpty": "Nothing to show yet",
+  "errorNetwork": "No network connection",
+  "errorPermission": "Action not allowed",
+  "errorNotFound": "Item not found",
+  "errorValidation": "Invalid data",
+  "errorAuth": "Authentication error",
+  "errorUnknown": "Something went wrong",
+  "navFeed": "Discover",
+  "navMap": "Map",
+  "navProfile": "Profile"
 }
