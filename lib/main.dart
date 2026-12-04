@@ -6,7 +6,9 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spotshare/app.dart';
+import 'package:spotshare/core/di/core_providers.dart';
 import 'package:spotshare/firebase_options.dart';
 
 // Compile-time values injected with `--dart-define-from-file=env/<env>.json`.
@@ -28,5 +30,12 @@ Future<void> main() async {
     FirebaseFunctions.instanceFor(region: 'europe-west1')
         .useFunctionsEmulator(emulatorHost, 5001);
   }
-  runApp(const ProviderScope(child: SpotShareApp()));
+  // Loaded once here so that sharedPreferencesProvider can stay synchronous.
+  final prefs = await SharedPreferences.getInstance();
+  runApp(
+    ProviderScope(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      child: const SpotShareApp(),
+    ),
+  );
 }
