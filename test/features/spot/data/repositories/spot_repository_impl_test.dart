@@ -243,5 +243,16 @@ void main() {
 
       expect((result as Err).failure, isA<NetworkFailure>());
     });
+
+    test('refuses to delete offline', () async {
+      when(() => connectivity.isOnline).thenAnswer((_) async => false);
+      await publish(fakeSpot);
+
+      final result = await repository().delete(fakeSpot.id);
+
+      expect((result as Err).failure, isA<NetworkFailure>());
+      final doc = await firestore.collection('spots').doc(fakeSpot.id).get();
+      expect(doc.exists, isTrue);
+    });
   });
 }

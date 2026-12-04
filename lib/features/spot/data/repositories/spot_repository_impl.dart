@@ -19,6 +19,12 @@ import 'package:spotshare/features/spot/domain/repositories/spot_repository.dart
 /// matching Firestore query runs in the background and copies each snapshot
 /// into Drift, which in turn re-emits. Offline, Firestore is silent or fails
 /// and the screen keeps showing the cache.
+///
+/// Known limit: list snapshots only add or update rows. A spot deleted on
+/// the server leaves the cached lists once its detail page is opened
+/// (`watchSpot`) or when the cache is purged (F34): a missing spot in a
+/// paginated query may simply be beyond the limit, so absence alone does not
+/// prove a deletion.
 class SpotRepositoryImpl implements SpotRepository {
   // Private named parameters (Dart 3.12+): callers still pass `remote:`,
   // `local:`, `connectivity:` and `clock:`.
@@ -103,6 +109,10 @@ class SpotRepositoryImpl implements SpotRepository {
   /// offline), the spot stays displayed.
   @override
   Future<Result<void>> delete(String id) async {
+    // Offline, Firestore would queue the delete and the Future would only
+    // complete once back online: the user would wait with no feedback.
+    // Deleting is not part of the offline features, so refuse it clearly.
+    if (!await _connectivity.isOnline) return const Err(NetworkFailure());
     try {
       await _remote.delete(id);
       await _local.deleteById(id);
@@ -132,7 +142,11 @@ class SpotRepositoryImpl implements SpotRepository {
         localSub = local.listen(
           controller.add,
           onError: controller.addError,
-          onDone: controller.close,
+          onDone: () {
+            // `close` does not trigger `onCancel`: stop Firestore here too.
+            remoteSub?.cancel();
+            controller.close();
+          },
         );
         // `asyncMap` writes the snapshots one after the other. Firestore
         // errors (offline, permission) and write errors are swallowed on

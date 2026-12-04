@@ -1,7 +1,8 @@
 // Seeds the Firestore emulator with the 12 demo spots of FakeSpotRepository.
 //
 // Usage (emulators running):
-//   dart run tool/seed_emulator.dart [host:port]     # default localhost:8080
+//   dart run tool/seed_emulator.dart [host:port] [projectId]
+// Defaults: localhost:8080 and the project of .firebaserc.
 //
 // Runs on the host machine with plain Dart: Flutter plugins such as
 // cloud_firestore are not available here, so documents are written through
@@ -12,16 +13,19 @@ import 'dart:io';
 import 'package:spotshare/features/spot/data/repositories/fake_spot_repository.dart';
 import 'package:spotshare/features/spot/domain/entities/spot.dart';
 
-const _projectId = 'esgi-spotshare';
+/// Default project of `.firebaserc` (the emulator runs in single project
+/// mode, so documents must be written under this id).
+const _defaultProjectId = 'esgi-spotshare';
 
 Future<void> main(List<String> args) async {
-  final host = args.isEmpty ? 'localhost:8080' : args.first;
+  final host = args.isEmpty ? 'localhost:8080' : args[0];
+  final projectId = args.length > 1 ? args[1] : _defaultProjectId;
   final client = HttpClient();
   try {
     final spots = buildDemoSpots(DateTime.now().toUtc());
     for (final spot in spots) {
       final uri = Uri.parse(
-        'http://$host/v1/projects/$_projectId/databases/(default)'
+        'http://$host/v1/projects/$projectId/databases/(default)'
         '/documents/spots/${spot.id}',
       );
       // PATCH creates or replaces: the script can be run several times.
