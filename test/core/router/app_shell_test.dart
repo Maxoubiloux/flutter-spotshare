@@ -1,0 +1,64 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:spotshare/app.dart';
+import 'package:spotshare/core/router/routes.dart';
+import 'package:spotshare/features/auth/domain/entities/app_user.dart';
+import 'package:spotshare/features/auth/presentation/auth_providers.dart';
+
+void main() {
+  const user = AppUser(uid: 'u1', email: 'u1@test.dev');
+
+  /// Pumps the real app (router included) on a phone-sized screen, with the
+  /// session driven by [auth].
+  Future<void> pumpApp(WidgetTester tester, Stream<AppUser?> auth) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(400, 800);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [authStateProvider.overrideWith((ref) => auth)],
+        child: const SpotShareApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('tapping map destination shows the map branch', (tester) async {
+    await pumpApp(tester, Stream.value(user));
+    expect(find.text(Routes.feed), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.map_outlined));
+    await tester.pumpAndSettle();
+
+    expect(find.text(Routes.map), findsOneWidget);
+    // The feed branch stays alive in the IndexedStack, but offstage.
+    expect(find.text(Routes.feed), findsNothing);
+    expect(find.text(Routes.feed, skipOffstage: false), findsOneWidget);
+  });
+
+  testWidgets('FAB opens the spot creation route', (tester) async {
+    await pumpApp(tester, Stream.value(user));
+
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+
+    // Not captured by `/spot/:id`: the title is exactly `/spot/new`.
+    expect(find.text(Routes.spotNew), findsOneWidget);
+  });
+
+  testWidgets('signing out redirects to login', (tester) async {
+    final auth = StreamController<AppUser?>();
+    addTearDown(auth.close);
+    auth.add(user);
+    await pumpApp(tester, auth.stream);
+    expect(find.text(Routes.feed), findsOneWidget);
+
+    auth.add(null);
+    await tester.pumpAndSettle();
+
+    expect(find.text(Routes.login), findsOneWidget);
+  });
+}
