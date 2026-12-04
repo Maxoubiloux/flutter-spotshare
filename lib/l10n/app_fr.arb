@@ -67,5 +67,53 @@
   "placeholderComingSoon": "Bientôt disponible",
   "@placeholderComingSoon": {
     "description": "Body of a temporary page whose screen is not built yet."
+  },
+  "spotCategoryCafe": "Café",
+  "@spotCategoryCafe": {
+    "description": "Spot category: coffee shop."
+  },
+  "spotCategoryViewpoint": "Point de vue",
+  "@spotCategoryViewpoint": {
+    "description": "Spot category: viewpoint / panorama."
+  },
+  "spotCategoryStreetArt": "Street art",
+  "@spotCategoryStreetArt": {
+    "description": "Spot category: street art."
+  },
+  "spotCategoryRestaurant": "Restaurant",
+  "@spotCategoryRestaurant": {
+    "description": "Spot category: restaurant."
+  },
+  "spotCategoryPark": "Parc",
+  "@spotCategoryPark": {
+    "description": "Spot category: park / garden."
+  },
+  "spotCategoryOther": "Autre",
+  "@spotCategoryOther": {
+    "description": "Spot category: anything else."
+  },
+  "spotPendingSync": "En attente de synchronisation",
+  "@spotPendingSync": {
+    "description": "Badge on a spot created or edited offline, not yet sent to the server."
+  },
+  "validationTitleLength": "Le titre doit contenir entre 3 et 80 caractères",
+  "@validationTitleLength": {
+    "description": "Form error: spot title length out of bounds."
+  },
+  "validationDescriptionLength": "2000 caractères maximum",
+  "@validationDescriptionLength": {
+    "description": "Form error: spot description too long."
+  },
+  "validationTagsCount": "10 tags maximum",
+  "@validationTagsCount": {
+    "description": "Form error: too many tags."
+  },
+  "validationPhotosCount": "Ajoutez entre 1 et 6 photos",
+  "@validationPhotosCount": {
+    "description": "Form error: number of photos out of bounds."
+  },
+  "validationLocationRequired": "Choisissez une localisation",
+  "@validationLocationRequired": {
+    "description": "Form error: no location picked."
   }
 }

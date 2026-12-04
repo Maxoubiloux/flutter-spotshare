@@ -59,4 +59,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeholderComingSoon => 'Coming soon';
+
+  @override
+  String get spotCategoryCafe => 'Coffee shop';
+
+  @override
+  String get spotCategoryViewpoint => 'Viewpoint';
+
+  @override
+  String get spotCategoryStreetArt => 'Street art';
+
+  @override
+  String get spotCategoryRestaurant => 'Restaurant';
+
+  @override
+  String get spotCategoryPark => 'Park';
+
+  @override
+  String get spotCategoryOther => 'Other';
+
+  @override
+  String get spotPendingSync => 'Waiting to sync';
+
+  @override
+  String get validationTitleLength => 'Title must be 3 to 80 characters';
+
+  @override
+  String get validationDescriptionLength => '2000 characters maximum';
+
+  @override
+  String get validationTagsCount => '10 tags maximum';
+
+  @override
+  String get validationPhotosCount => 'Add 1 to 6 photos';
+
+  @override
+  String get validationLocationRequired => 'Choose a location';
 }
