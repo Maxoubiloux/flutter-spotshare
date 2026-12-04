@@ -28,5 +28,14 @@
   "validationDescriptionLength": "2000 characters maximum",
   "validationTagsCount": "10 tags maximum",
   "validationPhotosCount": "Add 1 to 6 photos",
-  "validationLocationRequired": "Choose a location"
+  "validationLocationRequired": "Choose a location",
+  "mediaCamera": "Take a photo",
+  "mediaGallery": "Choose from gallery",
+  "mediaAddPhoto": "Add a photo",
+  "mediaRemovePhoto": "Remove photo",
+  "mediaUsePhoto": "Use this photo",
+  "mediaCameraDenied": "Camera access is denied",
+  "mediaGalleryDenied": "Photo access is denied",
+  "mediaOpenSettings": "Open settings",
+  "mediaUploading": "Uploading photos… {percent}%"
 }

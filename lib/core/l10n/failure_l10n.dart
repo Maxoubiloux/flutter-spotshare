@@ -13,7 +13,11 @@ extension FailureL10n on Failure {
     // Failure subclass breaks compilation here until it gets a message.
     return switch (this) {
       NetworkFailure() => l10n.errorNetwork,
-      PermissionFailure() => l10n.errorPermission,
+      PermissionFailure(:final message) => switch (message) {
+        'camera-denied' => l10n.mediaCameraDenied,
+        'gallery-denied' => l10n.mediaGalleryDenied,
+        _ => l10n.errorPermission,
+      },
       NotFoundFailure() => l10n.errorNotFound,
       // The message is a code set by the domain rules (see SpotRules).
       ValidationFailure(:final message) => switch (message) {

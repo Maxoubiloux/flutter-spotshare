@@ -115,5 +115,46 @@
   "validationLocationRequired": "Choisissez une localisation",
   "@validationLocationRequired": {
     "description": "Form error: no location picked."
+  },
+  "mediaCamera": "Prendre une photo",
+  "@mediaCamera": {
+    "description": "Photo source: camera."
+  },
+  "mediaGallery": "Choisir dans la galerie",
+  "@mediaGallery": {
+    "description": "Photo source: gallery."
+  },
+  "mediaAddPhoto": "Ajouter une photo",
+  "@mediaAddPhoto": {
+    "description": "Button adding a photo to a spot."
+  },
+  "mediaRemovePhoto": "Retirer la photo",
+  "@mediaRemovePhoto": {
+    "description": "Button removing a photo from a spot."
+  },
+  "mediaUsePhoto": "Utiliser cette photo",
+  "@mediaUsePhoto": {
+    "description": "Validates the photo on the full-screen preview."
+  },
+  "mediaCameraDenied": "L'accès à l'appareil photo est refusé",
+  "@mediaCameraDenied": {
+    "description": "Camera permission refused."
+  },
+  "mediaGalleryDenied": "L'accès aux photos est refusé",
+  "@mediaGalleryDenied": {
+    "description": "Photo library permission refused."
+  },
+  "mediaOpenSettings": "Ouvrir les réglages",
+  "@mediaOpenSettings": {
+    "description": "Button opening the app settings after a refused permission."
+  },
+  "mediaUploading": "Envoi des photos… {percent} %",
+  "@mediaUploading": {
+    "description": "Upload progress of the spot photos.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   }
 }

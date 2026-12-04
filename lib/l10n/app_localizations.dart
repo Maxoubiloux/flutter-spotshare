@@ -271,6 +271,60 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Choisissez une localisation'**
   String get validationLocationRequired;
+
+  /// Photo source: camera.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre une photo'**
+  String get mediaCamera;
+
+  /// Photo source: gallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir dans la galerie'**
+  String get mediaGallery;
+
+  /// Button adding a photo to a spot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une photo'**
+  String get mediaAddPhoto;
+
+  /// Button removing a photo from a spot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la photo'**
+  String get mediaRemovePhoto;
+
+  /// Validates the photo on the full-screen preview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser cette photo'**
+  String get mediaUsePhoto;
+
+  /// Camera permission refused.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'accès à l\'appareil photo est refusé'**
+  String get mediaCameraDenied;
+
+  /// Photo library permission refused.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'accès aux photos est refusé'**
+  String get mediaGalleryDenied;
+
+  /// Button opening the app settings after a refused permission.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les réglages'**
+  String get mediaOpenSettings;
+
+  /// Upload progress of the spot photos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi des photos… {percent} %'**
+  String mediaUploading(int percent);
 }
 
 class _AppLocalizationsDelegate
