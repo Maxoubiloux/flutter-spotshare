@@ -28,5 +28,9 @@
   "validationDescriptionLength": "2000 characters maximum",
   "validationTagsCount": "10 tags maximum",
   "validationPhotosCount": "Add 1 to 6 photos",
-  "validationLocationRequired": "Choose a location"
+  "validationLocationRequired": "Choose a location",
+  "locationDenied": "Allow location access to use your position",
+  "locationDisabled": "Turn on device location",
+  "locationOpenSettings": "Open settings",
+  "locationUnavailable": "Position unavailable"
 }
