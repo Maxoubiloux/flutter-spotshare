@@ -7,7 +7,9 @@ import 'package:spotshare/core/router/placeholder_page.dart';
 import 'package:spotshare/core/router/router_refresh.dart';
 import 'package:spotshare/core/router/routes.dart';
 import 'package:spotshare/features/auth/presentation/auth_providers.dart';
+import 'package:spotshare/features/auth/presentation/pages/forgot_password_page.dart';
 import 'package:spotshare/features/auth/presentation/pages/login_page.dart';
+import 'package:spotshare/features/auth/presentation/pages/register_page.dart';
 
 /// The application router.
 ///
@@ -38,10 +40,13 @@ GoRouterWidgetBuilder _placeholder(String title) =>
 final _routes = <RouteBase>[
   // Public routes (F10).
   GoRoute(path: Routes.login, builder: (context, state) => const LoginPage()),
-  GoRoute(path: Routes.register, builder: _placeholder(Routes.register)),
+  GoRoute(
+    path: Routes.register,
+    builder: (context, state) => const RegisterPage(),
+  ),
   GoRoute(
     path: Routes.forgotPassword,
-    builder: _placeholder(Routes.forgotPassword),
+    builder: (context, state) => const ForgotPasswordPage(),
   ),
 
   // Tab shell: feed (F20), map (F22), profile (F11 / F17).
