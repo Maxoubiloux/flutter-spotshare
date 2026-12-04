@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:spotshare/core/database/app_database.dart';
 import 'package:spotshare/core/database/daos/spot_dao.dart';
 import 'package:spotshare/core/error/result.dart';
@@ -98,9 +99,20 @@ class SpotRepositoryImpl implements SpotRepository {
   Future<Result<Spot>> update(SpotDraft draft) async =>
       const Err(UnknownFailure('not-implemented'));
 
+  /// Server first, then the cache: if Firestore refuses (not the author,
+  /// offline), the spot stays displayed.
   @override
-  Future<Result<void>> delete(String id) async =>
-      const Err(UnknownFailure('not-implemented'));
+  Future<Result<void>> delete(String id) async {
+    try {
+      await _remote.delete(id);
+      await _local.deleteById(id);
+      return const Success(null);
+    } on FirebaseException catch (e) {
+      return Err(mapFirestoreException(e));
+    } on Exception catch (e) {
+      return Err(UnknownFailure('unknown', e));
+    }
+  }
 
   /// Returns [local], and keeps the cache fresh with [remote] while the
   /// returned stream is listened to.
@@ -163,3 +175,11 @@ class SpotRepositoryImpl implements SpotRepository {
     for (final row in rows) row.toEntity(),
   ];
 }
+
+/// Maps a Firestore error code to a domain [Failure].
+Failure mapFirestoreException(FirebaseException e) => switch (e.code) {
+  'permission-denied' => const PermissionFailure(),
+  'not-found' => const NotFoundFailure(),
+  'unavailable' => const NetworkFailure(),
+  _ => UnknownFailure(e.code, e),
+};

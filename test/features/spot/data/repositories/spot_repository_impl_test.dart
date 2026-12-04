@@ -205,4 +205,43 @@ void main() {
       expect(distances, orderedEquals([...distances]..sort()));
     });
   });
+
+  group('delete', () {
+    test('removes the spot from firestore and from the cache', () async {
+      await publish(fakeSpot);
+      await cache(fakeSpot);
+
+      final result = await repository().delete(fakeSpot.id);
+
+      expect(result, isA<Success<void>>());
+      final doc = await firestore.collection('spots').doc(fakeSpot.id).get();
+      expect(doc.exists, isFalse);
+      expect(await db.spotDao.getAll(), isEmpty);
+    });
+
+    test('delete maps permission-denied to PermissionFailure', () async {
+      final remote = _MockRemote();
+      when(() => remote.delete(any())).thenThrow(
+        FirebaseException(plugin: 'cloud_firestore', code: 'permission-denied'),
+      );
+      await cache(fakeSpot);
+
+      final result = await repository(remote: remote).delete(fakeSpot.id);
+
+      expect((result as Err).failure, isA<PermissionFailure>());
+      // Refused by the server: the spot stays in the cache.
+      expect(await db.spotDao.getAll(), hasLength(1));
+    });
+
+    test('maps unavailable to NetworkFailure', () async {
+      final remote = _MockRemote();
+      when(() => remote.delete(any())).thenThrow(
+        FirebaseException(plugin: 'cloud_firestore', code: 'unavailable'),
+      );
+
+      final result = await repository(remote: remote).delete('x');
+
+      expect((result as Err).failure, isA<NetworkFailure>());
+    });
+  });
 }
