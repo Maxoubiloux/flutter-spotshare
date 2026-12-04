@@ -96,4 +96,11 @@ void main() {
 
     expect(await failure(), isA<NetworkFailure>());
   });
+
+  test('fails cleanly when the last known position throws', () async {
+    when(dataSource.currentPosition).thenThrow(TimeoutException('gps'));
+    when(dataSource.lastKnownPosition).thenThrow(Exception('platform'));
+
+    expect(await failure(), isA<NetworkFailure>());
+  });
 }

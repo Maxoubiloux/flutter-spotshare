@@ -1,3 +1,4 @@
+import { logger } from 'firebase-functions';
 import { defineSecret } from 'firebase-functions/params';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 
@@ -55,7 +56,15 @@ async function callGeocoding(
   url.searchParams.set('key', apiKey);
   const res = await fetchFn(url);
   if (!res.ok) throw new HttpsError('unavailable', 'geocoding');
-  return (await res.json()) as GeocodeResponse;
+  const body = (await res.json()) as GeocodeResponse;
+  // Google answers HTTP 200 even for a refused key or an exhausted quota:
+  // only `OK` and `ZERO_RESULTS` are real answers. The rest is logged (the
+  // key itself is never logged) and reported as unavailable.
+  if (body.status !== 'OK' && body.status !== 'ZERO_RESULTS') {
+    logger.error('Geocoding API error', { status: body.status });
+    throw new HttpsError('unavailable', 'geocoding');
+  }
+  return body;
 }
 
 /** Address text -> at most 5 candidate positions. */
@@ -66,7 +75,8 @@ export async function geocodeHandler(
 ): Promise<AddressResult[]> {
   requireAuth(req);
   const data = (req.data ?? {}) as Record<string, unknown>;
-  const address = String(data.address ?? '').trim();
+  // Strict typing: `String({})` would give "[object Object]".
+  const address = typeof data.address === 'string' ? data.address.trim() : '';
   if (address.length < 3 || address.length > 200) {
     throw new HttpsError('invalid-argument', 'address');
   }
@@ -90,12 +100,16 @@ export async function reverseGeocodeHandler(
 ): Promise<string> {
   requireAuth(req);
   const data = (req.data ?? {}) as Record<string, unknown>;
-  const lat = Number(data.lat);
-  const lng = Number(data.lng);
-  const valid =
-    Number.isFinite(lat) && Number.isFinite(lng) &&
-    Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
-  if (!valid) throw new HttpsError('invalid-argument', 'position');
+  const { lat, lng } = data;
+  // Numbers only: `Number(null)` would silently become 0 (a paid request
+  // for the Gulf of Guinea).
+  if (
+    typeof lat !== 'number' || typeof lng !== 'number' ||
+    !Number.isFinite(lat) || !Number.isFinite(lng) ||
+    Math.abs(lat) > 90 || Math.abs(lng) > 180
+  ) {
+    throw new HttpsError('invalid-argument', 'position');
+  }
   const body = await callGeocoding(
     { latlng: `${lat},${lng}`, language: language(data) },
     apiKey,

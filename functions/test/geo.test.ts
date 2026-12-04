@@ -7,11 +7,11 @@ import { geocodeHandler, reverseGeocodeHandler } from '../src/geo.ts';
 const signedIn = { auth: { uid: 'u1' } };
 
 /** A fake `fetch` answering [results], recording the requested URLs. */
-function fakeFetch(results: unknown[], ok = true) {
+function fakeFetch(results: unknown[], ok = true, status = 'OK') {
   const urls: URL[] = [];
   const fetchFn = (async (input: URL) => {
     urls.push(input);
-    return { ok, json: async () => ({ status: 'OK', results }) };
+    return { ok, json: async () => ({ status, results }) };
   }) as unknown as typeof fetch;
   return { fetchFn, urls };
 }
@@ -72,6 +72,44 @@ describe('geocode', () => {
   });
 });
 
+describe('input and API errors', () => {
+  it('rejects a non-string address', async () => {
+    const { fetchFn, urls } = fakeFetch([]);
+    await rejectsWith(
+      geocodeHandler({ ...signedIn, data: { address: { a: 1 } } }, 'k', fetchFn),
+      'invalid-argument',
+    );
+    assert.equal(urls.length, 0);
+  });
+
+  it('rejects null coordinates instead of reading them as 0', async () => {
+    const { fetchFn, urls } = fakeFetch([]);
+    await rejectsWith(
+      reverseGeocodeHandler({ ...signedIn, data: { lat: null, lng: null } }, 'k', fetchFn),
+      'invalid-argument',
+    );
+    assert.equal(urls.length, 0);
+  });
+
+  it('reports a refused key as unavailable, not as no result', async () => {
+    const { fetchFn } = fakeFetch([], true, 'REQUEST_DENIED');
+    await rejectsWith(
+      geocodeHandler({ ...signedIn, data: { address: 'Paris' } }, 'k', fetchFn),
+      'unavailable',
+    );
+  });
+
+  it('treats ZERO_RESULTS as an empty answer', async () => {
+    const { fetchFn } = fakeFetch([], true, 'ZERO_RESULTS');
+    const results = await geocodeHandler(
+      { ...signedIn, data: { address: 'Nowhere' } },
+      'k',
+      fetchFn,
+    );
+    assert.deepEqual(results, []);
+  });
+});
+
 describe('reverseGeocode', () => {
   it('rejects out of range coordinates', async () => {
     const { fetchFn } = fakeFetch([]);
@@ -93,7 +131,7 @@ describe('reverseGeocode', () => {
   });
 
   it('answers not-found when nothing matches', async () => {
-    const { fetchFn } = fakeFetch([]);
+    const { fetchFn } = fakeFetch([], true, 'ZERO_RESULTS');
     await rejectsWith(
       reverseGeocodeHandler({ ...signedIn, data: { lat: 0, lng: 0 } }, 'k', fetchFn),
       'not-found',

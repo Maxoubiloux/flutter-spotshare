@@ -49,9 +49,14 @@ class LocationRepositoryImpl implements LocationRepository {
   @override
   Future<bool> openAppSettings() => _dataSource.openAppSettings();
 
+  /// Called from a `catch`: must not throw itself.
   Future<Result<GeoPosition>> _lastKnownOr(Failure failure) async {
-    final last = await _dataSource.lastKnownPosition();
-    return last == null ? Err(failure) : Success(_toGeo(last));
+    try {
+      final last = await _dataSource.lastKnownPosition();
+      return last == null ? Err(failure) : Success(_toGeo(last));
+    } on Exception {
+      return Err(failure);
+    }
   }
 
   static GeoPosition _toGeo(Position p) => GeoPosition(p.latitude, p.longitude);

@@ -44,7 +44,7 @@ class GeocodingRepositoryImpl implements GeocodingRepository {
     try {
       return Success(await action());
     } on FirebaseFunctionsException catch (e) {
-      return Err(mapFunctionsException(e));
+      return Err(_mapFunctionsException(e));
     } on Exception catch (e) {
       return Err(UnknownFailure('geocoding', e));
     } on TypeError catch (e) {
@@ -56,10 +56,11 @@ class GeocodingRepositoryImpl implements GeocodingRepository {
 
 /// Maps a callable error code (thrown by `HttpsError` in geo.ts) to a
 /// domain [Failure].
-Failure mapFunctionsException(FirebaseFunctionsException e) => switch (e.code) {
-  'unauthenticated' => const AuthFailure('unauthenticated'),
-  'invalid-argument' => const ValidationFailure('geocoding-input'),
-  'not-found' => const NotFoundFailure(),
-  'unavailable' || 'deadline-exceeded' => const NetworkFailure(),
-  _ => UnknownFailure(e.code, e),
-};
+Failure _mapFunctionsException(FirebaseFunctionsException e) =>
+    switch (e.code) {
+      'unauthenticated' => const AuthFailure('unauthenticated'),
+      'invalid-argument' => const ValidationFailure('geocoding-input'),
+      'not-found' => const NotFoundFailure(),
+      'unavailable' || 'deadline-exceeded' => const NetworkFailure(),
+      _ => UnknownFailure(e.code, e),
+    };
