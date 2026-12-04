@@ -24,6 +24,7 @@ class ResponsiveScaffold extends StatelessWidget {
     required this.selectedIndex,
     required this.onDestinationSelected,
     required this.body,
+    this.floatingActionButton,
     super.key,
   });
 
@@ -32,11 +33,15 @@ class ResponsiveScaffold extends StatelessWidget {
   final ValueChanged<int> onDestinationSelected;
   final Widget body;
 
+  /// Optional main action, shown in both layouts.
+  final Widget? floatingActionButton;
+
   @override
   Widget build(BuildContext context) {
     if (context.windowSize == WindowSize.compact) {
       return Scaffold(
         body: SafeArea(child: body),
+        floatingActionButton: floatingActionButton,
         bottomNavigationBar: _BottomBar(
           destinations: destinations,
           selectedIndex: selectedIndex,
@@ -45,6 +50,7 @@ class ResponsiveScaffold extends StatelessWidget {
       );
     }
     return Scaffold(
+      floatingActionButton: floatingActionButton,
       body: SafeArea(
         child: Row(
           children: [
