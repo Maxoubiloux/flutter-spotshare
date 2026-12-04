@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spotshare/app.dart';
 import 'package:spotshare/core/di/core_providers.dart';
+import 'package:spotshare/core/di/firebase_providers.dart';
 import 'package:spotshare/firebase_options.dart';
 
 // Compile-time values injected with `--dart-define-from-file=env/<env>.json`.
@@ -27,7 +28,7 @@ Future<void> main() async {
     await FirebaseAuth.instance.useAuthEmulator(emulatorHost, 9099);
     FirebaseFirestore.instance.useFirestoreEmulator(emulatorHost, 8080);
     await FirebaseStorage.instance.useStorageEmulator(emulatorHost, 9199);
-    FirebaseFunctions.instanceFor(region: 'europe-west1')
+    FirebaseFunctions.instanceFor(region: firebaseFunctionsRegion)
         .useFunctionsEmulator(emulatorHost, 5001);
   }
   // Loaded once here so that sharedPreferencesProvider can stay synchronous.

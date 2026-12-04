@@ -19,7 +19,10 @@ final firebaseStorageProvider = Provider<FirebaseStorage>(
   (ref) => FirebaseStorage.instance,
 );
 
-/// Our Cloud Functions are deployed in `europe-west1`, not the default region.
+/// Region where our Cloud Functions are deployed (not the default
+/// `us-central1`). Shared with the emulator setup in `main.dart`.
+const firebaseFunctionsRegion = 'europe-west1';
+
 final firebaseFunctionsProvider = Provider<FirebaseFunctions>(
-  (ref) => FirebaseFunctions.instanceFor(region: 'europe-west1'),
+  (ref) => FirebaseFunctions.instanceFor(region: firebaseFunctionsRegion),
 );
