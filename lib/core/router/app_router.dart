@@ -1,0 +1,98 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:spotshare/core/router/app_shell.dart';
+import 'package:spotshare/core/router/auth_redirect.dart';
+import 'package:spotshare/core/router/placeholder_page.dart';
+import 'package:spotshare/core/router/router_refresh.dart';
+import 'package:spotshare/core/router/routes.dart';
+import 'package:spotshare/features/auth/presentation/auth_providers.dart';
+
+/// The application router.
+///
+/// Not `autoDispose`: it lives as long as the app. It does not `watch` the
+/// session (that would recreate the router and lose the navigation stack);
+/// it reads it in `redirect` and is refreshed by [RouterRefresh].
+final appRouterProvider = Provider<GoRouter>((ref) {
+  final refresh = RouterRefresh(ref);
+  final router = GoRouter(
+    initialLocation: Routes.feed,
+    refreshListenable: refresh,
+    redirect: (context, state) =>
+        computeRedirect(auth: ref.read(authStateProvider), location: state.uri),
+    routes: _routes,
+  );
+  ref.onDispose(() {
+    router.dispose();
+    refresh.dispose();
+  });
+  return router;
+});
+
+/// Builds a temporary page titled with the route path.
+/// Each ticket replaces its own `_placeholder` with the real page.
+GoRouterWidgetBuilder _placeholder(String title) =>
+    (context, state) => PlaceholderPage(title: title);
+
+final _routes = <RouteBase>[
+  // Public routes (F10).
+  GoRoute(path: Routes.login, builder: _placeholder(Routes.login)),
+  GoRoute(path: Routes.register, builder: _placeholder(Routes.register)),
+  GoRoute(
+    path: Routes.forgotPassword,
+    builder: _placeholder(Routes.forgotPassword),
+  ),
+
+  // Tab shell: feed (F20), map (F22), profile (F11 / F17).
+  StatefulShellRoute.indexedStack(
+    builder: (context, state, navigationShell) =>
+        AppShell(navigationShell: navigationShell),
+    branches: [
+      StatefulShellBranch(
+        routes: [
+          GoRoute(path: Routes.feed, builder: _placeholder(Routes.feed)),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: [GoRoute(path: Routes.map, builder: _placeholder(Routes.map))],
+      ),
+      StatefulShellBranch(
+        routes: [
+          GoRoute(path: Routes.profile, builder: _placeholder(Routes.profile)),
+        ],
+      ),
+    ],
+  ),
+
+  // Full-screen pages, outside the shell.
+  GoRoute(path: Routes.profileEdit, builder: _placeholder(Routes.profileEdit)),
+  GoRoute(path: Routes.settings, builder: _placeholder(Routes.settings)),
+  // Declared BEFORE `/spot/:id`, otherwise "new" would be read as an id.
+  GoRoute(path: Routes.spotNew, builder: _placeholder(Routes.spotNew)),
+  GoRoute(
+    path: Routes.spotPattern,
+    builder: (context, state) =>
+        PlaceholderPage(title: Routes.spot(state.pathParameters['id']!)),
+    routes: [
+      GoRoute(
+        path: Routes.spotEditSegment,
+        builder: (context, state) => PlaceholderPage(
+          title: Routes.spotEdit(state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: Routes.spotGallerySegment,
+        // Full-screen modal (slides up, close button instead of back arrow).
+        pageBuilder: (context, state) {
+          final id = state.pathParameters['id']!;
+          final index = int.tryParse(state.uri.queryParameters['i'] ?? '') ?? 0;
+          return MaterialPage(
+            key: state.pageKey,
+            fullscreenDialog: true,
+            child: PlaceholderPage(title: Routes.spotGallery(id, index)),
+          );
+        },
+      ),
+    ],
+  ),
+];

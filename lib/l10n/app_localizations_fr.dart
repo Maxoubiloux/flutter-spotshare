@@ -53,4 +53,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get navProfile => 'Profil';
+
+  @override
+  String get shellCreateSpot => 'Ajouter un spot';
+
+  @override
+  String get placeholderComingSoon => 'Bientôt disponible';
 }

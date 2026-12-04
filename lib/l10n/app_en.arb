@@ -14,5 +14,7 @@
   "errorUnknown": "Something went wrong",
   "navFeed": "Discover",
   "navMap": "Map",
-  "navProfile": "Profile"
+  "navProfile": "Profile",
+  "shellCreateSpot": "Add a spot",
+  "placeholderComingSoon": "Coming soon"
 }
