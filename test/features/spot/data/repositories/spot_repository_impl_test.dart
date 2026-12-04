@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:geoflutterfire_plus/geoflutterfire_plus.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:spotshare/core/database/app_database.dart';
+import 'package:spotshare/core/error/result.dart';
+import 'package:spotshare/core/utils/geo.dart';
 import 'package:spotshare/features/spot/data/datasources/spot_remote_data_source.dart';
 import 'package:spotshare/features/spot/data/mappers/spot_mapper.dart';
 import 'package:spotshare/features/spot/data/repositories/spot_repository_impl.dart';
@@ -139,5 +141,68 @@ void main() {
       repository().watchByAuthor(fakeSpot.authorId).map((s) => s.length),
       emitsThrough(mine.length),
     );
+  });
+
+  group('getNearby', () {
+    // Every demo spot is in central Paris, a few km from the Louvre;
+    // Versailles is ~17 km away.
+    const louvre = GeoPosition(48.8606, 2.3376);
+    final versailles = fakeSpot.copyWith(
+      id: 'versailles',
+      lat: 48.8049,
+      lng: 2.1204,
+    );
+
+    test('getNearby uses local haversine filter when offline', () async {
+      when(() => connectivity.isOnline).thenAnswer((_) async => false);
+      await cache(fakeSpots[0]);
+      await cache(versailles);
+
+      final result = await repository().getNearby(center: louvre, radiusKm: 5);
+
+      expect(ids((result as Success<List<Spot>>).value), [fakeSpots[0].id]);
+    });
+
+    test('online, queries firestore and caches the results', () async {
+      await publish(fakeSpots[0]);
+      await publish(versailles);
+
+      final result = await repository().getNearby(center: louvre, radiusKm: 5);
+
+      expect(ids((result as Success<List<Spot>>).value), [fakeSpots[0].id]);
+      expect((await db.spotDao.getAll()).single.id, fakeSpots[0].id);
+    });
+
+    test('falls back to the cache when firestore fails', () async {
+      final remote = _MockRemote();
+      when(
+        () => remote.fetchWithin(
+          lat: any(named: 'lat'),
+          lng: any(named: 'lng'),
+          radiusKm: any(named: 'radiusKm'),
+        ),
+      ).thenThrow(FirebaseException(plugin: 'x', code: 'unavailable'));
+      await cache(fakeSpots[0]);
+
+      final result = await repository(remote: remote)
+          .getNearby(center: louvre, radiusKm: 5);
+
+      expect(ids((result as Success<List<Spot>>).value), [fakeSpots[0].id]);
+    });
+
+    test('sorts results nearest first', () async {
+      when(() => connectivity.isOnline).thenAnswer((_) async => false);
+      for (final spot in fakeSpots) {
+        await cache(spot);
+      }
+
+      final result = await repository().getNearby(center: louvre, radiusKm: 50);
+      final spots = (result as Success<List<Spot>>).value;
+      final distances = [
+        for (final s in spots) haversineKm(louvre, s.position),
+      ];
+
+      expect(distances, orderedEquals([...distances]..sort()));
+    });
   });
 }

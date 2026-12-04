@@ -30,8 +30,6 @@ class SpotRepositoryImpl implements SpotRepository {
 
   final SpotRemoteDataSource _remote;
   final SpotDao _local;
-  // Used by getNearby (next step).
-  // ignore: unused_field
   final ConnectivityService _connectivity;
   final DateTime Function() _clock;
 
@@ -63,7 +61,32 @@ class SpotRepositoryImpl implements SpotRepository {
   Future<Result<List<Spot>>> getNearby({
     required GeoPosition center,
     required double radiusKm,
-  }) async => const Err(UnknownFailure('not-implemented'));
+  }) async {
+    // Online: geohash query on Firestore, results cached for offline use.
+    if (await _connectivity.isOnline) {
+      try {
+        final dtos = await _remote.fetchWithin(
+          lat: center.lat,
+          lng: center.lng,
+          radiusKm: radiusKm,
+        );
+        await _saveAll(dtos);
+        return Success(
+          _byDistance([for (final d in dtos) d.toEntity()], center),
+        );
+      } on Exception {
+        // Firestore unreachable despite the network: fall back to the cache.
+      }
+    }
+    // Offline: every cached spot, filtered with the haversine distance.
+    final rows = await _local.getAll();
+    final nearby = [
+      for (final row in rows)
+        if (haversineKm(center, GeoPosition(row.lat, row.lng)) <= radiusKm)
+          row.toEntity(),
+    ];
+    return Success(_byDistance(nearby, center));
+  }
 
   // F33: creation and edition (made offline-first in F34).
   @override
@@ -126,6 +149,14 @@ class SpotRepositoryImpl implements SpotRepository {
   Future<void> _removeDeleted(String id) async {
     final row = await _local.watchById(id).first;
     if (row != null && !row.isPendingSync) await _local.deleteById(id);
+  }
+
+  /// Nearest first.
+  static List<Spot> _byDistance(List<Spot> spots, GeoPosition center) {
+    final distances = {
+      for (final spot in spots) spot.id: haversineKm(center, spot.position),
+    };
+    return spots..sort((a, b) => distances[a.id]!.compareTo(distances[b.id]!));
   }
 
   static List<Spot> _entities(List<SpotRow> rows) => [
