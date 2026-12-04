@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "282818009338",
+    "project_id": "esgi-spotshare",
+    "storage_bucket": "esgi-spotshare.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:282818009338:android:017a6cb1784165a4bbd143",
+        "android_client_info": {
+          "package_name": "com.spotshare.spotshare"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBpO8i302Eu8UWqoN0teVSf-1L-RINl9_Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
