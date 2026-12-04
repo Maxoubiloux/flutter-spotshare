@@ -32,9 +32,16 @@ class SpotRemoteDataSource {
         .map(_dtos);
   }
 
-  /// `null` when the document does not exist (deleted or unknown id).
-  Stream<SpotDto?> watchById(String id) =>
-      _spots.doc(id).snapshots().map((snapshot) => snapshot.data());
+  /// `null` when the document does not exist on the server (deleted).
+  ///
+  /// Offline, Firestore may answer "missing" from its local cache only
+  /// because it never downloaded the document: such an answer proves
+  /// nothing, so it is skipped instead of being read as a deletion.
+  Stream<SpotDto?> watchById(String id) => _spots
+      .doc(id)
+      .snapshots()
+      .where((snapshot) => snapshot.exists || !snapshot.metadata.isFromCache)
+      .map((snapshot) => snapshot.data());
 
   /// Needs the composite index `authorId ASC, createdAt DESC`.
   Stream<List<SpotDto>> watchByAuthor(String authorId) => _spots
