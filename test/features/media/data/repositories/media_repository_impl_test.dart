@@ -87,4 +87,22 @@ void main() {
 
     expect((result as Success<LocalPhoto?>).value, isNotNull);
   });
+
+  test('compresses then builds a thumbnail next to the photo', () async {
+    final temp = tempPhoto(2400, 1800);
+    when(() => picker.pickImage(any())).thenAnswer((_) async => XFile(temp));
+    final picked =
+        (await repository.pick(PhotoSource.camera) as Success).value
+            as LocalPhoto;
+
+    final compressed =
+        (await repository.compress(picked) as Success<LocalPhoto>).value;
+    final thumb =
+        (await repository.thumbnail(compressed) as Success<LocalPhoto>).value;
+
+    expect((compressed.width, compressed.height), (1600, 1200));
+    expect(compressed.path, picked.path);
+    expect(p.basename(thumb.path), endsWith('_thumb.jpg'));
+    expect(thumb.width, 400);
+  });
 }
