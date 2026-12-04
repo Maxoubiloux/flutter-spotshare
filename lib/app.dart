@@ -1,10 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:spotshare/core/theme/app_theme.dart';
 import 'package:spotshare/l10n/app_localizations.dart';
 
 /// Root widget of the application.
 ///
-/// Minimal for now: F02 adds the theme and F03 switches to
+/// F03 switches to
 /// `MaterialApp.router` with go_router.
 class SpotShareApp extends ConsumerWidget {
   const SpotShareApp({super.key});
@@ -13,7 +14,10 @@ class SpotShareApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-      theme: ThemeData(useMaterial3: true),
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      // Follows the system for now; F12 makes it user-selectable.
+      themeMode: ThemeMode.system,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const Scaffold(),
