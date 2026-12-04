@@ -7,8 +7,7 @@ import 'package:spotshare/l10n/app_localizations.dart';
 
 /// Root widget of the application.
 ///
-/// F03 switches to
-/// `MaterialApp.router` with go_router.
+/// F03 switches to `MaterialApp.router` with go_router.
 class SpotShareApp extends ConsumerWidget {
   const SpotShareApp({super.key});
 
