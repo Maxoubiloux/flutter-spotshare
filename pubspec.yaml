@@ -66,6 +66,7 @@ dependencies:
   video_player: ^2.14.1
   flutter_localizations:
     sdk: flutter
+  permission_handler: ^13.0.2
 
 dev_dependencies:
   flutter_test:
