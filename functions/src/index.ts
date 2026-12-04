@@ -10,3 +10,4 @@ setGlobalOptions({ region: 'europe-west1', maxInstances: 10 });
 
 // Business functions (geocoding proxy, aggregates...) are exported here by
 // the following tickets.
+export { geocode, reverseGeocode } from './geo';

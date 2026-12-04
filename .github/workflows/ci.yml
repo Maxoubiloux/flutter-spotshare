@@ -60,7 +60,7 @@ jobs:
           if-no-files-found: ignore
 
   functions:
-    name: Cloud Functions (lint, build)
+    name: Cloud Functions (lint, build, test)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -84,3 +84,6 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Test
+        run: npm test

@@ -31,6 +31,7 @@ if ($Fast) {
   if (Test-Path functions/package.json) {
     Invoke-Step "functions lint" { npm --prefix functions run lint }
     Invoke-Step "functions build" { npm --prefix functions run build }
+    Invoke-Step "functions test" { npm --prefix functions test }
   }
 }
 
