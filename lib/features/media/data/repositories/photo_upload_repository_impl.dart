@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:spotshare/core/error/failure.dart';
 import 'package:spotshare/features/media/data/datasources/storage_upload_data_source.dart';
@@ -36,6 +38,8 @@ class PhotoUploadRepositoryImpl implements PhotoUploadRepository {
     } on FirebaseException catch (e) {
       // Errors become a value: the stream itself never fails (see contract).
       yield UploadFailed(_mapStorageException(e));
+    } on TimeoutException {
+      yield const UploadFailed(NetworkFailure());
     } on Exception catch (e) {
       yield UploadFailed(UnknownFailure('upload', e));
     }

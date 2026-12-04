@@ -12,10 +12,13 @@ class PickPhoto {
   /// `Success(null)` when the user cancels.
   Future<Result<LocalPhoto?>> call(PhotoSource source) async {
     final picked = await _repository.pick(source);
-    return switch (picked) {
-      Success(value: final photo?) => _repository.compress(photo),
-      // Cancelled (null) or failed: returned as is.
-      _ => picked,
-    };
+    // Cancelled (null) or failed: returned as is.
+    if (picked case Success(value: final photo?)) {
+      final compressed = await _repository.compress(photo);
+      // Do not leave an unusable copy behind in pending_photos.
+      if (compressed is Err) await _repository.deleteLocal(photo.path);
+      return compressed;
+    }
+    return picked;
   }
 }

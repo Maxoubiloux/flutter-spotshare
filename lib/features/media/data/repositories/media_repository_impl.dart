@@ -43,7 +43,19 @@ class MediaRepositoryImpl implements MediaRepository {
           return [if (file != null) await _persist(file)];
         }
         final files = await _picker.pickMultiImage(max);
-        return [for (final file in files.take(max)) await _persist(file)];
+        final photos = <LocalPhoto>[];
+        try {
+          for (final file in files.take(max)) {
+            photos.add(await _persist(file));
+          }
+        } on Exception {
+          // All or nothing: drop the copies already made.
+          for (final photo in photos) {
+            await deleteLocal(photo.path);
+          }
+          rethrow;
+        }
+        return photos;
       });
 
   @override
@@ -66,14 +78,24 @@ class MediaRepositoryImpl implements MediaRepository {
     return LocalPhoto(path: path, width: width, height: height);
   });
 
+  /// Deletes the photo and its thumbnail, if one was built.
   @override
-  Future<void> deleteLocal(String path) => _files.delete(path);
+  Future<void> deleteLocal(String path) async {
+    await _files.delete(path);
+    await _files.delete(_files.sibling(path, '_thumb'));
+  }
 
   /// Copies the picker's temporary file into `pending_photos/<uuid>.jpg`.
   Future<LocalPhoto> _persist(XFile file) async {
     final path = await _files.persist(file.path, '${_uuid.v4()}.jpg');
-    final (width, height) = await _codec.size(path);
-    return LocalPhoto(path: path, width: width, height: height);
+    try {
+      final (width, height) = await _codec.size(path);
+      return LocalPhoto(path: path, width: width, height: height);
+    } on Exception {
+      // Not a readable image: do not keep the copy.
+      await _files.delete(path);
+      rethrow;
+    }
   }
 
   Future<Result<T>> _guard<T>(Future<T> Function() action) async {

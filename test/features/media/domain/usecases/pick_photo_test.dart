@@ -61,4 +61,17 @@ void main() {
 
     expect((result as Err).failure, isA<PermissionFailure>());
   });
+
+  test('deletes the copy when compression fails', () async {
+    when(() => repository.pick(any()))
+        .thenAnswer((_) async => const Success(raw));
+    when(() => repository.compress(raw))
+        .thenAnswer((_) async => const Err(UnknownFailure('codec')));
+    when(() => repository.deleteLocal(any())).thenAnswer((_) async {});
+
+    final result = await pickPhoto(PhotoSource.camera);
+
+    expect(result, isA<Err<LocalPhoto?>>());
+    verify(() => repository.deleteLocal(raw.path)).called(1);
+  });
 }

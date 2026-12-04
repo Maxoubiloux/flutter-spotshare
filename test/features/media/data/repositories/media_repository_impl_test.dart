@@ -105,4 +105,31 @@ void main() {
     expect(p.basename(thumb.path), endsWith('_thumb.jpg'));
     expect(thumb.width, 400);
   });
+
+  test('deleteLocal also removes the thumbnail', () async {
+    when(() => picker.pickImage(any()))
+        .thenAnswer((_) async => XFile(tempPhoto(800, 600)));
+    final photo =
+        (await repository.pick(PhotoSource.camera) as Success).value
+            as LocalPhoto;
+    final thumb =
+        (await repository.thumbnail(photo) as Success<LocalPhoto>).value;
+
+    await repository.deleteLocal(photo.path);
+
+    expect(File(photo.path).existsSync(), isFalse);
+    expect(File(thumb.path).existsSync(), isFalse);
+  });
+
+  test('does not keep the copy of a file that is not an image', () async {
+    final path = p.join(root.path, 'notes.txt');
+    File(path).writeAsStringSync('hello');
+    when(() => picker.pickImage(any())).thenAnswer((_) async => XFile(path));
+
+    final result = await repository.pick(PhotoSource.gallery);
+
+    expect(result, isA<Err<LocalPhoto?>>());
+    final pending = Directory(p.join(documents.path, 'pending_photos'));
+    expect(pending.listSync(), isEmpty);
+  });
 }

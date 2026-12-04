@@ -44,7 +44,11 @@ class ImageCodecDataSource {
   // bake it into the pixels, since the JPEG we write has no EXIF.
   var image = img.bakeOrientation(_decode(source));
   if (image.width > maxWidth) image = img.copyResize(image, width: maxWidth);
-  File(destination).writeAsBytesSync(img.encodeJpg(image, quality: q));
+  // Written next to the target then renamed: a rename is atomic, so the
+  // app being killed mid-write never leaves a truncated photo.
+  final temporary = File('$destination.tmp')
+    ..writeAsBytesSync(img.encodeJpg(image, quality: q));
+  temporary.renameSync(destination);
   return (image.width, image.height);
 }
 
