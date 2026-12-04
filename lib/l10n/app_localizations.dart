@@ -199,6 +199,78 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Bientôt disponible'**
   String get placeholderComingSoon;
+
+  /// Spot category: coffee shop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Café'**
+  String get spotCategoryCafe;
+
+  /// Spot category: viewpoint / panorama.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point de vue'**
+  String get spotCategoryViewpoint;
+
+  /// Spot category: street art.
+  ///
+  /// In fr, this message translates to:
+  /// **'Street art'**
+  String get spotCategoryStreetArt;
+
+  /// Spot category: restaurant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurant'**
+  String get spotCategoryRestaurant;
+
+  /// Spot category: park / garden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parc'**
+  String get spotCategoryPark;
+
+  /// Spot category: anything else.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get spotCategoryOther;
+
+  /// Badge on a spot created or edited offline, not yet sent to the server.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente de synchronisation'**
+  String get spotPendingSync;
+
+  /// Form error: spot title length out of bounds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le titre doit contenir entre 3 et 80 caractères'**
+  String get validationTitleLength;
+
+  /// Form error: spot description too long.
+  ///
+  /// In fr, this message translates to:
+  /// **'2000 caractères maximum'**
+  String get validationDescriptionLength;
+
+  /// Form error: too many tags.
+  ///
+  /// In fr, this message translates to:
+  /// **'10 tags maximum'**
+  String get validationTagsCount;
+
+  /// Form error: number of photos out of bounds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez entre 1 et 6 photos'**
+  String get validationPhotosCount;
+
+  /// Form error: no location picked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une localisation'**
+  String get validationLocationRequired;
 }
 
 class _AppLocalizationsDelegate

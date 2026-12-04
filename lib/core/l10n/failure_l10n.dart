@@ -15,7 +15,15 @@ extension FailureL10n on Failure {
       NetworkFailure() => l10n.errorNetwork,
       PermissionFailure() => l10n.errorPermission,
       NotFoundFailure() => l10n.errorNotFound,
-      ValidationFailure() => l10n.errorValidation,
+      // The message is a code set by the domain rules (see SpotRules).
+      ValidationFailure(:final message) => switch (message) {
+        'title-length' => l10n.validationTitleLength,
+        'description-length' => l10n.validationDescriptionLength,
+        'tags-count' => l10n.validationTagsCount,
+        'photos-count' => l10n.validationPhotosCount,
+        'location-required' => l10n.validationLocationRequired,
+        _ => l10n.errorValidation,
+      },
       AuthFailure() => l10n.errorAuth,
       UnknownFailure() => l10n.errorUnknown,
     };

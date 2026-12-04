@@ -59,4 +59,41 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get placeholderComingSoon => 'Bientôt disponible';
+
+  @override
+  String get spotCategoryCafe => 'Café';
+
+  @override
+  String get spotCategoryViewpoint => 'Point de vue';
+
+  @override
+  String get spotCategoryStreetArt => 'Street art';
+
+  @override
+  String get spotCategoryRestaurant => 'Restaurant';
+
+  @override
+  String get spotCategoryPark => 'Parc';
+
+  @override
+  String get spotCategoryOther => 'Autre';
+
+  @override
+  String get spotPendingSync => 'En attente de synchronisation';
+
+  @override
+  String get validationTitleLength =>
+      'Le titre doit contenir entre 3 et 80 caractères';
+
+  @override
+  String get validationDescriptionLength => '2000 caractères maximum';
+
+  @override
+  String get validationTagsCount => '10 tags maximum';
+
+  @override
+  String get validationPhotosCount => 'Ajoutez entre 1 et 6 photos';
+
+  @override
+  String get validationLocationRequired => 'Choisissez une localisation';
 }

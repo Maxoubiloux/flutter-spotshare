@@ -16,5 +16,17 @@
   "navMap": "Map",
   "navProfile": "Profile",
   "shellCreateSpot": "Add a spot",
-  "placeholderComingSoon": "Coming soon"
+  "placeholderComingSoon": "Coming soon",
+  "spotCategoryCafe": "Coffee shop",
+  "spotCategoryViewpoint": "Viewpoint",
+  "spotCategoryStreetArt": "Street art",
+  "spotCategoryRestaurant": "Restaurant",
+  "spotCategoryPark": "Park",
+  "spotCategoryOther": "Other",
+  "spotPendingSync": "Waiting to sync",
+  "validationTitleLength": "Title must be 3 to 80 characters",
+  "validationDescriptionLength": "2000 characters maximum",
+  "validationTagsCount": "10 tags maximum",
+  "validationPhotosCount": "Add 1 to 6 photos",
+  "validationLocationRequired": "Choose a location"
 }

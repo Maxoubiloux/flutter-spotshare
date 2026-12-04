@@ -44,6 +44,22 @@ void main() {
     }
   });
 
+  testWidgets('ValidationFailure codes map to their validation message', (
+    tester,
+  ) async {
+    const expected = {
+      'title-length': 'Le titre doit contenir entre 3 et 80 caractères',
+      'description-length': '2000 caractères maximum',
+      'tags-count': '10 tags maximum',
+      'photos-count': 'Ajoutez entre 1 et 6 photos',
+      'location-required': 'Choisissez une localisation',
+    };
+    for (final MapEntry(key: code, value: message) in expected.entries) {
+      await pumpMessage(tester, ValidationFailure(code), const Locale('fr'));
+      expect(find.text(message), findsOneWidget, reason: code);
+    }
+  });
+
   testWidgets('AppErrorView shows the translated failure', (tester) async {
     await tester.pumpApp(const AppErrorView(error: NotFoundFailure()));
     expect(find.text('Élément introuvable'), findsOneWidget);
