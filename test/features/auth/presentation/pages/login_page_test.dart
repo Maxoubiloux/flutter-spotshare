@@ -85,4 +85,18 @@ void main() {
 
     expect(find.text('Email ou mot de passe incorrect'), findsOneWidget);
   });
+
+  testWidgets('shows no error when the Google picker is cancelled', (
+    tester,
+  ) async {
+    when(repository.signInWithGoogle)
+        .thenAnswer((_) async => const Err(AuthFailure('cancelled')));
+    await pumpLogin(tester);
+
+    await tester.tap(find.byKey(const Key('auth.google')));
+    await tester.pumpAndSettle();
+
+    verify(repository.signInWithGoogle).called(1);
+    expect(find.byType(SnackBar), findsNothing);
+  });
 }

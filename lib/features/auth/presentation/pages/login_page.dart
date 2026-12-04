@@ -8,9 +8,11 @@ import 'package:spotshare/features/auth/domain/value_objects/credentials.dart';
 import 'package:spotshare/features/auth/presentation/auth_failure_listener.dart';
 import 'package:spotshare/features/auth/presentation/controllers/auth_form_controller.dart';
 import 'package:spotshare/features/auth/presentation/widgets/auth_header.dart';
+import 'package:spotshare/features/auth/presentation/widgets/auth_or_divider.dart';
 import 'package:spotshare/features/auth/presentation/widgets/auth_page_layout.dart';
 import 'package:spotshare/features/auth/presentation/widgets/auth_submit_button.dart';
 import 'package:spotshare/features/auth/presentation/widgets/email_field.dart';
+import 'package:spotshare/features/auth/presentation/widgets/google_sign_in_button.dart';
 import 'package:spotshare/features/auth/presentation/widgets/password_field.dart';
 
 /// Email / password sign-in.
@@ -87,6 +89,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             onPressed: _isValid ? _submit : null,
           ),
         ),
+        const AuthOrDivider(),
+        const GoogleSignInButton(),
         const _SignUpLink(),
       ],
     );
