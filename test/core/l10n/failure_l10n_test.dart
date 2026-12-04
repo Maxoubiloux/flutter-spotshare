@@ -1,0 +1,54 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:spotshare/core/error/failure.dart';
+import 'package:spotshare/core/l10n/failure_l10n.dart';
+import 'package:spotshare/core/widgets/app_error_view.dart';
+
+import '../../helpers/pump_app.dart';
+
+void main() {
+  /// Displays the translated message of [failure] in [locale].
+  Future<void> pumpMessage(
+    WidgetTester tester,
+    Failure failure,
+    Locale locale,
+  ) {
+    return tester.pumpApp(
+      Builder(builder: (context) => Text(failure.toMessage(context))),
+      locale: locale,
+    );
+  }
+
+  testWidgets('NetworkFailure is translated in french and english', (
+    tester,
+  ) async {
+    await pumpMessage(tester, const NetworkFailure(), const Locale('fr'));
+    expect(find.text('Pas de connexion réseau'), findsOneWidget);
+
+    await pumpMessage(tester, const NetworkFailure(), const Locale('en'));
+    expect(find.text('No network connection'), findsOneWidget);
+  });
+
+  testWidgets('each failure variant has its own message', (tester) async {
+    const expected = {
+      NetworkFailure(): 'Pas de connexion réseau',
+      PermissionFailure(): 'Action non autorisée',
+      NotFoundFailure(): 'Élément introuvable',
+      ValidationFailure('title'): 'Données invalides',
+      AuthFailure('wrong-password'): "Erreur d'authentification",
+      UnknownFailure(): 'Une erreur est survenue',
+    };
+    for (final MapEntry(key: failure, value: message) in expected.entries) {
+      await pumpMessage(tester, failure, const Locale('fr'));
+      expect(find.text(message), findsOneWidget, reason: '$failure');
+    }
+  });
+
+  testWidgets('AppErrorView shows the translated failure', (tester) async {
+    await tester.pumpApp(const AppErrorView(error: NotFoundFailure()));
+    expect(find.text('Élément introuvable'), findsOneWidget);
+
+    await tester.pumpApp(AppErrorView(error: Exception('raw')));
+    expect(find.text('Une erreur est survenue'), findsOneWidget);
+  });
+}
