@@ -40,9 +40,9 @@ class ConnectivityService {
       final addresses = await InternetAddress.lookup('firestore.googleapis.com')
           .timeout(const Duration(seconds: 3));
       return addresses.isNotEmpty && addresses.first.rawAddress.isNotEmpty;
-    } on SocketException {
-      return false;
-    } on TimeoutException {
+    } on Exception {
+      // SocketException, TimeoutException or anything else the lookup throws:
+      // the backend is not reachable, which is an answer, not an error.
       return false;
     }
   }
