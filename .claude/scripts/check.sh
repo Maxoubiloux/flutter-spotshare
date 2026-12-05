@@ -36,6 +36,7 @@ else
   if [[ -f functions/package.json ]]; then
     step "functions lint"  npm --prefix functions run lint
     step "functions build" npm --prefix functions run build
+    step "functions test"  npm --prefix functions test
   fi
 fi
 

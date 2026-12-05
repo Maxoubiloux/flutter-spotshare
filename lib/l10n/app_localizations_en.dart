@@ -97,6 +97,94 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validationLocationRequired => 'Choose a location';
 
   @override
+  String get authSignInTitle => 'Sign in';
+
+  @override
+  String get authSignUpTitle => 'Create an account';
+
+  @override
+  String get authForgotPasswordTitle => 'Forgot password';
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get authDisplayName => 'Display name';
+
+  @override
+  String get authShowPassword => 'Show password';
+
+  @override
+  String get authHidePassword => 'Hide password';
+
+  @override
+  String get authSignIn => 'Sign in';
+
+  @override
+  String get authSignUp => 'Sign up';
+
+  @override
+  String get authWithGoogle => 'Continue with Google';
+
+  @override
+  String get authOr => 'or';
+
+  @override
+  String get authForgotPassword => 'Forgot password?';
+
+  @override
+  String get authResetHint =>
+      'Enter your email: we will send you a link to choose a new password.';
+
+  @override
+  String get authSendReset => 'Send the link';
+
+  @override
+  String get authResetSent => 'Reset email sent';
+
+  @override
+  String get authNoAccount => 'No account yet?';
+
+  @override
+  String get authSignOut => 'Sign out';
+
+  @override
+  String get validationEmail => 'Invalid email';
+
+  @override
+  String get validationPassword => 'At least 8 characters';
+
+  @override
+  String get validationDisplayName => '2 to 40 characters';
+
+  @override
+  String get authErrorInvalidCredential => 'Wrong email or password';
+
+  @override
+  String get authErrorEmailInUse => 'This email is already in use';
+
+  @override
+  String get authErrorTooManyRequests => 'Too many attempts, try again later';
+
+  @override
+  String get authErrorUserDisabled => 'This account has been disabled';
+
+  @override
+  String get locationDenied => 'Allow location access to use your position';
+
+  @override
+  String get locationDisabled => 'Turn on device location';
+
+  @override
+  String get locationOpenSettings => 'Open settings';
+
+  @override
+  String get locationUnavailable => 'Position unavailable';
+
+  @override
   String get mediaCamera => 'Take a photo';
 
   @override

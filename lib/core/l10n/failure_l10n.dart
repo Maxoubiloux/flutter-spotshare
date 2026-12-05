@@ -12,8 +12,14 @@ extension FailureL10n on Failure {
     // Exhaustive switch on the sealed class, without `default`: adding a new
     // Failure subclass breaks compilation here until it gets a message.
     return switch (this) {
-      NetworkFailure() => l10n.errorNetwork,
+      NetworkFailure(:final message) => switch (message) {
+        // GPS too slow and no known position (LocationRepositoryImpl).
+        'location-timeout' => l10n.locationUnavailable,
+        _ => l10n.errorNetwork,
+      },
       PermissionFailure(:final message) => switch (message) {
+        'location-denied' => l10n.locationDenied,
+        'location-disabled' => l10n.locationDisabled,
         'camera-denied' => l10n.mediaCameraDenied,
         'gallery-denied' => l10n.mediaGalleryDenied,
         _ => l10n.errorPermission,
@@ -26,9 +32,22 @@ extension FailureL10n on Failure {
         'tags-count' => l10n.validationTagsCount,
         'photos-count' => l10n.validationPhotosCount,
         'location-required' => l10n.validationLocationRequired,
+        'email-invalid' => l10n.validationEmail,
+        'password-too-short' => l10n.validationPassword,
+        'display-name-length' => l10n.validationDisplayName,
         _ => l10n.errorValidation,
       },
-      AuthFailure() => l10n.errorAuth,
+      // The message is the Firebase Auth code (see AuthRepositoryImpl).
+      AuthFailure(:final message) => switch (message) {
+        'invalid-credential' => l10n.authErrorInvalidCredential,
+        'email-already-in-use' => l10n.authErrorEmailInUse,
+        'too-many-requests' => l10n.authErrorTooManyRequests,
+        'user-disabled' => l10n.authErrorUserDisabled,
+        // Firebase's own minimum (6) is below ours (8, checked first by the
+        // use case), so showing our rule is always accurate.
+        'weak-password' => l10n.validationPassword,
+        _ => l10n.errorAuth,
+      },
       UnknownFailure() => l10n.errorUnknown,
     };
   }

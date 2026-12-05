@@ -60,6 +60,36 @@ void main() {
     }
   });
 
+  testWidgets('auth codes map to their message', (tester) async {
+    const expected = {
+      ValidationFailure('email-invalid'): 'Email invalide',
+      ValidationFailure('password-too-short'): '8 caractères minimum',
+      ValidationFailure('display-name-length'): 'Entre 2 et 40 caractères',
+      AuthFailure('invalid-credential'): 'Email ou mot de passe incorrect',
+      AuthFailure('email-already-in-use'): 'Cet email est déjà utilisé',
+      AuthFailure('too-many-requests'):
+          'Trop de tentatives, réessayez plus tard',
+    };
+    for (final MapEntry(key: failure, value: message) in expected.entries) {
+      await pumpMessage(tester, failure, const Locale('fr'));
+      expect(find.text(message), findsOneWidget, reason: '$failure');
+    }
+  });
+
+  testWidgets('location codes map to their message', (tester) async {
+    const expected = {
+      PermissionFailure('location-denied'):
+          'Autorisez la localisation pour utiliser votre position',
+      PermissionFailure('location-disabled'):
+          "Activez la localisation de l'appareil",
+      NetworkFailure('location-timeout'): 'Position indisponible',
+    };
+    for (final MapEntry(key: failure, value: message) in expected.entries) {
+      await pumpMessage(tester, failure, const Locale('fr'));
+      expect(find.text(message), findsOneWidget, reason: '$failure');
+    }
+  });
+
   testWidgets('media permission codes map to their message', (tester) async {
     await pumpMessage(
       tester,

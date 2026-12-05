@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_storage/firebase_storage.dart';
@@ -23,6 +24,17 @@ const emulatorHost = String.fromEnvironment(
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // App Check proves to our Cloud Functions that calls come from the genuine
+  // app (geocoding uses a paid key). Debug builds use the debug provider:
+  // its token, printed in the logs, is registered in the Firebase console.
+  await FirebaseAppCheck.instance.activate(
+    providerAndroid: kDebugMode
+        ? const AndroidDebugProvider()
+        : const AndroidPlayIntegrityProvider(),
+    providerApple: kDebugMode
+        ? const AppleDebugProvider()
+        : const AppleDeviceCheckProvider(),
+  );
   // Never talk to the emulators from a release build, whatever the env file says.
   if (kDebugMode && useEmulators) {
     await FirebaseAuth.instance.useAuthEmulator(emulatorHost, 9099);
