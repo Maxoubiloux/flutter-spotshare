@@ -115,5 +115,105 @@
   "validationLocationRequired": "Choisissez une localisation",
   "@validationLocationRequired": {
     "description": "Form error: no location picked."
+  },
+  "authSignInTitle": "Connexion",
+  "@authSignInTitle": {
+    "description": "Title of the login page."
+  },
+  "authSignUpTitle": "Créer un compte",
+  "@authSignUpTitle": {
+    "description": "Title of the register page."
+  },
+  "authForgotPasswordTitle": "Mot de passe oublié",
+  "@authForgotPasswordTitle": {
+    "description": "Title of the password reset page."
+  },
+  "authEmail": "Email",
+  "@authEmail": {
+    "description": "Label of the email field."
+  },
+  "authPassword": "Mot de passe",
+  "@authPassword": {
+    "description": "Label of the password field."
+  },
+  "authDisplayName": "Pseudo",
+  "@authDisplayName": {
+    "description": "Label of the display name field (register)."
+  },
+  "authShowPassword": "Afficher le mot de passe",
+  "@authShowPassword": {
+    "description": "Tooltip of the button that reveals the password."
+  },
+  "authHidePassword": "Masquer le mot de passe",
+  "@authHidePassword": {
+    "description": "Tooltip of the button that hides the password."
+  },
+  "authSignIn": "Se connecter",
+  "@authSignIn": {
+    "description": "Submit button of the login page."
+  },
+  "authSignUp": "S'inscrire",
+  "@authSignUp": {
+    "description": "Submit button of the register page, and link to it."
+  },
+  "authWithGoogle": "Continuer avec Google",
+  "@authWithGoogle": {
+    "description": "Google sign-in button."
+  },
+  "authOr": "ou",
+  "@authOr": {
+    "description": "Separator between the email form and the Google button."
+  },
+  "authForgotPassword": "Mot de passe oublié ?",
+  "@authForgotPassword": {
+    "description": "Link from the login page to the reset page."
+  },
+  "authResetHint": "Saisissez votre email : nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+  "@authResetHint": {
+    "description": "Explanation on the password reset page."
+  },
+  "authSendReset": "Envoyer le lien",
+  "@authSendReset": {
+    "description": "Submit button of the password reset page."
+  },
+  "authResetSent": "Email de réinitialisation envoyé",
+  "@authResetSent": {
+    "description": "Snackbar after the reset email was sent."
+  },
+  "authNoAccount": "Pas encore de compte ?",
+  "@authNoAccount": {
+    "description": "Text before the sign-up link on the login page."
+  },
+  "authSignOut": "Se déconnecter",
+  "@authSignOut": {
+    "description": "Sign-out button."
+  },
+  "validationEmail": "Email invalide",
+  "@validationEmail": {
+    "description": "Form error: malformed email."
+  },
+  "validationPassword": "8 caractères minimum",
+  "@validationPassword": {
+    "description": "Form error: password too short."
+  },
+  "validationDisplayName": "Entre 2 et 40 caractères",
+  "@validationDisplayName": {
+    "description": "Form error: display name length out of bounds."
+  },
+  "authErrorInvalidCredential": "Email ou mot de passe incorrect",
+  "@authErrorInvalidCredential": {
+    "description": "Auth error: wrong email or password."
+  },
+  "authErrorEmailInUse": "Cet email est déjà utilisé",
+  "@authErrorEmailInUse": {
+    "description": "Auth error: an account already exists with this email."
+  },
+  "authErrorTooManyRequests": "Trop de tentatives, réessayez plus tard",
+  "@authErrorTooManyRequests": {
+    "description": "Auth error: rate limited by Firebase."
+  },
+  "authErrorUserDisabled": "Ce compte a été désactivé",
+  "@authErrorUserDisabled": {
+    "description": "Auth error: account disabled by an admin."
   }
 }
