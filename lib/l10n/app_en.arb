@@ -53,5 +53,9 @@
   "authErrorInvalidCredential": "Wrong email or password",
   "authErrorEmailInUse": "This email is already in use",
   "authErrorTooManyRequests": "Too many attempts, try again later",
-  "authErrorUserDisabled": "This account has been disabled"
+  "authErrorUserDisabled": "This account has been disabled",
+  "locationDenied": "Allow location access to use your position",
+  "locationDisabled": "Turn on device location",
+  "locationOpenSettings": "Open settings",
+  "locationUnavailable": "Position unavailable"
 }

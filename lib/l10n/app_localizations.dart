@@ -421,6 +421,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ce compte a été désactivé'**
   String get authErrorUserDisabled;
+
+  /// Location permission refused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorisez la localisation pour utiliser votre position'**
+  String get locationDenied;
+
+  /// Location turned off in the device settings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activez la localisation de l\'appareil'**
+  String get locationDisabled;
+
+  /// Button opening the app settings to grant the location permission.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les réglages'**
+  String get locationOpenSettings;
+
+  /// No GPS fix in time and no known position.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position indisponible'**
+  String get locationUnavailable;
 }
 
 class _AppLocalizationsDelegate

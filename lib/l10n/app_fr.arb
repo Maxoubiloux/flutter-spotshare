@@ -215,5 +215,21 @@
   "authErrorUserDisabled": "Ce compte a été désactivé",
   "@authErrorUserDisabled": {
     "description": "Auth error: account disabled by an admin."
+  },
+  "locationDenied": "Autorisez la localisation pour utiliser votre position",
+  "@locationDenied": {
+    "description": "Location permission refused."
+  },
+  "locationDisabled": "Activez la localisation de l'appareil",
+  "@locationDisabled": {
+    "description": "Location turned off in the device settings."
+  },
+  "locationOpenSettings": "Ouvrir les réglages",
+  "@locationOpenSettings": {
+    "description": "Button opening the app settings to grant the location permission."
+  },
+  "locationUnavailable": "Position indisponible",
+  "@locationUnavailable": {
+    "description": "No GPS fix in time and no known position."
   }
 }

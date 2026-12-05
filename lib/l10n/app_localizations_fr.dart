@@ -173,4 +173,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authErrorUserDisabled => 'Ce compte a été désactivé';
+
+  @override
+  String get locationDenied =>
+      'Autorisez la localisation pour utiliser votre position';
+
+  @override
+  String get locationDisabled => 'Activez la localisation de l\'appareil';
+
+  @override
+  String get locationOpenSettings => 'Ouvrir les réglages';
+
+  @override
+  String get locationUnavailable => 'Position indisponible';
 }

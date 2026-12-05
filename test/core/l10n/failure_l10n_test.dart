@@ -76,6 +76,20 @@ void main() {
     }
   });
 
+  testWidgets('location codes map to their message', (tester) async {
+    const expected = {
+      PermissionFailure('location-denied'):
+          'Autorisez la localisation pour utiliser votre position',
+      PermissionFailure('location-disabled'):
+          "Activez la localisation de l'appareil",
+      NetworkFailure('location-timeout'): 'Position indisponible',
+    };
+    for (final MapEntry(key: failure, value: message) in expected.entries) {
+      await pumpMessage(tester, failure, const Locale('fr'));
+      expect(find.text(message), findsOneWidget, reason: '$failure');
+    }
+  });
+
   testWidgets('AppErrorView shows the translated failure', (tester) async {
     await tester.pumpApp(const AppErrorView(error: NotFoundFailure()));
     expect(find.text('Élément introuvable'), findsOneWidget);

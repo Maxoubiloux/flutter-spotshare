@@ -171,4 +171,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorUserDisabled => 'This account has been disabled';
+
+  @override
+  String get locationDenied => 'Allow location access to use your position';
+
+  @override
+  String get locationDisabled => 'Turn on device location';
+
+  @override
+  String get locationOpenSettings => 'Open settings';
+
+  @override
+  String get locationUnavailable => 'Position unavailable';
 }

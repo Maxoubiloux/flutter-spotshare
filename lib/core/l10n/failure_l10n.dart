@@ -12,8 +12,16 @@ extension FailureL10n on Failure {
     // Exhaustive switch on the sealed class, without `default`: adding a new
     // Failure subclass breaks compilation here until it gets a message.
     return switch (this) {
-      NetworkFailure() => l10n.errorNetwork,
-      PermissionFailure() => l10n.errorPermission,
+      NetworkFailure(:final message) => switch (message) {
+        // GPS too slow and no known position (LocationRepositoryImpl).
+        'location-timeout' => l10n.locationUnavailable,
+        _ => l10n.errorNetwork,
+      },
+      PermissionFailure(:final message) => switch (message) {
+        'location-denied' => l10n.locationDenied,
+        'location-disabled' => l10n.locationDisabled,
+        _ => l10n.errorPermission,
+      },
       NotFoundFailure() => l10n.errorNotFound,
       // The message is a code set by the domain rules (see SpotRules).
       ValidationFailure(:final message) => switch (message) {
