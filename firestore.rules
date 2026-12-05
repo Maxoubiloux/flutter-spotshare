@@ -11,6 +11,12 @@ service cloud.firestore {
     }
     function validString(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
 
+    // ---- spots (F13: read and delete; create / update added in F33) ----
+    match /spots/{spotId} {
+      allow read: if signedIn();
+      allow delete: if signedIn() && resource.data.authorId == request.auth.uid;
+    }
+
     // ---- Collection blocks are added by later tickets above this line ----
 
     // Deny-all by default: anything not explicitly allowed is refused.

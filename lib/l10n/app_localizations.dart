@@ -272,6 +272,156 @@ abstract class AppLocalizations {
   /// **'Choisissez une localisation'**
   String get validationLocationRequired;
 
+  /// Title of the login page.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion'**
+  String get authSignInTitle;
+
+  /// Title of the register page.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get authSignUpTitle;
+
+  /// Title of the password reset page.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié'**
+  String get authForgotPasswordTitle;
+
+  /// Label of the email field.
+  ///
+  /// In fr, this message translates to:
+  /// **'Email'**
+  String get authEmail;
+
+  /// Label of the password field.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get authPassword;
+
+  /// Label of the display name field (register).
+  ///
+  /// In fr, this message translates to:
+  /// **'Pseudo'**
+  String get authDisplayName;
+
+  /// Tooltip of the button that reveals the password.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher le mot de passe'**
+  String get authShowPassword;
+
+  /// Tooltip of the button that hides the password.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer le mot de passe'**
+  String get authHidePassword;
+
+  /// Submit button of the login page.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get authSignIn;
+
+  /// Submit button of the register page, and link to it.
+  ///
+  /// In fr, this message translates to:
+  /// **'S\'inscrire'**
+  String get authSignUp;
+
+  /// Google sign-in button.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec Google'**
+  String get authWithGoogle;
+
+  /// Separator between the email form and the Google button.
+  ///
+  /// In fr, this message translates to:
+  /// **'ou'**
+  String get authOr;
+
+  /// Link from the login page to the reset page.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié ?'**
+  String get authForgotPassword;
+
+  /// Explanation on the password reset page.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez votre email : nous vous enverrons un lien pour choisir un nouveau mot de passe.'**
+  String get authResetHint;
+
+  /// Submit button of the password reset page.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer le lien'**
+  String get authSendReset;
+
+  /// Snackbar after the reset email was sent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Email de réinitialisation envoyé'**
+  String get authResetSent;
+
+  /// Text before the sign-up link on the login page.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de compte ?'**
+  String get authNoAccount;
+
+  /// Sign-out button.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get authSignOut;
+
+  /// Form error: malformed email.
+  ///
+  /// In fr, this message translates to:
+  /// **'Email invalide'**
+  String get validationEmail;
+
+  /// Form error: password too short.
+  ///
+  /// In fr, this message translates to:
+  /// **'8 caractères minimum'**
+  String get validationPassword;
+
+  /// Form error: display name length out of bounds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre 2 et 40 caractères'**
+  String get validationDisplayName;
+
+  /// Auth error: wrong email or password.
+  ///
+  /// In fr, this message translates to:
+  /// **'Email ou mot de passe incorrect'**
+  String get authErrorInvalidCredential;
+
+  /// Auth error: an account already exists with this email.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet email est déjà utilisé'**
+  String get authErrorEmailInUse;
+
+  /// Auth error: rate limited by Firebase.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop de tentatives, réessayez plus tard'**
+  String get authErrorTooManyRequests;
+
+  /// Auth error: account disabled by an admin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce compte a été désactivé'**
+  String get authErrorUserDisabled;
+
   /// Location permission refused.
   ///
   /// In fr, this message translates to:

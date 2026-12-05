@@ -98,6 +98,83 @@ class AppLocalizationsFr extends AppLocalizations {
   String get validationLocationRequired => 'Choisissez une localisation';
 
   @override
+  String get authSignInTitle => 'Connexion';
+
+  @override
+  String get authSignUpTitle => 'Créer un compte';
+
+  @override
+  String get authForgotPasswordTitle => 'Mot de passe oublié';
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authPassword => 'Mot de passe';
+
+  @override
+  String get authDisplayName => 'Pseudo';
+
+  @override
+  String get authShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get authHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String get authSignIn => 'Se connecter';
+
+  @override
+  String get authSignUp => 'S\'inscrire';
+
+  @override
+  String get authWithGoogle => 'Continuer avec Google';
+
+  @override
+  String get authOr => 'ou';
+
+  @override
+  String get authForgotPassword => 'Mot de passe oublié ?';
+
+  @override
+  String get authResetHint =>
+      'Saisissez votre email : nous vous enverrons un lien pour choisir un nouveau mot de passe.';
+
+  @override
+  String get authSendReset => 'Envoyer le lien';
+
+  @override
+  String get authResetSent => 'Email de réinitialisation envoyé';
+
+  @override
+  String get authNoAccount => 'Pas encore de compte ?';
+
+  @override
+  String get authSignOut => 'Se déconnecter';
+
+  @override
+  String get validationEmail => 'Email invalide';
+
+  @override
+  String get validationPassword => '8 caractères minimum';
+
+  @override
+  String get validationDisplayName => 'Entre 2 et 40 caractères';
+
+  @override
+  String get authErrorInvalidCredential => 'Email ou mot de passe incorrect';
+
+  @override
+  String get authErrorEmailInUse => 'Cet email est déjà utilisé';
+
+  @override
+  String get authErrorTooManyRequests =>
+      'Trop de tentatives, réessayez plus tard';
+
+  @override
+  String get authErrorUserDisabled => 'Ce compte a été désactivé';
+
+  @override
   String get locationDenied =>
       'Autorisez la localisation pour utiliser votre position';
 
