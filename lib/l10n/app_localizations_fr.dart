@@ -186,4 +186,33 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get locationUnavailable => 'Position indisponible';
+
+  @override
+  String get mediaCamera => 'Prendre une photo';
+
+  @override
+  String get mediaGallery => 'Choisir dans la galerie';
+
+  @override
+  String get mediaAddPhoto => 'Ajouter une photo';
+
+  @override
+  String get mediaRemovePhoto => 'Retirer la photo';
+
+  @override
+  String get mediaUsePhoto => 'Utiliser cette photo';
+
+  @override
+  String get mediaCameraDenied => 'L\'accès à l\'appareil photo est refusé';
+
+  @override
+  String get mediaGalleryDenied => 'L\'accès aux photos est refusé';
+
+  @override
+  String get mediaOpenSettings => 'Ouvrir les réglages';
+
+  @override
+  String mediaUploading(int percent) {
+    return 'Envoi des photos… $percent %';
+  }
 }

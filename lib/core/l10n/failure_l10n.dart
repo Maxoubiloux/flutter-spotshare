@@ -20,6 +20,8 @@ extension FailureL10n on Failure {
       PermissionFailure(:final message) => switch (message) {
         'location-denied' => l10n.locationDenied,
         'location-disabled' => l10n.locationDisabled,
+        'camera-denied' => l10n.mediaCameraDenied,
+        'gallery-denied' => l10n.mediaGalleryDenied,
         _ => l10n.errorPermission,
       },
       NotFoundFailure() => l10n.errorNotFound,

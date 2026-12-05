@@ -90,6 +90,22 @@ void main() {
     }
   });
 
+  testWidgets('media permission codes map to their message', (tester) async {
+    await pumpMessage(
+      tester,
+      const PermissionFailure('camera-denied'),
+      const Locale('fr'),
+    );
+    expect(find.text("L'accès à l'appareil photo est refusé"), findsOneWidget);
+
+    await pumpMessage(
+      tester,
+      const PermissionFailure('gallery-denied'),
+      const Locale('en'),
+    );
+    expect(find.text('Photo access is denied'), findsOneWidget);
+  });
+
   testWidgets('AppErrorView shows the translated failure', (tester) async {
     await tester.pumpApp(const AppErrorView(error: NotFoundFailure()));
     expect(find.text('Élément introuvable'), findsOneWidget);

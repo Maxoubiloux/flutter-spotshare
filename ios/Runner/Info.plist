@@ -66,6 +66,10 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>SpotShare uses the camera to take photos of the spots you share.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>SpotShare lets you pick photos of a spot from your library.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>SpotShare uses your position to place new spots and show the spots around you.</string>
 	<key>CFBundleLocalizations</key>

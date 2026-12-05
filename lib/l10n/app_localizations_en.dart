@@ -183,4 +183,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationUnavailable => 'Position unavailable';
+
+  @override
+  String get mediaCamera => 'Take a photo';
+
+  @override
+  String get mediaGallery => 'Choose from gallery';
+
+  @override
+  String get mediaAddPhoto => 'Add a photo';
+
+  @override
+  String get mediaRemovePhoto => 'Remove photo';
+
+  @override
+  String get mediaUsePhoto => 'Use this photo';
+
+  @override
+  String get mediaCameraDenied => 'Camera access is denied';
+
+  @override
+  String get mediaGalleryDenied => 'Photo access is denied';
+
+  @override
+  String get mediaOpenSettings => 'Open settings';
+
+  @override
+  String mediaUploading(int percent) {
+    return 'Uploading photos… $percent%';
+  }
 }

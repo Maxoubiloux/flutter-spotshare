@@ -57,5 +57,14 @@
   "locationDenied": "Allow location access to use your position",
   "locationDisabled": "Turn on device location",
   "locationOpenSettings": "Open settings",
-  "locationUnavailable": "Position unavailable"
+  "locationUnavailable": "Position unavailable",
+  "mediaCamera": "Take a photo",
+  "mediaGallery": "Choose from gallery",
+  "mediaAddPhoto": "Add a photo",
+  "mediaRemovePhoto": "Remove photo",
+  "mediaUsePhoto": "Use this photo",
+  "mediaCameraDenied": "Camera access is denied",
+  "mediaGalleryDenied": "Photo access is denied",
+  "mediaOpenSettings": "Open settings",
+  "mediaUploading": "Uploading photos… {percent}%"
 }
