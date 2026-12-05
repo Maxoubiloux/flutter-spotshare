@@ -7,6 +7,7 @@ import 'package:spotshare/app.dart';
 import 'package:spotshare/core/router/routes.dart';
 import 'package:spotshare/features/auth/domain/entities/app_user.dart';
 import 'package:spotshare/features/auth/presentation/auth_providers.dart';
+import 'package:spotshare/features/auth/presentation/pages/login_page.dart';
 
 void main() {
   const user = AppUser(uid: 'u1', email: 'u1@test.dev');
@@ -59,6 +60,6 @@ void main() {
     auth.add(null);
     await tester.pumpAndSettle();
 
-    expect(find.text(Routes.login), findsOneWidget);
+    expect(find.byType(LoginPage), findsOneWidget);
   });
 }

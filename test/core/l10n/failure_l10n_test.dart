@@ -60,6 +60,22 @@ void main() {
     }
   });
 
+  testWidgets('auth codes map to their message', (tester) async {
+    const expected = {
+      ValidationFailure('email-invalid'): 'Email invalide',
+      ValidationFailure('password-too-short'): '8 caractères minimum',
+      ValidationFailure('display-name-length'): 'Entre 2 et 40 caractères',
+      AuthFailure('invalid-credential'): 'Email ou mot de passe incorrect',
+      AuthFailure('email-already-in-use'): 'Cet email est déjà utilisé',
+      AuthFailure('too-many-requests'):
+          'Trop de tentatives, réessayez plus tard',
+    };
+    for (final MapEntry(key: failure, value: message) in expected.entries) {
+      await pumpMessage(tester, failure, const Locale('fr'));
+      expect(find.text(message), findsOneWidget, reason: '$failure');
+    }
+  });
+
   testWidgets('AppErrorView shows the translated failure', (tester) async {
     await tester.pumpApp(const AppErrorView(error: NotFoundFailure()));
     expect(find.text('Élément introuvable'), findsOneWidget);
