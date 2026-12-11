@@ -33,7 +33,7 @@ void main() {
     final container = containerFor(author);
     final states = <SubmitState>[];
     container.listen(
-      commentComposerControllerProvider,
+      commentComposerControllerProvider('spot-1'),
       (_, next) => states.add(next),
       fireImmediately: true,
     );
@@ -50,9 +50,9 @@ void main() {
         .thenAnswer((_) async => Success(comment));
 
     final controller = container.read(
-      commentComposerControllerProvider.notifier,
+      commentComposerControllerProvider('spot-1').notifier,
     );
-    await controller.submit(spotId: 'spot-1', text: 'Salut !');
+    await controller.submit(text: 'Salut !');
     controller.reset();
 
     expect(states, [
@@ -65,15 +65,15 @@ void main() {
 
   test('requires a signed-in author before calling the use case', () async {
     final container = containerFor(null);
-    container.listen(commentComposerControllerProvider, (_, _) {});
+    container.listen(commentComposerControllerProvider('spot-1'), (_, _) {});
 
     final controller = container.read(
-      commentComposerControllerProvider.notifier,
+      commentComposerControllerProvider('spot-1').notifier,
     );
-    await controller.submit(spotId: 'spot-1', text: 'Salut !');
+    await controller.submit(text: 'Salut !');
 
     expect(
-      container.read(commentComposerControllerProvider),
+      container.read(commentComposerControllerProvider('spot-1')),
       isA<SubmitFailure>().having(
         (state) => state.failure,
         'failure',

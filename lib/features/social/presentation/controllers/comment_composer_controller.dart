@@ -5,10 +5,14 @@ import 'package:spotshare/features/auth/presentation/auth_providers.dart';
 import 'package:spotshare/features/social/presentation/social_providers.dart';
 
 class CommentComposerController extends Notifier<SubmitState> {
+  CommentComposerController(this.spotId);
+
+  final String spotId;
+
   @override
   SubmitState build() => const SubmitInitial();
 
-  Future<void> submit({required String spotId, required String text}) async {
+  Future<void> submit({required String text}) async {
     if (state is SubmitLoading) return;
 
     final author = ref.read(authStateProvider).value;
@@ -37,7 +41,7 @@ class CommentComposerController extends Notifier<SubmitState> {
   }
 }
 
-final commentComposerControllerProvider =
-    NotifierProvider.autoDispose<CommentComposerController, SubmitState>(
+final commentComposerControllerProvider = NotifierProvider.autoDispose
+    .family<CommentComposerController, SubmitState, String>(
       CommentComposerController.new,
     );

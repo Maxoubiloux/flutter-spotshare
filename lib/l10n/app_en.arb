@@ -66,5 +66,13 @@
   "mediaCameraDenied": "Camera access is denied",
   "mediaGalleryDenied": "Photo access is denied",
   "mediaOpenSettings": "Open settings",
-  "mediaUploading": "Uploading photos… {percent}%"
+  "mediaUploading": "Uploading photos… {percent}%",
+  "commentsTitle": "Comments",
+  "commentsEmpty": "Be the first to comment",
+  "commentsHint": "Add a comment…",
+  "commentsSend": "Send",
+  "commentsDelete": "Delete comment",
+  "commentsAnonymous": "User",
+  "commentsCount": "{count, plural, =0{No comments} =1{1 comment} other{{count} comments}}",
+  "validationComment": "Between 1 and 500 characters"
 }

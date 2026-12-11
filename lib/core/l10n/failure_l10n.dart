@@ -35,6 +35,7 @@ extension FailureL10n on Failure {
         'email-invalid' => l10n.validationEmail,
         'password-too-short' => l10n.validationPassword,
         'display-name-length' => l10n.validationDisplayName,
+        'comment-length' => l10n.validationComment,
         _ => l10n.errorValidation,
       },
       // The message is the Firebase Auth code (see AuthRepositoryImpl).
