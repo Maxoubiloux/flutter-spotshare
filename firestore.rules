@@ -15,6 +15,22 @@ service cloud.firestore {
     match /spots/{spotId} {
       allow read: if signedIn();
       allow delete: if signedIn() && resource.data.authorId == request.auth.uid;
+
+      match /comments/{commentId} {
+        allow read: if signedIn();
+        allow create: if isSelf(request.resource.data.authorId)
+          && exists(/databases/$(database)/documents/spots/$(spotId))
+          && request.resource.data.keys().hasOnly([
+            'authorId', 'authorName', 'authorAvatar', 'text', 'createdAt'
+          ])
+          && request.resource.data.authorName is string
+          && (request.resource.data.get('authorAvatar', null) == null
+            || request.resource.data.authorAvatar is string)
+          && validString(request.resource.data.text, 1, 500)
+          && request.resource.data.createdAt is timestamp;
+        allow update: if false;
+        allow delete: if isSelf(resource.data.authorId);
+      }
     }
 
     // ---- Collection blocks are added by later tickets above this line ----
