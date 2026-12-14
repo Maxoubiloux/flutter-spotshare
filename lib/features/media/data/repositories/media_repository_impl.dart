@@ -26,13 +26,14 @@ class MediaRepositoryImpl implements MediaRepository {
   final Uuid _uuid;
 
   @override
-  Future<Result<LocalPhoto?>> pick(PhotoSource source) => _guard(() async {
-    final file = await _picker.pickImage(switch (source) {
-      PhotoSource.camera => ImageSource.camera,
-      PhotoSource.gallery => ImageSource.gallery,
-    });
-    return file == null ? null : _persist(file);
-  });
+  Future<Result<LocalPhoto?>> pick(PhotoSource source, {int? maxWidth}) =>
+      _guard(() async {
+        final file = await _picker.pickImage(switch (source) {
+          PhotoSource.camera => ImageSource.camera,
+          PhotoSource.gallery => ImageSource.gallery,
+        }, maxWidth: maxWidth?.toDouble());
+        return file == null ? null : _persist(file);
+      });
 
   @override
   Future<Result<List<LocalPhoto>>> pickMultiple({required int max}) =>

@@ -42,6 +42,15 @@ void main() {
     verifyNever(() => repository.compress(any()));
   });
 
+  test('passes the requested max width to the repository', () async {
+    when(() => repository.pick(any(), maxWidth: any(named: 'maxWidth')))
+        .thenAnswer((_) async => const Success(null));
+
+    await pickPhoto(PhotoSource.gallery, maxWidth: 512);
+
+    verify(() => repository.pick(PhotoSource.gallery, maxWidth: 512)).called(1);
+  });
+
   test('compresses the picked photo', () async {
     when(() => repository.pick(any()))
         .thenAnswer((_) async => const Success(raw));

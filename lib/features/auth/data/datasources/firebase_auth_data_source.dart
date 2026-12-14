@@ -21,7 +21,12 @@ class FirebaseAuthDataSource {
   /// Firebase stores the session (a refresh token) on the device and
   /// renews the short-lived ID token by itself: this stream starts with
   /// the restored user after an app restart.
-  Stream<User?> authStateChanges() => _auth.authStateChanges();
+  ///
+  /// `userChanges` rather than `authStateChanges`: it also emits when the
+  /// user's profile changes, e.g. the display name saved right after an
+  /// email sign-up. The profile (F11) needs that second event to store the
+  /// real name.
+  Stream<User?> authStateChanges() => _auth.userChanges();
 
   Future<User> signInWithEmail(String email, String password) async {
     final credential = await _auth.signInWithEmailAndPassword(

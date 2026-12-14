@@ -8,8 +8,9 @@ abstract interface class MediaRepository {
   /// `<documents>/pending_photos/<uuid>.jpg`.
   ///
   /// `Success(null)` when the user cancels; `PermissionFailure` when the
-  /// camera or the photo library access is refused.
-  Future<Result<LocalPhoto?>> pick(PhotoSource source);
+  /// camera or the photo library access is refused. [maxWidth] (pixels)
+  /// shrinks the photo at capture, e.g. 512 for an avatar.
+  Future<Result<LocalPhoto?>> pick(PhotoSource source, {int? maxWidth});
 
   /// Gallery multi-selection, at most [max] photos.
   Future<Result<List<LocalPhoto>>> pickMultiple({required int max});

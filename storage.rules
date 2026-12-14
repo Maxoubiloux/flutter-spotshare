@@ -17,6 +17,13 @@ service firebase.storage {
       allow delete: if isSelf(uid);
     }
 
+    // ---- Avatars (F11): avatars/{uid}/avatar.jpg ----
+    // Only the one file the app writes: no other uploads under the folder.
+    match /avatars/{uid}/avatar.jpg {
+      allow read: if signedIn();
+      allow create, update: if isSelf(uid) && isImage() && under(2);
+    }
+
     // ---- Path blocks are added by later tickets above this line ----
 
     // Deny-all by default: anything not explicitly allowed is refused.

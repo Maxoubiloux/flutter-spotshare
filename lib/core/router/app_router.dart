@@ -10,6 +10,8 @@ import 'package:spotshare/features/auth/presentation/auth_providers.dart';
 import 'package:spotshare/features/auth/presentation/pages/forgot_password_page.dart';
 import 'package:spotshare/features/auth/presentation/pages/login_page.dart';
 import 'package:spotshare/features/auth/presentation/pages/register_page.dart';
+import 'package:spotshare/features/profile/presentation/pages/edit_profile_page.dart';
+import 'package:spotshare/features/profile/presentation/pages/profile_page.dart';
 
 /// The application router.
 ///
@@ -64,14 +66,20 @@ final _routes = <RouteBase>[
       ),
       StatefulShellBranch(
         routes: [
-          GoRoute(path: Routes.profile, builder: _placeholder(Routes.profile)),
+          GoRoute(
+            path: Routes.profile,
+            builder: (context, state) => const ProfilePage(),
+          ),
         ],
       ),
     ],
   ),
 
   // Full-screen pages, outside the shell.
-  GoRoute(path: Routes.profileEdit, builder: _placeholder(Routes.profileEdit)),
+  GoRoute(
+    path: Routes.profileEdit,
+    builder: (context, state) => const EditProfilePage(),
+  ),
   GoRoute(path: Routes.settings, builder: _placeholder(Routes.settings)),
   // Declared BEFORE `/spot/:id`, otherwise "new" would be read as an id.
   GoRoute(path: Routes.spotNew, builder: _placeholder(Routes.spotNew)),
