@@ -215,4 +215,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String mediaUploading(int percent) {
     return 'Envoi des photos… $percent %';
   }
+
+  @override
+  String get commentsTitle => 'Commentaires';
+
+  @override
+  String get commentsEmpty => 'Soyez le premier à commenter';
+
+  @override
+  String get commentsHint => 'Ajouter un commentaire…';
+
+  @override
+  String get commentsSend => 'Envoyer';
+
+  @override
+  String get commentsDelete => 'Supprimer le commentaire';
+
+  @override
+  String get commentsAnonymous => 'Utilisateur';
+
+  @override
+  String commentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commentaires',
+      one: '1 commentaire',
+      zero: 'Aucun commentaire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get validationComment => 'Entre 1 et 500 caractères';
 }

@@ -499,6 +499,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Envoi des photos… {percent} %'**
   String mediaUploading(int percent);
+
+  /// No description provided for @commentsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commentaires'**
+  String get commentsTitle;
+
+  /// No description provided for @commentsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soyez le premier à commenter'**
+  String get commentsEmpty;
+
+  /// No description provided for @commentsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un commentaire…'**
+  String get commentsHint;
+
+  /// No description provided for @commentsSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get commentsSend;
+
+  /// No description provided for @commentsDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le commentaire'**
+  String get commentsDelete;
+
+  /// No description provided for @commentsAnonymous.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateur'**
+  String get commentsAnonymous;
+
+  /// No description provided for @commentsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun commentaire} =1{1 commentaire} other{{count} commentaires}}'**
+  String commentsCount(int count);
+
+  /// No description provided for @validationComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre 1 et 500 caractères'**
+  String get validationComment;
 }
 
 class _AppLocalizationsDelegate
