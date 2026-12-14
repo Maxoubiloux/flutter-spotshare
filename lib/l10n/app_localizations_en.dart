@@ -247,6 +247,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validationComment => 'Between 1 and 500 characters';
 
   @override
+  String get likeAdd => 'Add to favourites';
+
+  @override
+  String get likeRemove => 'Remove from favourites';
+
+  @override
+  String likeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count likes',
+      one: '1 like',
+      zero: 'No likes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get likeError => 'Could not update favourite';
+
+  @override
   String get profileTitle => 'My profile';
 
   @override

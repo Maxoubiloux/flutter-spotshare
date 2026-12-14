@@ -548,6 +548,30 @@ abstract class AppLocalizations {
   /// **'Entre 1 et 500 caractères'**
   String get validationComment;
 
+  /// No description provided for @likeAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter aux favoris'**
+  String get likeAdd;
+
+  /// No description provided for @likeRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer des favoris'**
+  String get likeRemove;
+
+  /// No description provided for @likeCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun j\'aime} =1{1 j\'aime} other{{count} j\'aime}}'**
+  String likeCount(int count);
+
+  /// No description provided for @likeError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de mettre à jour le favori'**
+  String get likeError;
+
   /// No description provided for @profileTitle.
   ///
   /// In fr, this message translates to:
