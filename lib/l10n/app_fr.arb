@@ -316,5 +316,37 @@
         "type": "int"
       }
     }
-  }
+  },
+  "ratingTitle": "Noter ce spot",
+  "ratingYourReview": "Votre avis (facultatif)",
+  "ratingSubmit": "Valider",
+  "ratingAverage": "{avg} sur 5",
+  "@ratingAverage": {
+    "placeholders": {
+      "avg": {
+        "type": "String"
+      }
+    }
+  },
+  "ratingCount": "{count, plural, =0{Aucun avis} =1{1 avis} other{{count} avis}}",
+  "@ratingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingReviewsTitle": "Avis de la communauté",
+  "ratingReviewsEmpty": "Aucun avis pour l'instant",
+  "ratingStarLabel": "{n, plural, =1{1 étoile} other{{n} étoiles}}",
+  "@ratingStarLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingRated": "Vous avez noté ce spot",
+  "validationRating": "Choisissez une note entre 1 et 5",
+  "validationReviewLength": "500 caractères maximum"
 }

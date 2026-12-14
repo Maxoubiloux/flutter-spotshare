@@ -637,6 +637,72 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'280 caractères maximum'**
   String get validationBio;
+
+  /// No description provided for @ratingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter ce spot'**
+  String get ratingTitle;
+
+  /// No description provided for @ratingYourReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre avis (facultatif)'**
+  String get ratingYourReview;
+
+  /// No description provided for @ratingSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get ratingSubmit;
+
+  /// No description provided for @ratingAverage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{avg} sur 5'**
+  String ratingAverage(String avg);
+
+  /// No description provided for @ratingCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun avis} =1{1 avis} other{{count} avis}}'**
+  String ratingCount(int count);
+
+  /// No description provided for @ratingReviewsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avis de la communauté'**
+  String get ratingReviewsTitle;
+
+  /// No description provided for @ratingReviewsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun avis pour l\'instant'**
+  String get ratingReviewsEmpty;
+
+  /// No description provided for @ratingStarLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, =1{1 étoile} other{{n} étoiles}}'**
+  String ratingStarLabel(int n);
+
+  /// No description provided for @ratingRated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez noté ce spot'**
+  String get ratingRated;
+
+  /// No description provided for @validationRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une note entre 1 et 5'**
+  String get validationRating;
+
+  /// No description provided for @validationReviewLength.
+  ///
+  /// In fr, this message translates to:
+  /// **'500 caractères maximum'**
+  String get validationReviewLength;
 }
 
 class _AppLocalizationsDelegate
