@@ -9,9 +9,10 @@ class PickPhoto {
   const PickPhoto(this._repository);
   final MediaRepository _repository;
 
-  /// `Success(null)` when the user cancels.
-  Future<Result<LocalPhoto?>> call(PhotoSource source) async {
-    final picked = await _repository.pick(source);
+  /// `Success(null)` when the user cancels. [maxWidth]: see
+  /// [MediaRepository.pick].
+  Future<Result<LocalPhoto?>> call(PhotoSource source, {int? maxWidth}) async {
+    final picked = await _repository.pick(source, maxWidth: maxWidth);
     // Cancelled (null) or failed: returned as is.
     if (picked case Success(value: final photo?)) {
       final compressed = await _repository.compress(photo);

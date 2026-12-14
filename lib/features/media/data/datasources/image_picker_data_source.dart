@@ -16,11 +16,14 @@ class ImagePickerDataSource {
 
   /// `null` when the user cancels. Throws a `PlatformException`
   /// (`camera_access_denied`, `photo_access_denied`) on refusal.
-  Future<XFile?> pickImage(ImageSource source) => _picker.pickImage(
-    source: source,
-    maxWidth: _maxWidth,
-    imageQuality: _quality,
-  );
+  ///
+  /// [maxWidth] lowers the default 2048 px (e.g. 512 for an avatar).
+  Future<XFile?> pickImage(ImageSource source, {double? maxWidth}) =>
+      _picker.pickImage(
+        source: source,
+        maxWidth: maxWidth ?? _maxWidth,
+        imageQuality: _quality,
+      );
 
   /// Gallery multi-selection. image_picker requires a limit of at least 2.
   Future<List<XFile>> pickMultiImage(int limit) => _picker.pickMultiImage(

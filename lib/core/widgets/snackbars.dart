@@ -2,8 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 /// Material 3 snackbars, shown from any widget under a [Scaffold].
 extension SnackbarsX on BuildContext {
-  /// Shows [message] with the error colours of the theme.
-  void showError(String message) {
+  /// Shows [message] with the error colours of the theme, with an
+  /// optional [action] (e.g. "Open settings" after a refused permission).
+  void showError(String message, {SnackBarAction? action}) {
     final colors = Theme.of(this).colorScheme;
     _show(
       SnackBar(
@@ -12,6 +13,7 @@ extension SnackbarsX on BuildContext {
           message,
           style: TextStyle(color: colors.onErrorContainer),
         ),
+        action: action,
       ),
     );
   }
