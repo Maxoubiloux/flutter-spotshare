@@ -348,5 +348,48 @@
   },
   "ratingRated": "Vous avez noté ce spot",
   "validationRating": "Choisissez une note entre 1 et 5",
-  "validationReviewLength": "500 caractères maximum"
+  "validationReviewLength": "500 caractères maximum",
+  "annotationTitle": "Annoter la photo",
+  "@annotationTitle": {
+    "description": "Title of the photo annotation editor."
+  },
+  "annotationUndo": "Annuler",
+  "@annotationUndo": {
+    "description": "Removes the last stroke."
+  },
+  "annotationRedo": "Rétablir",
+  "@annotationRedo": {
+    "description": "Puts back the last removed stroke."
+  },
+  "annotationClear": "Tout effacer",
+  "@annotationClear": {
+    "description": "Removes every stroke."
+  },
+  "annotationWidth": "Épaisseur",
+  "@annotationWidth": {
+    "description": "Label of the stroke width slider."
+  },
+  "annotationColor": "Couleur {name}",
+  "@annotationColor": {
+    "description": "Accessibility label of a colour of the palette.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "annotationColorRed": "rouge",
+  "annotationColorPrimary": "principale",
+  "annotationColorSecondary": "secondaire",
+  "annotationColorTertiary": "tertiaire",
+  "annotationColorWhite": "blanche",
+  "annotationColorBlack": "noire",
+  "annotationDone": "Valider",
+  "@annotationDone": {
+    "description": "Exports the annotated photo."
+  },
+  "annotationExporting": "Enregistrement de l'image…",
+  "@annotationExporting": {
+    "description": "Shown while the annotated photo is saved."
+  }
 }

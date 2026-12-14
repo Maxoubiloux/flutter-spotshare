@@ -100,5 +100,19 @@
   "ratingStarLabel": "{n, plural, =1{1 star} other{{n} stars}}",
   "ratingRated": "You rated this spot",
   "validationRating": "Pick a rating from 1 to 5",
-  "validationReviewLength": "500 characters maximum"
+  "validationReviewLength": "500 characters maximum",
+  "annotationTitle": "Annotate photo",
+  "annotationUndo": "Undo",
+  "annotationRedo": "Redo",
+  "annotationClear": "Clear all",
+  "annotationWidth": "Stroke width",
+  "annotationColor": "{name} colour",
+  "annotationColorRed": "Red",
+  "annotationColorPrimary": "Primary",
+  "annotationColorSecondary": "Secondary",
+  "annotationColorTertiary": "Tertiary",
+  "annotationColorWhite": "White",
+  "annotationColorBlack": "Black",
+  "annotationDone": "Done",
+  "annotationExporting": "Saving image…"
 }
