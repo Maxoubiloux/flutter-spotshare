@@ -281,6 +281,24 @@
   "commentsAnonymous": "Utilisateur",
   "commentsCount": "{count, plural, =0{Aucun commentaire} =1{1 commentaire} other{{count} commentaires}}",
   "validationComment": "Entre 1 et 500 caractères",
+  "profileTitle": "Mon profil",
+  "profileEdit": "Modifier le profil",
+  "profileSettings": "Réglages",
+  "profileBio": "Bio",
+  "profileBioHint": "Parlez de vos spots préférés",
+  "profileChangeAvatar": "Changer la photo",
+  "profileFromCamera": "Appareil photo",
+  "profileFromGallery": "Galerie",
+  "profileSaved": "Profil mis à jour",
+  "profileSpotsCount": "{count, plural, =0{Aucun spot} =1{1 spot} other{{count} spots}}",
+  "@profileSpotsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "validationBio": "280 caractères maximum",
   "@commentsCount": {
     "placeholders": {
       "count": {

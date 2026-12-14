@@ -248,4 +248,46 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get validationComment => 'Entre 1 et 500 caractères';
+
+  @override
+  String get profileTitle => 'Mon profil';
+
+  @override
+  String get profileEdit => 'Modifier le profil';
+
+  @override
+  String get profileSettings => 'Réglages';
+
+  @override
+  String get profileBio => 'Bio';
+
+  @override
+  String get profileBioHint => 'Parlez de vos spots préférés';
+
+  @override
+  String get profileChangeAvatar => 'Changer la photo';
+
+  @override
+  String get profileFromCamera => 'Appareil photo';
+
+  @override
+  String get profileFromGallery => 'Galerie';
+
+  @override
+  String get profileSaved => 'Profil mis à jour';
+
+  @override
+  String profileSpotsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spots',
+      one: '1 spot',
+      zero: 'Aucun spot',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get validationBio => '280 caractères maximum';
 }

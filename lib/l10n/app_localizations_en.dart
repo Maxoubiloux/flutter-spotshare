@@ -245,4 +245,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationComment => 'Between 1 and 500 characters';
+
+  @override
+  String get profileTitle => 'My profile';
+
+  @override
+  String get profileEdit => 'Edit profile';
+
+  @override
+  String get profileSettings => 'Settings';
+
+  @override
+  String get profileBio => 'Bio';
+
+  @override
+  String get profileBioHint => 'Tell us about your favourite spots';
+
+  @override
+  String get profileChangeAvatar => 'Change photo';
+
+  @override
+  String get profileFromCamera => 'Camera';
+
+  @override
+  String get profileFromGallery => 'Gallery';
+
+  @override
+  String get profileSaved => 'Profile updated';
+
+  @override
+  String profileSpotsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spots',
+      one: '1 spot',
+      zero: 'No spots',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get validationBio => '280 characters maximum';
 }

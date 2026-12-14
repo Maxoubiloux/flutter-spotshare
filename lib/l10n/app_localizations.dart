@@ -547,6 +547,72 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Entre 1 et 500 caractères'**
   String get validationComment;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon profil'**
+  String get profileTitle;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le profil'**
+  String get profileEdit;
+
+  /// No description provided for @profileSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages'**
+  String get profileSettings;
+
+  /// No description provided for @profileBio.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bio'**
+  String get profileBio;
+
+  /// No description provided for @profileBioHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parlez de vos spots préférés'**
+  String get profileBioHint;
+
+  /// No description provided for @profileChangeAvatar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer la photo'**
+  String get profileChangeAvatar;
+
+  /// No description provided for @profileFromCamera.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appareil photo'**
+  String get profileFromCamera;
+
+  /// No description provided for @profileFromGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Galerie'**
+  String get profileFromGallery;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil mis à jour'**
+  String get profileSaved;
+
+  /// No description provided for @profileSpotsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun spot} =1{1 spot} other{{count} spots}}'**
+  String profileSpotsCount(int count);
+
+  /// No description provided for @validationBio.
+  ///
+  /// In fr, this message translates to:
+  /// **'280 caractères maximum'**
+  String get validationBio;
 }
 
 class _AppLocalizationsDelegate

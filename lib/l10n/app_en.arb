@@ -74,5 +74,16 @@
   "commentsDelete": "Delete comment",
   "commentsAnonymous": "User",
   "commentsCount": "{count, plural, =0{No comments} =1{1 comment} other{{count} comments}}",
-  "validationComment": "Between 1 and 500 characters"
+  "validationComment": "Between 1 and 500 characters",
+  "profileTitle": "My profile",
+  "profileEdit": "Edit profile",
+  "profileSettings": "Settings",
+  "profileBio": "Bio",
+  "profileBioHint": "Tell us about your favourite spots",
+  "profileChangeAvatar": "Change photo",
+  "profileFromCamera": "Camera",
+  "profileFromGallery": "Gallery",
+  "profileSaved": "Profile updated",
+  "profileSpotsCount": "{count, plural, =0{No spots} =1{1 spot} other{{count} spots}}",
+  "validationBio": "280 characters maximum"
 }
