@@ -2,6 +2,10 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:spotshare/core/di/core_providers.dart';
+import 'package:spotshare/features/annotation/presentation/annotation_exporter.dart';
+import 'package:spotshare/features/media/data/datasources/local_files_data_source.dart';
+import 'package:spotshare/features/media/presentation/media_providers.dart';
 
 /// Widest image the editor works on: the photo is decoded at most this
 /// wide, and the export has the same width (see AnnotationExporter).
@@ -36,3 +40,11 @@ final annotationImageProvider = FutureProvider.autoDispose
       ref.onDispose(image.dispose);
       return image;
     });
+
+final annotationExporterProvider = Provider.autoDispose<AnnotationExporter>(
+  (ref) => AnnotationExporter(
+    media: ref.watch(mediaRepositoryProvider),
+    files: LocalFilesDataSource(),
+    uuid: ref.watch(uuidProvider),
+  ),
+);

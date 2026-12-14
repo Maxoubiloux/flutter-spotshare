@@ -1,10 +1,14 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:spotshare/core/error/result.dart';
+import 'package:spotshare/core/l10n/failure_l10n.dart';
 import 'package:spotshare/core/l10n/l10n_extension.dart';
 import 'package:spotshare/core/theme/app_spacing.dart';
 import 'package:spotshare/core/widgets/app_async_view.dart';
+import 'package:spotshare/core/widgets/snackbars.dart';
 import 'package:spotshare/features/annotation/presentation/annotation_providers.dart';
 import 'package:spotshare/features/annotation/presentation/widgets/annotation_canvas.dart';
 import 'package:spotshare/features/annotation/presentation/widgets/annotation_toolbar.dart';
@@ -52,8 +56,53 @@ class _AnnotationEditorPageState extends ConsumerState<AnnotationEditorPage> {
     );
   }
 
+  /// Exports the drawing and closes the editor with the new photo.
   Future<void> _done(ui.Image image) async {
-    Navigator.pop<LocalPhoto>(context);
+    final navigator = Navigator.of(context);
+    // Started BEFORE the dialog opens: the capture of the canvas happens
+    // synchronously at the call, then the slow part (PNG, file, JPEG
+    // compression) runs while the dialog is shown.
+    final pending = ref
+        .read(annotationExporterProvider)
+        .export(boundaryKey: _boundaryKey, imageWidth: image.width);
+    unawaited(
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => const _ExportingDialog(),
+      ),
+    );
+    final result = await pending;
+    if (!mounted) return;
+    navigator.pop(); // closes the dialog
+    switch (result) {
+      case Success(:final value):
+        navigator.pop<LocalPhoto>(value);
+      case Err(:final failure):
+        context.showError(failure.toMessage(context));
+    }
+  }
+}
+
+/// Blocks the editor while the photo is saved.
+class _ExportingDialog extends StatelessWidget {
+  const _ExportingDialog();
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      // The back button must not close it: the page closes it itself.
+      canPop: false,
+      child: AlertDialog(
+        content: Row(
+          children: [
+            const CircularProgressIndicator(),
+            SizedBox(width: context.spacing.md),
+            Expanded(child: Text(context.l10n.annotationExporting)),
+          ],
+        ),
+      ),
+    );
   }
 }
 

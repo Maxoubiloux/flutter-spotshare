@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -28,6 +29,15 @@ class LocalFilesDataSource {
     final folder = await _folder();
     final copy = await File(sourcePath).copy(p.join(folder.path, fileName));
     return copy.path;
+  }
+
+  /// Writes [bytes] into the folder as [fileName]; returns the new path.
+  ///
+  /// Used by the annotation editor (F32) for the image it renders.
+  Future<String> write(Uint8List bytes, String fileName) async {
+    final folder = await _folder();
+    final file = await File(p.join(folder.path, fileName)).writeAsBytes(bytes);
+    return file.path;
   }
 
   /// Path of a sibling file, e.g. the thumbnail of a photo.
