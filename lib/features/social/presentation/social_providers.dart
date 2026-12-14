@@ -4,13 +4,18 @@ import 'package:spotshare/core/di/firebase_providers.dart';
 import 'package:spotshare/features/auth/presentation/auth_providers.dart';
 import 'package:spotshare/features/social/data/datasources/comment_remote_data_source.dart';
 import 'package:spotshare/features/social/data/datasources/like_remote_data_source.dart';
+import 'package:spotshare/features/social/data/datasources/rating_remote_data_source.dart';
 import 'package:spotshare/features/social/data/repositories/comment_repository_impl.dart';
 import 'package:spotshare/features/social/data/repositories/like_repository_impl.dart';
+import 'package:spotshare/features/social/data/repositories/rating_repository_impl.dart';
 import 'package:spotshare/features/social/domain/entities/comment.dart';
 import 'package:spotshare/features/social/domain/entities/favorite_spot.dart';
+import 'package:spotshare/features/social/domain/entities/review.dart';
 import 'package:spotshare/features/social/domain/repositories/comment_repository.dart';
 import 'package:spotshare/features/social/domain/repositories/like_repository.dart';
+import 'package:spotshare/features/social/domain/repositories/rating_repository.dart';
 import 'package:spotshare/features/social/domain/usecases/add_comment.dart';
+import 'package:spotshare/features/social/domain/usecases/rate_spot.dart';
 import 'package:spotshare/features/social/domain/usecases/toggle_like.dart';
 
 final commentRepositoryProvider = Provider<CommentRepository>(
@@ -68,4 +73,38 @@ final favoritesProvider = StreamProvider.autoDispose<List<FavoriteSpot>>((ref) {
   final uid = ref.watch(currentUserIdProvider);
   if (uid == null) return Stream.value(const <FavoriteSpot>[]);
   return ref.watch(likeRepositoryProvider).watchFavorites(uid);
+});
+
+// ---- Ratings / reviews (F16) ----
+
+final ratingRepositoryProvider = Provider<RatingRepository>(
+  (ref) => RatingRepositoryImpl(
+    RatingRemoteDataSource(ref.watch(firestoreProvider)),
+  ),
+);
+
+final rateSpotProvider = Provider<RateSpot>(
+  (ref) => RateSpot(
+    ref.watch(ratingRepositoryProvider),
+    // Read at submit time, so the use case always sees the current session.
+    currentUser: () => ref.read(authStateProvider).value,
+    clock: ref.watch(clockProvider),
+  ),
+);
+
+/// Latest reviews of a spot, newest first (spot page, F21).
+final reviewsProvider = StreamProvider.autoDispose.family<List<Review>, String>(
+  (ref, spotId) => ref.watch(ratingRepositoryProvider).watchReviews(spotId),
+);
+
+/// Review of the signed-in user on a spot, or `null` (not rated / signed out).
+final myReviewProvider = StreamProvider.autoDispose.family<Review?, String>((
+  ref,
+  spotId,
+) {
+  final uid = ref.watch(currentUserIdProvider);
+  if (uid == null) return Stream.value(null);
+  return ref
+      .watch(ratingRepositoryProvider)
+      .watchMyReview(spotId: spotId, uid: uid);
 });

@@ -37,6 +37,8 @@ extension FailureL10n on Failure {
         'display-name-length' => l10n.validationDisplayName,
         'comment-length' => l10n.validationComment,
         'bio-too-long' => l10n.validationBio,
+        'rating-range' => l10n.validationRating,
+        'review-length' => l10n.validationReviewLength,
         _ => l10n.errorValidation,
       },
       // The message is the Firebase Auth code (see AuthRepositoryImpl).

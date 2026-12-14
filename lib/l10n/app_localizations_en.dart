@@ -308,4 +308,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationBio => '280 characters maximum';
+
+  @override
+  String get ratingTitle => 'Rate this spot';
+
+  @override
+  String get ratingYourReview => 'Your review (optional)';
+
+  @override
+  String get ratingSubmit => 'Submit';
+
+  @override
+  String ratingAverage(String avg) {
+    return '$avg out of 5';
+  }
+
+  @override
+  String ratingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+      zero: 'No reviews',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ratingReviewsTitle => 'Community reviews';
+
+  @override
+  String get ratingReviewsEmpty => 'No reviews yet';
+
+  @override
+  String ratingStarLabel(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ratingRated => 'You rated this spot';
+
+  @override
+  String get validationRating => 'Pick a rating from 1 to 5';
+
+  @override
+  String get validationReviewLength => '500 characters maximum';
 }
