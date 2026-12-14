@@ -250,6 +250,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get validationComment => 'Entre 1 et 500 caractères';
 
   @override
+  String get likeAdd => 'Ajouter aux favoris';
+
+  @override
+  String get likeRemove => 'Retirer des favoris';
+
+  @override
+  String likeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count j\'aime',
+      one: '1 j\'aime',
+      zero: 'Aucun j\'aime',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get likeError => 'Impossible de mettre à jour le favori';
+
+  @override
   String get profileTitle => 'Mon profil';
 
   @override
