@@ -10,6 +10,7 @@ import 'package:spotshare/features/auth/presentation/auth_providers.dart';
 import 'package:spotshare/features/auth/presentation/pages/forgot_password_page.dart';
 import 'package:spotshare/features/auth/presentation/pages/login_page.dart';
 import 'package:spotshare/features/auth/presentation/pages/register_page.dart';
+import 'package:spotshare/features/profile/presentation/pages/profile_page.dart';
 
 /// The application router.
 ///
@@ -64,7 +65,10 @@ final _routes = <RouteBase>[
       ),
       StatefulShellBranch(
         routes: [
-          GoRoute(path: Routes.profile, builder: _placeholder(Routes.profile)),
+          GoRoute(
+            path: Routes.profile,
+            builder: (context, state) => const ProfilePage(),
+          ),
         ],
       ),
     ],
