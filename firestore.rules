@@ -11,6 +11,21 @@ service cloud.firestore {
     }
     function validString(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
 
+    // ---- users (F11; the `favorites` sub-collection is added in F14) ----
+    match /users/{uid} {
+      allow read: if signedIn();
+      // Created by the client at first sign-in, without `spotsCount`
+      // (written by a Cloud Function only).
+      allow create: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['displayName','bio','avatarUrl','locale','themeMode','createdAt'])
+        && validString(request.resource.data.displayName, 2, 40);
+      allow update: if isSelf(uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['displayName','bio','avatarUrl','locale','themeMode'])
+        && (!('bio' in request.resource.data) || validString(request.resource.data.bio, 0, 280));
+      allow delete: if false;
+    }
+
     // ---- spots (F13: read and delete; create / update added in F33) ----
     match /spots/{spotId} {
       allow read: if signedIn();
