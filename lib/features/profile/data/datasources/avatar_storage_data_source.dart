@@ -22,6 +22,25 @@ class AvatarStorageDataSource {
       // Checked by storage.rules (images only, < 2 MB).
       SettableMetadata(contentType: 'image/jpeg'),
     );
-    return ref.getDownloadURL().timeout(urlTimeout);
+    final url = await ref.getDownloadURL().timeout(urlTimeout);
+    return withVersion(url, DateTime.now());
+  }
+
+  /// Adds `v=<time>` to [url].
+  ///
+  /// Overwriting the same file can keep the same download URL. The image
+  /// cache (`CachedNetworkImage`) is keyed by URL and Firestore ignores a
+  /// write of the same value, so the old photo would stay on screen. A new
+  /// `v` makes every upload a new URL; Storage ignores the extra parameter.
+  static String withVersion(String url, DateTime time) {
+    final uri = Uri.parse(url);
+    return uri
+        .replace(
+          queryParameters: {
+            ...uri.queryParameters,
+            'v': '${time.millisecondsSinceEpoch}',
+          },
+        )
+        .toString();
   }
 }
