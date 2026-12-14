@@ -1,5 +1,9 @@
 import { getFirestore } from 'firebase-admin/firestore';
-import { onDocumentCreated, onDocumentDeleted } from 'firebase-functions/v2/firestore';
+import {
+  onDocumentCreated,
+  onDocumentDeleted,
+  onDocumentWritten,
+} from 'firebase-functions/v2/firestore';
 
 const commentPath = 'spots/{spotId}/comments/{commentId}';
 const blockedWords = /(?:^|[^\p{L}\p{N}])(?:connard|connasse|fuck|shit)(?=$|[^\p{L}\p{N}])/iu;
@@ -38,4 +42,37 @@ export const onCommentCreated = onDocumentCreated(
 export const onCommentDeleted = onDocumentDeleted(
   { document: commentPath, retry: true },
   async (event) => updateCommentCount(event.params.spotId),
+);
+
+const likePath = 'spots/{spotId}/likes/{uid}';
+
+async function updateLikeCount(spotId: string): Promise<void> {
+  const db = getFirestore();
+  const spot = db.collection('spots').doc(spotId);
+
+  await db.runTransaction(async (transaction) => {
+    const parent = await transaction.get(spot);
+    if (!parent.exists) return;
+
+    // Count the current likes instead of adding +1 / -1, so that a retried
+    // or out-of-order event can never shift the counter.
+    const count = await transaction.get(spot.collection('likes').count());
+    const total = count.data().count;
+    if (parent.get('likesCount') !== total) {
+      transaction.update(spot, { likesCount: total });
+    }
+  });
+}
+
+// One like document per user (`likes/{uid}`): created on like, deleted on
+// unlike. The client never writes `likesCount` (refused by the rules).
+export const onLikeWritten = onDocumentWritten(
+  { document: likePath, retry: true },
+  async (event) => {
+    const before = event.data?.before.exists ?? false;
+    const after = event.data?.after.exists ?? false;
+    // An update (forbidden by the rules) does not change the count.
+    if (before === after) return;
+    await updateLikeCount(event.params.spotId);
+  },
 );
