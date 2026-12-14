@@ -20,24 +20,19 @@ void main() {
 
     final result = await toggleLike(spot: fakeSpot, liked: true);
 
-    expect(
-      result.fold((_) => null, (failure) => failure),
-      isA<AuthFailure>(),
-    );
+    expect(result.fold((_) => null, (failure) => failure), isA<AuthFailure>());
     verifyZeroInteractions(repository);
   });
 
   test('delegates to repository with the requested state', () async {
     final toggleLike = ToggleLike(repository, currentUid: () => 'u1');
-    when(
-      () => repository.setLiked(spot: fakeSpot, uid: 'u1', liked: false),
-    ).thenAnswer((_) async => const Success<void>(null));
+    when(() => repository.setLiked(spot: fakeSpot, uid: 'u1', liked: false))
+        .thenAnswer((_) async => const Success<void>(null));
 
     final result = await toggleLike(spot: fakeSpot, liked: false);
 
     expect(result, isA<Success<void>>());
-    verify(
-      () => repository.setLiked(spot: fakeSpot, uid: 'u1', liked: false),
-    ).called(1);
+    verify(() => repository.setLiked(spot: fakeSpot, uid: 'u1', liked: false))
+        .called(1);
   });
 }
