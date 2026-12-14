@@ -1,4 +1,4 @@
-import { getFirestore } from 'firebase-admin/firestore';
+import { AggregateField, getFirestore } from 'firebase-admin/firestore';
 import {
   onDocumentCreated,
   onDocumentDeleted,
@@ -74,5 +74,48 @@ export const onLikeWritten = onDocumentWritten(
     // An update (forbidden by the rules) does not change the count.
     if (before === after) return;
     await updateLikeCount(event.params.spotId);
+  },
+);
+
+const ratingPath = 'spots/{spotId}/ratings/{uid}';
+
+async function updateRatingAggregate(spotId: string): Promise<void> {
+  const db = getFirestore();
+  const spot = db.collection('spots').doc(spotId);
+
+  // A transaction reads the spot and the ratings at the same instant and
+  // retries if another rating changes them meanwhile: two users rating at
+  // the same time can never overwrite each other's result.
+  await db.runTransaction(async (transaction) => {
+    const parent = await transaction.get(spot);
+    if (!parent.exists) return;
+
+    // Recompute from all the ratings (like the other counters) instead of
+    // adjusting the previous average: a retried event stays correct.
+    const stats = await transaction.get(
+      spot.collection('ratings').aggregate({
+        count: AggregateField.count(),
+        average: AggregateField.average('value'),
+      }),
+    );
+    const ratingCount = stats.data().count;
+    // `average` is null when the last rating was deleted.
+    const ratingAvg = stats.data().average ?? 0;
+    if (parent.get('ratingCount') !== ratingCount || parent.get('ratingAvg') !== ratingAvg) {
+      transaction.update(spot, { ratingCount, ratingAvg });
+    }
+  });
+}
+
+// Creation, update (new star count) and deletion of `ratings/{uid}`.
+// The client never writes `ratingAvg` / `ratingCount`.
+export const onRatingWritten = onDocumentWritten(
+  { document: ratingPath, retry: true },
+  async (event) => {
+    const before: unknown = event.data?.before.data()?.value;
+    const after: unknown = event.data?.after.data()?.value;
+    // Only the review text changed: the aggregates stay the same.
+    if (before === after) return;
+    await updateRatingAggregate(event.params.spotId);
   },
 );

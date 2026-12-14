@@ -70,6 +70,27 @@ service cloud.firestore {
         allow delete: if isSelf(uid);
       }
 
+      // One review per user (document id = uid): rating again is an
+      // update of the same document. `ratingAvg` / `ratingCount` are
+      // computed by the `onRatingWritten` Function only.
+      match /ratings/{uid} {
+        function validReview(data) {
+          return data.keys().hasOnly(['value', 'comment', 'userName', 'userAvatar', 'createdAt'])
+            && data.value is int && data.value >= 1 && data.value <= 5
+            && (data.get('comment', null) == null || validString(data.comment, 1, 500))
+            && data.userName is string
+            && (data.get('userAvatar', null) == null || data.userAvatar is string)
+            && data.createdAt is timestamp;
+        }
+
+        allow read: if signedIn();
+        allow create: if isSelf(uid)
+          && exists(/databases/$(database)/documents/spots/$(spotId))
+          && validReview(request.resource.data);
+        allow update: if isSelf(uid) && validReview(request.resource.data);
+        allow delete: if isSelf(uid);
+      }
+
       match /comments/{commentId} {
         allow read: if signedIn();
         allow create: if isSelf(request.resource.data.authorId)
