@@ -18,7 +18,8 @@ service firebase.storage {
     }
 
     // ---- Avatars (F11): avatars/{uid}/avatar.jpg ----
-    match /avatars/{uid}/{file} {
+    // Only the one file the app writes: no other uploads under the folder.
+    match /avatars/{uid}/avatar.jpg {
       allow read: if signedIn();
       allow create, update: if isSelf(uid) && isImage() && under(2);
     }

@@ -13,16 +13,27 @@ service cloud.firestore {
 
     // ---- users (F11; the `favorites` sub-collection is added in F14) ----
     match /users/{uid} {
+      // Checks the whole document as it will be after the write, so that
+      // create and update apply exactly the same limits as the app.
+      function validProfile(data) {
+        return validString(data.displayName, 2, 40)
+          && validString(data.get('bio', ''), 0, 280)
+          && (data.get('avatarUrl', null) == null || validString(data.avatarUrl, 1, 2048))
+          && data.get('locale', null) in [null, 'fr', 'en']
+          && data.get('themeMode', 'system') in ['system', 'light', 'dark'];
+      }
+
       allow read: if signedIn();
       // Created by the client at first sign-in, without `spotsCount`
       // (written by a Cloud Function only).
       allow create: if isSelf(uid)
         && request.resource.data.keys().hasOnly(['displayName','bio','avatarUrl','locale','themeMode','createdAt'])
-        && validString(request.resource.data.displayName, 2, 40);
+        && request.resource.data.createdAt == request.time
+        && validProfile(request.resource.data);
       allow update: if isSelf(uid)
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['displayName','bio','avatarUrl','locale','themeMode'])
-        && (!('bio' in request.resource.data) || validString(request.resource.data.bio, 0, 280));
+        && validProfile(request.resource.data);
       allow delete: if false;
     }
 
