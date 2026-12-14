@@ -703,6 +703,90 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'500 caractères maximum'**
   String get validationReviewLength;
+
+  /// Title of the photo annotation editor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annoter la photo'**
+  String get annotationTitle;
+
+  /// Removes the last stroke.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get annotationUndo;
+
+  /// Puts back the last removed stroke.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rétablir'**
+  String get annotationRedo;
+
+  /// Removes every stroke.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout effacer'**
+  String get annotationClear;
+
+  /// Label of the stroke width slider.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épaisseur'**
+  String get annotationWidth;
+
+  /// Accessibility label of a colour of the palette.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur {name}'**
+  String annotationColor(String name);
+
+  /// No description provided for @annotationColorRed.
+  ///
+  /// In fr, this message translates to:
+  /// **'rouge'**
+  String get annotationColorRed;
+
+  /// No description provided for @annotationColorPrimary.
+  ///
+  /// In fr, this message translates to:
+  /// **'principale'**
+  String get annotationColorPrimary;
+
+  /// No description provided for @annotationColorSecondary.
+  ///
+  /// In fr, this message translates to:
+  /// **'secondaire'**
+  String get annotationColorSecondary;
+
+  /// No description provided for @annotationColorTertiary.
+  ///
+  /// In fr, this message translates to:
+  /// **'tertiaire'**
+  String get annotationColorTertiary;
+
+  /// No description provided for @annotationColorWhite.
+  ///
+  /// In fr, this message translates to:
+  /// **'blanche'**
+  String get annotationColorWhite;
+
+  /// No description provided for @annotationColorBlack.
+  ///
+  /// In fr, this message translates to:
+  /// **'noire'**
+  String get annotationColorBlack;
+
+  /// Exports the annotated photo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get annotationDone;
+
+  /// Shown while the annotated photo is saved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrement de l\'image…'**
+  String get annotationExporting;
 }
 
 class _AppLocalizationsDelegate

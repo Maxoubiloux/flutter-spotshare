@@ -360,4 +360,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationReviewLength => '500 characters maximum';
+
+  @override
+  String get annotationTitle => 'Annotate photo';
+
+  @override
+  String get annotationUndo => 'Undo';
+
+  @override
+  String get annotationRedo => 'Redo';
+
+  @override
+  String get annotationClear => 'Clear all';
+
+  @override
+  String get annotationWidth => 'Stroke width';
+
+  @override
+  String annotationColor(String name) {
+    return '$name colour';
+  }
+
+  @override
+  String get annotationColorRed => 'Red';
+
+  @override
+  String get annotationColorPrimary => 'Primary';
+
+  @override
+  String get annotationColorSecondary => 'Secondary';
+
+  @override
+  String get annotationColorTertiary => 'Tertiary';
+
+  @override
+  String get annotationColorWhite => 'White';
+
+  @override
+  String get annotationColorBlack => 'Black';
+
+  @override
+  String get annotationDone => 'Done';
+
+  @override
+  String get annotationExporting => 'Saving image…';
 }
