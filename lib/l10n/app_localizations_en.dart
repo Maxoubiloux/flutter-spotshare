@@ -404,4 +404,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get annotationExporting => 'Saving image…';
+
+  @override
+  String get detailNotFound => 'This spot no longer exists';
+
+  @override
+  String get detailTitle => 'Spot details';
+
+  @override
+  String get detailAddress => 'Address';
+
+  @override
+  String get detailTags => 'Tags';
+
+  @override
+  String detailBy(String name) {
+    return 'Shared by $name';
+  }
+
+  @override
+  String detailCreatedOn(String date) {
+    return 'Added on $date';
+  }
+
+  @override
+  String get detailSeeMore => 'See more';
+
+  @override
+  String get detailSeeLess => 'See less';
+
+  @override
+  String get detailEdit => 'Edit';
 }
