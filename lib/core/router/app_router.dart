@@ -12,6 +12,7 @@ import 'package:spotshare/features/auth/presentation/pages/login_page.dart';
 import 'package:spotshare/features/auth/presentation/pages/register_page.dart';
 import 'package:spotshare/features/profile/presentation/pages/edit_profile_page.dart';
 import 'package:spotshare/features/profile/presentation/pages/profile_page.dart';
+import 'package:spotshare/features/spot_detail/presentation/pages/spot_detail_page.dart';
 
 /// The application router.
 ///
@@ -85,8 +86,13 @@ final _routes = <RouteBase>[
   GoRoute(path: Routes.spotNew, builder: _placeholder(Routes.spotNew)),
   GoRoute(
     path: Routes.spotPattern,
-    builder: (context, state) =>
-        PlaceholderPage(title: Routes.spot(state.pathParameters['id']!)),
+    builder: (context, state) {
+      final extra = state.extra;
+      return SpotDetailPage(
+        spotId: state.pathParameters['id']!,
+        heroSource: extra is String ? extra : 'feed',
+      );
+    },
     routes: [
       GoRoute(
         path: Routes.spotEditSegment,
