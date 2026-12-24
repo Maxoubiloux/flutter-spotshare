@@ -11,6 +11,7 @@ import 'package:spotshare/features/social/presentation/social_providers.dart';
 import 'package:spotshare/features/spot/domain/entities/spot.dart';
 import 'package:spotshare/features/spot/presentation/spot_providers.dart';
 import 'package:spotshare/features/spot_detail/presentation/pages/spot_detail_page.dart';
+import 'package:spotshare/features/spot_detail/presentation/widgets/spot_gallery.dart';
 
 import '../../../../helpers/fixtures.dart';
 import '../../../../helpers/pump_app.dart';
@@ -114,5 +115,31 @@ void main() {
         isAuthor ? findsOneWidget : findsNothing,
       );
     }
+  });
+
+  testWidgets('places gallery and details side by side on an expanded screen', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1100, 750));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final spot = fixture.copyWith(localPhotoPaths: ['/test-only/photo.jpg']);
+
+    await tester.pumpApp(
+      SpotDetailPage(spotId: spot.id, heroSource: 'grid'),
+      overrides: [
+        authStateProvider.overrideWithValue(const AsyncData(null)),
+        spotProvider(spot.id).overrideWithValue(AsyncData(spot)),
+        reviewsProvider(spot.id).overrideWithValue(const AsyncData([])),
+      ],
+    );
+    await tester.pumpAndSettle();
+
+    final galleryRight = tester.getTopRight(find.byType(SpotGallery)).dx;
+    final titleLeft = tester.getTopLeft(find.text(spot.title)).dx;
+    expect(galleryRight, lessThan(titleLeft));
+    expect(
+      tester.widget<Hero>(find.byType(Hero)).tag,
+      'grid-spot-${spot.id}-photo-0',
+    );
   });
 }

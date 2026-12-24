@@ -13,7 +13,11 @@ void main() {
   ) async {
     const paths = ['/test-only/first.jpg', '/test-only/second.jpg'];
     final spot = fakeSpot.copyWith(photoUrls: [], localPhotoPaths: paths);
-    await tester.pumpApp(Scaffold(body: SpotGallery(spot: spot)));
+    await tester.pumpApp(
+      Scaffold(
+        body: SpotGallery(spot: spot, heroSource: 'grid'),
+      ),
+    );
 
     final carousel = find.byType(SpotImage);
     final firstPhoto = find.byWidgetPredicate(
@@ -23,6 +27,10 @@ void main() {
       (widget) => widget is SpotImage && widget.localPath == paths.last,
     );
     expect(firstPhoto.hitTestable(), findsOneWidget);
+    expect(
+      tester.widget<Hero>(find.byType(Hero)).tag,
+      'grid-spot-${spot.id}-photo-0',
+    );
     expect(secondPhoto.hitTestable(), findsNothing);
 
     await tester.drag(carousel, const Offset(-700, 0));

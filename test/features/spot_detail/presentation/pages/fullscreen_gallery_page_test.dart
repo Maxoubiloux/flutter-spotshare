@@ -37,6 +37,7 @@ void main() {
       center + const Offset(20, 0),
       pointer: 2,
     );
+    await tester.pump();
     await first.moveBy(const Offset(-30, 0));
     await second.moveBy(const Offset(30, 0));
     await first.moveBy(const Offset(-200, 0));
@@ -45,13 +46,13 @@ void main() {
     await second.up();
     await tester.pump();
 
-    final imageTransform = tester.widget<Transform>(
-      find.ancestor(of: image, matching: find.byType(Transform)).first,
+    final viewer = tester.widget<InteractiveViewer>(
+      find.byType(InteractiveViewer),
     );
-    expect(imageTransform.transform.entry(0, 0), 4.0);
+    expect(viewer.transformationController!.value.getMaxScaleOnAxis(), 4.0);
 
     await tester.tap(find.byTooltip('Photo précédente'));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(tester.widget<SpotImage>(image).localPath, paths.first);
   });
 
@@ -79,8 +80,16 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(find.byIcon(Icons.chevron_right));
-      await tester.pump();
-      await tester.tap(find.byType(SpotImage).first);
+      await tester.pumpAndSettle();
+      final photoButton = find
+          .ancestor(
+            of: find.byType(SpotImage).first,
+            matching: find.byWidgetPredicate(
+              (widget) => widget is GestureDetector && widget.onTap != null,
+            ),
+          )
+          .first;
+      await tester.tap(photoButton);
       await tester.pumpAndSettle();
 
       expect(find.byType(FullscreenGalleryPage), findsOneWidget);
@@ -92,17 +101,24 @@ void main() {
       );
       final image = find.descendant(
         of: find.byType(FullscreenGalleryPage),
-        matching: find.byType(SpotImage),
+        matching: find.byType(InteractiveViewer),
       );
-      await tester.drag(image, const Offset(180, 0));
+      await tester.fling(image, const Offset(420, 0), 1200);
       await tester.pumpAndSettle();
-      expect(tester.widget<SpotImage>(image).localPath, paths.first);
+      expect(
+        tester
+            .widget<SpotImage>(
+              find.descendant(of: image, matching: find.byType(SpotImage)),
+            )
+            .localPath,
+        paths.first,
+      );
 
       await tester.drag(image, const Offset(0, -180));
       await tester.pumpAndSettle();
       expect(find.byType(FullscreenGalleryPage), findsOneWidget);
 
-      await tester.drag(image, const Offset(0, 180));
+      await tester.drag(image, const Offset(0, 340));
       await tester.pumpAndSettle();
       expect(find.byType(FullscreenGalleryPage), findsNothing);
       expect(find.text(spot.title), findsOneWidget);
