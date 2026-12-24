@@ -65,6 +65,34 @@ class _FullscreenPhotosState extends State<_FullscreenPhotos> {
   late int _index = widget.initialIndex;
   double _scale = 1;
   double _startScale = 1;
+  Offset _drag = Offset.zero;
+  bool _isPinching = false;
+
+  void _startGesture(ScaleStartDetails details) {
+    _startScale = _scale;
+    _drag = Offset.zero;
+    _isPinching = details.pointerCount > 1;
+  }
+
+  void _updateGesture(ScaleUpdateDetails details) {
+    if (details.pointerCount > 1) {
+      _isPinching = true;
+      setState(() => _scale = (_startScale * details.scale).clamp(1.0, 4.0));
+    } else if (!_isPinching && _scale == 1) {
+      _drag += details.focalPointDelta;
+    }
+  }
+
+  void _endGesture(ScaleEndDetails details, int index, int count) {
+    if (details.pointerCount != 0 || _isPinching || _scale != 1) return;
+
+    if (_drag.dy > 80 && _drag.dy > _drag.dx.abs()) {
+      context.pop();
+    } else if (_drag.dx.abs() > 56 && _drag.dx.abs() > _drag.dy.abs()) {
+      final next = (index + (_drag.dx < 0 ? 1 : -1)).clamp(0, count - 1);
+      if (next != index) _selectPhoto(next);
+    }
+  }
 
   void _selectPhoto(int index) {
     setState(() {
@@ -87,13 +115,10 @@ class _FullscreenPhotosState extends State<_FullscreenPhotos> {
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) => GestureDetector(
-              onScaleStart: (_) => _startScale = _scale,
-              onScaleUpdate: (details) {
-                if (details.pointerCount < 2) return;
-                setState(
-                  () => _scale = (_startScale * details.scale).clamp(1.0, 4.0),
-                );
-              },
+              onScaleStart: _startGesture,
+              onScaleUpdate: _updateGesture,
+              onScaleEnd: (details) =>
+                  _endGesture(details, index, photos.length),
               child: ColoredBox(
                 color: Colors.black,
                 child: ClipRect(

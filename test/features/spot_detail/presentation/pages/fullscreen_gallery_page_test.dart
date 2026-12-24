@@ -55,44 +55,57 @@ void main() {
     expect(tester.widget<SpotImage>(image).localPath, paths.first);
   });
 
-  testWidgets('opens the selected photo from the spot route and closes it', (
-    tester,
-  ) async {
-    const paths = ['/test-only/first.jpg', '/test-only/second.jpg'];
-    final spot = fakeSpot.copyWith(photoUrls: [], localPhotoPaths: paths);
-    final container = ProviderContainer.test(
-      overrides: [
-        authStateProvider.overrideWithValue(AsyncData(fakeUser)),
-        spotProvider(spot.id).overrideWithValue(AsyncData(spot)),
-        reviewsProvider(spot.id).overrideWithValue(const AsyncData([])),
-        isLikedProvider(spot.id).overrideWithValue(const AsyncData(false)),
-        myReviewProvider(spot.id).overrideWithValue(const AsyncData(null)),
-      ],
-    );
-    await tester.pumpWidget(
-      UncontrolledProviderScope(
-        container: container,
-        child: const SpotShareApp(),
-      ),
-    );
-    container.read(appRouterProvider).go(Routes.spot(spot.id));
-    await tester.pumpAndSettle();
+  testWidgets(
+    'opens the selected photo, swipes and dismisses from the spot route',
+    (tester) async {
+      const paths = ['/test-only/first.jpg', '/test-only/second.jpg'];
+      final spot = fakeSpot.copyWith(photoUrls: [], localPhotoPaths: paths);
+      final container = ProviderContainer.test(
+        overrides: [
+          authStateProvider.overrideWithValue(AsyncData(fakeUser)),
+          spotProvider(spot.id).overrideWithValue(AsyncData(spot)),
+          reviewsProvider(spot.id).overrideWithValue(const AsyncData([])),
+          isLikedProvider(spot.id).overrideWithValue(const AsyncData(false)),
+          myReviewProvider(spot.id).overrideWithValue(const AsyncData(null)),
+        ],
+      );
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const SpotShareApp(),
+        ),
+      );
+      container.read(appRouterProvider).go(Routes.spot(spot.id));
+      await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.chevron_right));
-    await tester.pump();
-    await tester.tap(find.byType(SpotImage).first);
-    await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.chevron_right));
+      await tester.pump();
+      await tester.tap(find.byType(SpotImage).first);
+      await tester.pumpAndSettle();
 
-    expect(find.byType(FullscreenGalleryPage), findsOneWidget);
-    expect(
-      tester
-          .widget<FullscreenGalleryPage>(find.byType(FullscreenGalleryPage))
-          .initialIndex,
-      1,
-    );
-    await tester.tap(find.byIcon(Icons.close));
-    await tester.pumpAndSettle();
-    expect(find.byType(FullscreenGalleryPage), findsNothing);
-    expect(find.text(spot.title), findsOneWidget);
-  });
+      expect(find.byType(FullscreenGalleryPage), findsOneWidget);
+      expect(
+        tester
+            .widget<FullscreenGalleryPage>(find.byType(FullscreenGalleryPage))
+            .initialIndex,
+        1,
+      );
+      final image = find.descendant(
+        of: find.byType(FullscreenGalleryPage),
+        matching: find.byType(SpotImage),
+      );
+      await tester.drag(image, const Offset(180, 0));
+      await tester.pumpAndSettle();
+      expect(tester.widget<SpotImage>(image).localPath, paths.first);
+
+      await tester.drag(image, const Offset(0, -180));
+      await tester.pumpAndSettle();
+      expect(find.byType(FullscreenGalleryPage), findsOneWidget);
+
+      await tester.drag(image, const Offset(0, 180));
+      await tester.pumpAndSettle();
+      expect(find.byType(FullscreenGalleryPage), findsNothing);
+      expect(find.text(spot.title), findsOneWidget);
+    },
+  );
 }
