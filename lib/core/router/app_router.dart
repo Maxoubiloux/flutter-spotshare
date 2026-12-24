@@ -107,10 +107,15 @@ final _routes = <RouteBase>[
         pageBuilder: (context, state) {
           final id = state.pathParameters['id']!;
           final index = int.tryParse(state.uri.queryParameters['i'] ?? '') ?? 0;
+          final extra = state.extra;
           return MaterialPage(
             key: state.pageKey,
             fullscreenDialog: true,
-            child: FullscreenGalleryPage(spotId: id, initialIndex: index),
+            child: FullscreenGalleryPage(
+              spotId: id,
+              initialIndex: index,
+              heroSource: extra is String ? extra : 'feed',
+            ),
           );
         },
       ),
