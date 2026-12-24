@@ -841,6 +841,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Modifier'**
   String get detailEdit;
+
+  /// No description provided for @detailPhotoLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo {index} sur {count}'**
+  String detailPhotoLabel(int index, int count);
+
+  /// No description provided for @detailCloseGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer la galerie'**
+  String get detailCloseGallery;
+
+  /// No description provided for @detailPreviousPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo précédente'**
+  String get detailPreviousPhoto;
+
+  /// No description provided for @detailNextPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo suivante'**
+  String get detailNextPhoto;
 }
 
 class _AppLocalizationsDelegate

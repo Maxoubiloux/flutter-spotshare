@@ -414,5 +414,19 @@
       }
     }
   },
-  "detailEdit": "Modifier"
+  "detailEdit": "Modifier",
+  "detailPhotoLabel": "Photo {index} sur {count}",
+  "detailCloseGallery": "Fermer la galerie",
+  "detailPreviousPhoto": "Photo précédente",
+  "detailNextPhoto": "Photo suivante",
+  "@detailPhotoLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -123,5 +123,9 @@
   "detailCreatedOn": "Added on {date}",
   "detailSeeMore": "See more",
   "detailSeeLess": "See less",
-  "detailEdit": "Edit"
+  "detailEdit": "Edit",
+  "detailPhotoLabel": "Photo {index} of {count}",
+  "detailCloseGallery": "Close gallery",
+  "detailPreviousPhoto": "Previous photo",
+  "detailNextPhoto": "Next photo"
 }

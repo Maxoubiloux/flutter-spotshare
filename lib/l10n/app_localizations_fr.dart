@@ -438,4 +438,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get detailEdit => 'Modifier';
+
+  @override
+  String detailPhotoLabel(int index, int count) {
+    return 'Photo $index sur $count';
+  }
+
+  @override
+  String get detailCloseGallery => 'Fermer la galerie';
+
+  @override
+  String get detailPreviousPhoto => 'Photo précédente';
+
+  @override
+  String get detailNextPhoto => 'Photo suivante';
 }
