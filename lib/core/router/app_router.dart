@@ -12,6 +12,7 @@ import 'package:spotshare/features/auth/presentation/pages/login_page.dart';
 import 'package:spotshare/features/auth/presentation/pages/register_page.dart';
 import 'package:spotshare/features/profile/presentation/pages/edit_profile_page.dart';
 import 'package:spotshare/features/profile/presentation/pages/profile_page.dart';
+import 'package:spotshare/features/spot_detail/presentation/pages/fullscreen_gallery_page.dart';
 import 'package:spotshare/features/spot_detail/presentation/pages/spot_detail_page.dart';
 
 /// The application router.
@@ -109,7 +110,7 @@ final _routes = <RouteBase>[
           return MaterialPage(
             key: state.pageKey,
             fullscreenDialog: true,
-            child: PlaceholderPage(title: Routes.spotGallery(id, index)),
+            child: FullscreenGalleryPage(spotId: id, initialIndex: index),
           );
         },
       ),
