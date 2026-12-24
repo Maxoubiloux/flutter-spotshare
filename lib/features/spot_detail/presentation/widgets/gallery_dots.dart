@@ -19,10 +19,16 @@ class GalleryDots extends StatelessWidget {
         runSpacing: 4,
         children: [
           for (var photo = 0; photo < count; photo++)
-            Icon(
-              photo == index ? Icons.circle : Icons.circle_outlined,
-              size: 8,
-              color: photo == index ? colors.primary : colors.onSurfaceVariant,
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              width: photo == index ? 16 : 8,
+              height: 8,
+              decoration: BoxDecoration(
+                color: photo == index
+                    ? colors.primary
+                    : colors.onSurfaceVariant,
+                borderRadius: BorderRadius.circular(4),
+              ),
             ),
         ],
       ),

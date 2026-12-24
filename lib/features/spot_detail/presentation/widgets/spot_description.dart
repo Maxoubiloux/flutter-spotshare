@@ -23,10 +23,14 @@ class _SpotDescriptionState extends State<SpotDescription> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          description,
-          maxLines: hasPreview && !_expanded ? 3 : null,
-          overflow: hasPreview && !_expanded ? TextOverflow.ellipsis : null,
+        AnimatedSize(
+          duration: const Duration(milliseconds: 220),
+          alignment: Alignment.topLeft,
+          child: Text(
+            description,
+            maxLines: hasPreview && !_expanded ? 3 : null,
+            overflow: hasPreview && !_expanded ? TextOverflow.ellipsis : null,
+          ),
         ),
         if (hasPreview)
           TextButton(
