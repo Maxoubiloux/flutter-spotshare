@@ -53,10 +53,39 @@ service cloud.firestore {
       }
     }
 
-    // ---- spots (F13: read and delete; create / update added in F33) ----
+    // ---- spots (F13: read and delete; F33: create and update) ----
     match /spots/{spotId} {
       allow read: if signedIn();
       allow delete: if signedIn() && resource.data.authorId == request.auth.uid;
+
+      // Limits of the fields written by the author (same as SpotRules).
+      function validSpot(data) {
+        return validString(data.title, 3, 80)
+          && validString(data.description, 0, 2000)
+          && data.category in ['cafe', 'viewpoint', 'streetArt', 'restaurant', 'park', 'other']
+          && data.tags is list && data.tags.size() <= 10
+          && data.address is string
+          && data.geo.geopoint is latlng && data.geo.geohash is string
+          && data.photoUrls is list
+          && data.photoUrls.size() >= 1 && data.photoUrls.size() <= 6;
+      }
+
+      allow create: if signedIn()
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['authorId', 'authorName', 'title',
+             'description', 'category', 'tags', 'address', 'geo', 'photoUrls', 'thumbUrl',
+             'videoUrl', 'ratingAvg', 'ratingCount', 'likesCount', 'commentsCount',
+             'createdAt', 'updatedAt'])
+        && validSpot(request.resource.data)
+        // Counters can only start at zero: Cloud Functions own them.
+        && request.resource.data.ratingAvg == 0 && request.resource.data.ratingCount == 0
+        && request.resource.data.likesCount == 0 && request.resource.data.commentsCount == 0
+        && request.resource.data.createdAt == request.time;
+      allow update: if signedIn() && resource.data.authorId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['title', 'description', 'category', 'tags', 'address', 'geo',
+               'photoUrls', 'thumbUrl', 'updatedAt'])
+        && validSpot(request.resource.data);
 
       // One document per user: its existence means "liked". `likesCount`
       // is maintained by the `onLikeWritten` Function only.

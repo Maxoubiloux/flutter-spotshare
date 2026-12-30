@@ -12,3 +12,4 @@ setGlobalOptions({ region: 'europe-west1', maxInstances: 10 });
 // the following tickets.
 export { geocode, reverseGeocode } from './geo';
 export { onCommentCreated, onCommentDeleted, onLikeWritten, onRatingWritten } from './aggregates';
+export { onSpotWritten } from './spots';
