@@ -3,10 +3,15 @@ import 'package:spotshare/core/database/database_providers.dart';
 import 'package:spotshare/core/di/core_providers.dart';
 import 'package:spotshare/core/di/firebase_providers.dart';
 import 'package:spotshare/core/network/connectivity_providers.dart';
+import 'package:spotshare/features/auth/presentation/auth_providers.dart';
+import 'package:spotshare/features/media/presentation/media_providers.dart';
 import 'package:spotshare/features/spot/data/datasources/spot_remote_data_source.dart';
 import 'package:spotshare/features/spot/data/repositories/spot_repository_impl.dart';
 import 'package:spotshare/features/spot/domain/entities/spot.dart';
 import 'package:spotshare/features/spot/domain/repositories/spot_repository.dart';
+import 'package:spotshare/features/spot/domain/usecases/create_spot.dart';
+import 'package:spotshare/features/spot/domain/usecases/delete_spot.dart';
+import 'package:spotshare/features/spot/domain/usecases/update_spot.dart';
 
 final spotRemoteDataSourceProvider = Provider<SpotRemoteDataSource>(
   (ref) => SpotRemoteDataSource(ref.watch(firestoreProvider)),
@@ -21,7 +26,24 @@ final spotRepositoryProvider = Provider<SpotRepository>(
     local: ref.watch(appDatabaseProvider).spotDao,
     connectivity: ref.watch(connectivityServiceProvider),
     clock: ref.watch(clockProvider),
+    preparePhotos: ref.watch(preparePhotosForUploadProvider),
+    uploads: ref.watch(photoUploadRepositoryProvider),
+    uuid: ref.watch(uuidProvider),
+    // `read` when writing: the repository is not rebuilt on sign-in.
+    currentAuthor: () => ref.read(authStateProvider).value,
   ),
+);
+
+final createSpotProvider = Provider<CreateSpot>(
+  (ref) => CreateSpot(ref.watch(spotRepositoryProvider)),
+);
+
+final updateSpotProvider = Provider<UpdateSpot>(
+  (ref) => UpdateSpot(ref.watch(spotRepositoryProvider)),
+);
+
+final deleteSpotProvider = Provider<DeleteSpot>(
+  (ref) => DeleteSpot(ref.watch(spotRepositoryProvider)),
 );
 
 /// One spot, live. `null` once deleted.
