@@ -121,6 +121,34 @@ void main() {
       );
     });
 
+    test(
+      'keeps the cached spot and local photos when Firestore is offline',
+      () async {
+        final local = fakeSpot.copyWith(
+          photoUrls: [],
+          localPhotoPaths: ['/tmp/cached-spot-photo.jpg'],
+        );
+        await cache(local);
+        final remote = _MockRemote();
+        when(() => remote.watchById(local.id)).thenAnswer(
+          (_) => Stream.error(
+            FirebaseException(plugin: 'firestore', code: 'unavailable'),
+          ),
+        );
+        final events = <Spot?>[];
+        final errors = <Object>[];
+        final subscription = repository(remote: remote)
+            .watchSpot(local.id)
+            .listen(events.add, onError: errors.add);
+        await pumpEventQueue();
+        await subscription.cancel();
+
+        expect(events.single?.title, local.title);
+        expect(events.single?.localPhotoPaths, local.localPhotoPaths);
+        expect(errors, isEmpty);
+      },
+    );
+
     test('removes a cached spot deleted on the server', () async {
       await cache(fakeSpot);
 

@@ -787,6 +787,84 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Enregistrement de l\'image…'**
   String get annotationExporting;
+
+  /// No description provided for @detailNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce spot n’existe plus'**
+  String get detailNotFound;
+
+  /// No description provided for @detailTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiche spot'**
+  String get detailTitle;
+
+  /// No description provided for @detailAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse'**
+  String get detailAddress;
+
+  /// No description provided for @detailTags.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tags'**
+  String get detailTags;
+
+  /// No description provided for @detailBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partagé par {name}'**
+  String detailBy(String name);
+
+  /// No description provided for @detailCreatedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté le {date}'**
+  String detailCreatedOn(String date);
+
+  /// No description provided for @detailSeeMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir plus'**
+  String get detailSeeMore;
+
+  /// No description provided for @detailSeeLess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir moins'**
+  String get detailSeeLess;
+
+  /// No description provided for @detailEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get detailEdit;
+
+  /// No description provided for @detailPhotoLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo {index} sur {count}'**
+  String detailPhotoLabel(int index, int count);
+
+  /// No description provided for @detailCloseGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer la galerie'**
+  String get detailCloseGallery;
+
+  /// No description provided for @detailPreviousPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo précédente'**
+  String get detailPreviousPhoto;
+
+  /// No description provided for @detailNextPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo suivante'**
+  String get detailNextPhoto;
 }
 
 class _AppLocalizationsDelegate

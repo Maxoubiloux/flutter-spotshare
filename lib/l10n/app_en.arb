@@ -114,5 +114,18 @@
   "annotationColorWhite": "White",
   "annotationColorBlack": "Black",
   "annotationDone": "Done",
-  "annotationExporting": "Saving image…"
+  "annotationExporting": "Saving image…",
+  "detailNotFound": "This spot no longer exists",
+  "detailTitle": "Spot details",
+  "detailAddress": "Address",
+  "detailTags": "Tags",
+  "detailBy": "Shared by {name}",
+  "detailCreatedOn": "Added on {date}",
+  "detailSeeMore": "See more",
+  "detailSeeLess": "See less",
+  "detailEdit": "Edit",
+  "detailPhotoLabel": "Photo {index} of {count}",
+  "detailCloseGallery": "Close gallery",
+  "detailPreviousPhoto": "Previous photo",
+  "detailNextPhoto": "Next photo"
 }

@@ -391,5 +391,42 @@
   "annotationExporting": "Enregistrement de l'image…",
   "@annotationExporting": {
     "description": "Shown while the annotated photo is saved."
+  },
+  "detailNotFound": "Ce spot n’existe plus",
+  "detailTitle": "Fiche spot",
+  "detailAddress": "Adresse",
+  "detailTags": "Tags",
+  "detailBy": "Partagé par {name}",
+  "detailCreatedOn": "Ajouté le {date}",
+  "detailSeeMore": "Voir plus",
+  "detailSeeLess": "Voir moins",
+  "@detailBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@detailCreatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "detailEdit": "Modifier",
+  "detailPhotoLabel": "Photo {index} sur {count}",
+  "detailCloseGallery": "Fermer la galerie",
+  "detailPreviousPhoto": "Photo précédente",
+  "detailNextPhoto": "Photo suivante",
+  "@detailPhotoLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }
