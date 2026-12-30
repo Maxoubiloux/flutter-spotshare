@@ -11,6 +11,7 @@ import 'package:spotshare/features/auth/presentation/pages/forgot_password_page.
 import 'package:spotshare/features/auth/presentation/pages/login_page.dart';
 import 'package:spotshare/features/auth/presentation/pages/register_page.dart';
 import 'package:spotshare/features/feed/presentation/pages/feed_page.dart';
+import 'package:spotshare/features/map/presentation/pages/map_page.dart';
 import 'package:spotshare/features/profile/presentation/pages/edit_profile_page.dart';
 import 'package:spotshare/features/profile/presentation/pages/profile_page.dart';
 import 'package:spotshare/features/spot_detail/presentation/pages/fullscreen_gallery_page.dart';
@@ -69,7 +70,12 @@ final _routes = <RouteBase>[
         ],
       ),
       StatefulShellBranch(
-        routes: [GoRoute(path: Routes.map, builder: _placeholder(Routes.map))],
+        routes: [
+          GoRoute(
+            path: Routes.map,
+            builder: (context, state) => const MapPage(),
+          ),
+        ],
       ),
       StatefulShellBranch(
         routes: [
