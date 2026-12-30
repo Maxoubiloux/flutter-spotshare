@@ -14,6 +14,7 @@ import 'package:spotshare/features/profile/presentation/pages/edit_profile_page.
 import 'package:spotshare/features/profile/presentation/pages/profile_page.dart';
 import 'package:spotshare/features/spot_detail/presentation/pages/fullscreen_gallery_page.dart';
 import 'package:spotshare/features/spot_detail/presentation/pages/spot_detail_page.dart';
+import 'package:spotshare/features/spot_editor/presentation/pages/spot_editor_page.dart';
 
 /// The application router.
 ///
@@ -84,7 +85,10 @@ final _routes = <RouteBase>[
   ),
   GoRoute(path: Routes.settings, builder: _placeholder(Routes.settings)),
   // Declared BEFORE `/spot/:id`, otherwise "new" would be read as an id.
-  GoRoute(path: Routes.spotNew, builder: _placeholder(Routes.spotNew)),
+  GoRoute(
+    path: Routes.spotNew,
+    builder: (context, state) => const SpotEditorPage(),
+  ),
   GoRoute(
     path: Routes.spotPattern,
     builder: (context, state) {
@@ -97,9 +101,8 @@ final _routes = <RouteBase>[
     routes: [
       GoRoute(
         path: Routes.spotEditSegment,
-        builder: (context, state) => PlaceholderPage(
-          title: Routes.spotEdit(state.pathParameters['id']!),
-        ),
+        builder: (context, state) =>
+            SpotEditorPage(spotId: state.pathParameters['id']),
       ),
       GoRoute(
         path: Routes.spotGallerySegment,

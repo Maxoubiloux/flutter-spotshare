@@ -8,6 +8,7 @@ import 'package:spotshare/core/router/routes.dart';
 import 'package:spotshare/features/auth/domain/entities/app_user.dart';
 import 'package:spotshare/features/auth/presentation/auth_providers.dart';
 import 'package:spotshare/features/auth/presentation/pages/login_page.dart';
+import 'package:spotshare/features/spot_editor/presentation/pages/spot_editor_page.dart';
 
 void main() {
   const user = AppUser(uid: 'u1', email: 'u1@test.dev');
@@ -46,8 +47,8 @@ void main() {
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
 
-    // Not captured by `/spot/:id`: the title is exactly `/spot/new`.
-    expect(find.text(Routes.spotNew), findsOneWidget);
+    // Not captured by `/spot/:id`: the editor opens, in creation mode.
+    expect(find.byType(SpotEditorPage), findsOneWidget);
   });
 
   testWidgets('signing out redirects to login', (tester) async {
