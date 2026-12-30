@@ -503,4 +503,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get editorDiscardConfirm => 'Abandonner les modifications ?';
+
+  @override
+  String get feedEmpty => 'Aucun spot pour l’instant';
+
+  @override
+  String get feedAddSpot => 'Ajouter un spot';
+
+  @override
+  String get feedAllCategories => 'Tout';
+
+  @override
+  String get feedOpenDetail => 'Voir le spot';
+
+  @override
+  String get feedVideoLabel => 'Vidéo du spot';
 }

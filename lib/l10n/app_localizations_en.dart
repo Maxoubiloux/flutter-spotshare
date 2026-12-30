@@ -500,4 +500,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editorDiscardConfirm => 'Discard changes?';
+
+  @override
+  String get feedEmpty => 'No spots yet';
+
+  @override
+  String get feedAddSpot => 'Add a spot';
+
+  @override
+  String get feedAllCategories => 'All';
+
+  @override
+  String get feedOpenDetail => 'View spot';
+
+  @override
+  String get feedVideoLabel => 'Spot video';
 }

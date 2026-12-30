@@ -445,5 +445,10 @@
   "editorPublished": "Spot enregistré",
   "editorDelete": "Supprimer le spot",
   "editorDeleteConfirm": "Supprimer définitivement ce spot ?",
-  "editorDiscardConfirm": "Abandonner les modifications ?"
+  "editorDiscardConfirm": "Abandonner les modifications ?",
+  "feedEmpty": "Aucun spot pour l’instant",
+  "feedAddSpot": "Ajouter un spot",
+  "feedAllCategories": "Tout",
+  "feedOpenDetail": "Voir le spot",
+  "feedVideoLabel": "Vidéo du spot"
 }

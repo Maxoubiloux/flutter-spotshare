@@ -144,5 +144,10 @@
   "editorPublished": "Spot saved",
   "editorDelete": "Delete spot",
   "editorDeleteConfirm": "Delete this spot permanently?",
-  "editorDiscardConfirm": "Discard changes?"
+  "editorDiscardConfirm": "Discard changes?",
+  "feedEmpty": "No spots yet",
+  "feedAddSpot": "Add a spot",
+  "feedAllCategories": "All",
+  "feedOpenDetail": "View spot",
+  "feedVideoLabel": "Spot video"
 }

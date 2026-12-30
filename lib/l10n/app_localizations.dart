@@ -967,6 +967,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Abandonner les modifications ?'**
   String get editorDiscardConfirm;
+
+  /// No description provided for @feedEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun spot pour l’instant'**
+  String get feedEmpty;
+
+  /// No description provided for @feedAddSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un spot'**
+  String get feedAddSpot;
+
+  /// No description provided for @feedAllCategories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get feedAllCategories;
+
+  /// No description provided for @feedOpenDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le spot'**
+  String get feedOpenDetail;
+
+  /// No description provided for @feedVideoLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo du spot'**
+  String get feedVideoLabel;
 }
 
 class _AppLocalizationsDelegate
