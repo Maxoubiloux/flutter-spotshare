@@ -127,5 +127,22 @@
   "detailPhotoLabel": "Photo {index} of {count}",
   "detailCloseGallery": "Close gallery",
   "detailPreviousPhoto": "Previous photo",
-  "detailNextPhoto": "Next photo"
+  "detailNextPhoto": "Next photo",
+  "editorCreateTitle": "New spot",
+  "editorEditTitle": "Edit spot",
+  "editorTitle": "Title",
+  "editorDescription": "Description",
+  "editorTags": "Tags",
+  "editorTagsHint": "Add a tag then press Enter",
+  "editorPhotos": "Photos",
+  "editorAnnotateHint": "Tap a new photo to annotate it",
+  "editorLocation": "Location",
+  "editorUseMyPosition": "Use my position",
+  "editorSearchAddress": "Search an address",
+  "editorPublish": "Publish",
+  "editorSaveChanges": "Save changes",
+  "editorPublished": "Spot saved",
+  "editorDelete": "Delete spot",
+  "editorDeleteConfirm": "Delete this spot permanently?",
+  "editorDiscardConfirm": "Discard changes?"
 }

@@ -865,6 +865,108 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Photo suivante'**
   String get detailNextPhoto;
+
+  /// No description provided for @editorCreateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau spot'**
+  String get editorCreateTitle;
+
+  /// No description provided for @editorEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le spot'**
+  String get editorEditTitle;
+
+  /// No description provided for @editorTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get editorTitle;
+
+  /// No description provided for @editorDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get editorDescription;
+
+  /// No description provided for @editorTags.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tags'**
+  String get editorTags;
+
+  /// No description provided for @editorTagsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un tag puis Entrée'**
+  String get editorTagsHint;
+
+  /// No description provided for @editorPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos'**
+  String get editorPhotos;
+
+  /// No description provided for @editorAnnotateHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez une nouvelle photo pour l’annoter'**
+  String get editorAnnotateHint;
+
+  /// No description provided for @editorLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Localisation'**
+  String get editorLocation;
+
+  /// No description provided for @editorUseMyPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser ma position'**
+  String get editorUseMyPosition;
+
+  /// No description provided for @editorSearchAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une adresse'**
+  String get editorSearchAddress;
+
+  /// No description provided for @editorPublish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier'**
+  String get editorPublish;
+
+  /// No description provided for @editorSaveChanges.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer les modifications'**
+  String get editorSaveChanges;
+
+  /// No description provided for @editorPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spot enregistré'**
+  String get editorPublished;
+
+  /// No description provided for @editorDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le spot'**
+  String get editorDelete;
+
+  /// No description provided for @editorDeleteConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer définitivement ce spot ?'**
+  String get editorDeleteConfirm;
+
+  /// No description provided for @editorDiscardConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abandonner les modifications ?'**
+  String get editorDiscardConfirm;
 }
 
 class _AppLocalizationsDelegate

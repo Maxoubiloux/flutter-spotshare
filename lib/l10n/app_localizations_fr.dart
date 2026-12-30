@@ -452,4 +452,55 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get detailNextPhoto => 'Photo suivante';
+
+  @override
+  String get editorCreateTitle => 'Nouveau spot';
+
+  @override
+  String get editorEditTitle => 'Modifier le spot';
+
+  @override
+  String get editorTitle => 'Titre';
+
+  @override
+  String get editorDescription => 'Description';
+
+  @override
+  String get editorTags => 'Tags';
+
+  @override
+  String get editorTagsHint => 'Ajouter un tag puis Entrée';
+
+  @override
+  String get editorPhotos => 'Photos';
+
+  @override
+  String get editorAnnotateHint => 'Touchez une nouvelle photo pour l’annoter';
+
+  @override
+  String get editorLocation => 'Localisation';
+
+  @override
+  String get editorUseMyPosition => 'Utiliser ma position';
+
+  @override
+  String get editorSearchAddress => 'Rechercher une adresse';
+
+  @override
+  String get editorPublish => 'Publier';
+
+  @override
+  String get editorSaveChanges => 'Enregistrer les modifications';
+
+  @override
+  String get editorPublished => 'Spot enregistré';
+
+  @override
+  String get editorDelete => 'Supprimer le spot';
+
+  @override
+  String get editorDeleteConfirm => 'Supprimer définitivement ce spot ?';
+
+  @override
+  String get editorDiscardConfirm => 'Abandonner les modifications ?';
 }

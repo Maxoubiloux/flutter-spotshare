@@ -428,5 +428,22 @@
         "type": "int"
       }
     }
-  }
+  },
+  "editorCreateTitle": "Nouveau spot",
+  "editorEditTitle": "Modifier le spot",
+  "editorTitle": "Titre",
+  "editorDescription": "Description",
+  "editorTags": "Tags",
+  "editorTagsHint": "Ajouter un tag puis Entrée",
+  "editorPhotos": "Photos",
+  "editorAnnotateHint": "Touchez une nouvelle photo pour l’annoter",
+  "editorLocation": "Localisation",
+  "editorUseMyPosition": "Utiliser ma position",
+  "editorSearchAddress": "Rechercher une adresse",
+  "editorPublish": "Publier",
+  "editorSaveChanges": "Enregistrer les modifications",
+  "editorPublished": "Spot enregistré",
+  "editorDelete": "Supprimer le spot",
+  "editorDeleteConfirm": "Supprimer définitivement ce spot ?",
+  "editorDiscardConfirm": "Abandonner les modifications ?"
 }
