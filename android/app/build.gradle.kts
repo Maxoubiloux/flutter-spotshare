@@ -17,7 +17,8 @@ val localProperties = Properties().apply {
 
 android {
     namespace = "com.spotshare.spotshare"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler requires API 37, above the Flutter default.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
