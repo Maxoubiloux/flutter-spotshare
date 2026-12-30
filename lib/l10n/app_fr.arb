@@ -450,5 +450,17 @@
   "feedAddSpot": "Ajouter un spot",
   "feedAllCategories": "Tout",
   "feedOpenDetail": "Voir le spot",
-  "feedVideoLabel": "Vidéo du spot"
+  "feedVideoLabel": "Vidéo du spot",
+  "mapTitle": "Carte",
+  "mapRadius": "{km} km",
+  "mapMyLocation": "Ma position",
+  "mapNoSpots": "Aucun spot dans ce rayon",
+  "mapDistance": "à {km} km",
+  "mapViewSpot": "Voir le spot",
+  "mapShowList": "Liste",
+  "mapShowMap": "Carte",
+  "mapLocationDenied": "Position indisponible : la carte est centrée sur Paris",
+  "mapOpenSettings": "Ouvrir les réglages",
+  "@mapRadius": {"placeholders": {"km": {"type": "int"}}},
+  "@mapDistance": {"placeholders": {"km": {"type": "String"}}}
 }

@@ -518,4 +518,39 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get feedVideoLabel => 'Vidéo du spot';
+
+  @override
+  String get mapTitle => 'Carte';
+
+  @override
+  String mapRadius(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get mapMyLocation => 'Ma position';
+
+  @override
+  String get mapNoSpots => 'Aucun spot dans ce rayon';
+
+  @override
+  String mapDistance(String km) {
+    return 'à $km km';
+  }
+
+  @override
+  String get mapViewSpot => 'Voir le spot';
+
+  @override
+  String get mapShowList => 'Liste';
+
+  @override
+  String get mapShowMap => 'Carte';
+
+  @override
+  String get mapLocationDenied =>
+      'Position indisponible : la carte est centrée sur Paris';
+
+  @override
+  String get mapOpenSettings => 'Ouvrir les réglages';
 }

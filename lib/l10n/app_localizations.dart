@@ -997,6 +997,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Vidéo du spot'**
   String get feedVideoLabel;
+
+  /// No description provided for @mapTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte'**
+  String get mapTitle;
+
+  /// No description provided for @mapRadius.
+  ///
+  /// In fr, this message translates to:
+  /// **'{km} km'**
+  String mapRadius(int km);
+
+  /// No description provided for @mapMyLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma position'**
+  String get mapMyLocation;
+
+  /// No description provided for @mapNoSpots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun spot dans ce rayon'**
+  String get mapNoSpots;
+
+  /// No description provided for @mapDistance.
+  ///
+  /// In fr, this message translates to:
+  /// **'à {km} km'**
+  String mapDistance(String km);
+
+  /// No description provided for @mapViewSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le spot'**
+  String get mapViewSpot;
+
+  /// No description provided for @mapShowList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liste'**
+  String get mapShowList;
+
+  /// No description provided for @mapShowMap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte'**
+  String get mapShowMap;
+
+  /// No description provided for @mapLocationDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position indisponible : la carte est centrée sur Paris'**
+  String get mapLocationDenied;
+
+  /// No description provided for @mapOpenSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les réglages'**
+  String get mapOpenSettings;
 }
 
 class _AppLocalizationsDelegate

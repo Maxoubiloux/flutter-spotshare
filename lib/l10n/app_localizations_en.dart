@@ -515,4 +515,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feedVideoLabel => 'Spot video';
+
+  @override
+  String get mapTitle => 'Map';
+
+  @override
+  String mapRadius(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get mapMyLocation => 'My location';
+
+  @override
+  String get mapNoSpots => 'No spots within this radius';
+
+  @override
+  String mapDistance(String km) {
+    return '$km km away';
+  }
+
+  @override
+  String get mapViewSpot => 'View spot';
+
+  @override
+  String get mapShowList => 'List';
+
+  @override
+  String get mapShowMap => 'Map';
+
+  @override
+  String get mapLocationDenied => 'Location unavailable: map centred on Paris';
+
+  @override
+  String get mapOpenSettings => 'Open settings';
 }

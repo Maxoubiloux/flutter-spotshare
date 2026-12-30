@@ -149,5 +149,15 @@
   "feedAddSpot": "Add a spot",
   "feedAllCategories": "All",
   "feedOpenDetail": "View spot",
-  "feedVideoLabel": "Spot video"
+  "feedVideoLabel": "Spot video",
+  "mapTitle": "Map",
+  "mapRadius": "{km} km",
+  "mapMyLocation": "My location",
+  "mapNoSpots": "No spots within this radius",
+  "mapDistance": "{km} km away",
+  "mapViewSpot": "View spot",
+  "mapShowList": "List",
+  "mapShowMap": "Map",
+  "mapLocationDenied": "Location unavailable: map centred on Paris",
+  "mapOpenSettings": "Open settings"
 }
