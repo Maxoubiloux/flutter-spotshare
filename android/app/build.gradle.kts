@@ -42,6 +42,8 @@ android {
         versionName = flutter.versionName
         // Maps SDK key injected into AndroidManifest.xml (used from F22).
         manifestPlaceholders["MAPS_API_KEY"] = localProperties.getProperty("MAPS_API_KEY", "")
+        // Domain of the App Links: same value as DEEP_LINK_HOST in env/*.json.
+        manifestPlaceholders["DEEP_LINK_HOST"] = "esgi-spotshare.web.app"
     }
 
     buildTypes {

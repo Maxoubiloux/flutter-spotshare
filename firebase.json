@@ -6,6 +6,18 @@
   "storage": {
     "rules": "storage.rules"
   },
+  "hosting": {
+    "public": "hosting",
+    "rewrites": [
+      { "source": "/spot/**", "destination": "/spot/index.html" }
+    ],
+    "headers": [
+      {
+        "source": "/.well-known/apple-app-site-association",
+        "headers": [{ "key": "Content-Type", "value": "application/json" }]
+      }
+    ]
+  },
   "functions": [
     {
       "source": "functions",

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SpotShare</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font-family: system-ui, sans-serif; display: grid; place-content: center;
+        min-height: 100vh; margin: 0; padding: 1rem; text-align: center; }
+      a { padding: 0.8rem 1.4rem; border: 1px solid; border-radius: 2rem; color: inherit;
+        text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <h1>SpotShare</h1>
+    <p>Ce spot s'ouvre dans l'application SpotShare.</p>
+    <p><a id="open" href="spotshare://spot">Ouvrir dans l'app</a></p>
+    <p><small>Rien ne se passe ? Installez d'abord l'application SpotShare.</small></p>
+    <script>
+      // Same path, custom scheme: works even when https links are not verified.
+      const id = location.pathname.split('/')[2] ?? '';
+      document.getElementById('open').href = 'spotshare://spot/' + encodeURIComponent(id);
+    </script>
+  </body>
+</html>
