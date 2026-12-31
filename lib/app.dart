@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:spotshare/core/deeplink/deep_link_listener.dart';
 import 'package:spotshare/core/l10n/app_localizations_delegates.dart';
 import 'package:spotshare/core/l10n/l10n_extension.dart';
 import 'package:spotshare/core/router/app_router.dart';
@@ -20,6 +21,8 @@ class SpotShareApp extends ConsumerWidget {
     // `users/{uid}` at first sign-in. Its value (void) never changes, so
     // this watch never rebuilds the app.
     ref.watch(profileBootstrapperProvider);
+    // Opens the spots of incoming links; never rebuilds the app either.
+    ref.watch(deepLinkListenerProvider);
     return MaterialApp.router(
       routerConfig: ref.watch(appRouterProvider),
       onGenerateTitle: (context) => context.l10n.appTitle,

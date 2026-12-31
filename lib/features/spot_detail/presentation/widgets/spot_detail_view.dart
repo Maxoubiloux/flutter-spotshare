@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:spotshare/core/l10n/l10n_extension.dart';
 import 'package:spotshare/core/router/routes.dart';
 import 'package:spotshare/core/theme/app_spacing.dart';
+import 'package:spotshare/core/widgets/back_or_feed_button.dart';
 import 'package:spotshare/core/widgets/window_size.dart';
 import 'package:spotshare/features/auth/presentation/auth_providers.dart';
 import 'package:spotshare/features/social/presentation/widgets/reviews_list.dart';
@@ -51,6 +52,7 @@ class SpotDetailView extends ConsumerWidget {
         if (twoColumns) {
           return Scaffold(
             appBar: AppBar(
+              leading: const BackOrFeedButton(),
               title: Text(context.l10n.detailTitle),
               actions: actions,
             ),
@@ -79,6 +81,7 @@ class SpotDetailView extends ConsumerWidget {
             child: _SpotDetailsScroll(
               spot: spot,
               appBar: SliverAppBar(
+                leading: const BackOrFeedButton(),
                 title: Text(context.l10n.detailTitle),
                 actions: actions,
                 pinned: true,

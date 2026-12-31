@@ -3,9 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spotshare/app.dart';
-import 'package:spotshare/core/di/core_providers.dart';
 import 'package:spotshare/features/auth/domain/entities/app_user.dart';
 import 'package:spotshare/features/auth/presentation/auth_providers.dart';
 import 'package:spotshare/features/auth/presentation/pages/login_page.dart';
@@ -17,6 +15,8 @@ import 'package:spotshare/features/map/presentation/pages/map_page.dart';
 import 'package:spotshare/features/map/presentation/widgets/spots_map_view.dart';
 import 'package:spotshare/features/spot_editor/presentation/pages/spot_editor_page.dart';
 
+import '../../helpers/app_overrides.dart';
+
 void main() {
   const user = AppUser(uid: 'u1', email: 'u1@test.dev');
 
@@ -26,12 +26,11 @@ void main() {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(400, 800);
     addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({});
-    final prefs = await SharedPreferences.getInstance();
+    final app = await appOverrides();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          sharedPreferencesProvider.overrideWithValue(prefs),
+          ...app,
           authStateProvider.overrideWith((ref) => auth),
           // No Firebase in tests: an empty feed.
           feedProvider.overrideWith((ref) => Stream.value(const [])),

@@ -1,9 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spotshare/app.dart';
-import 'package:spotshare/core/di/core_providers.dart';
 import 'package:spotshare/core/router/app_router.dart';
 import 'package:spotshare/core/router/routes.dart';
 import 'package:spotshare/features/auth/presentation/auth_providers.dart';
@@ -12,6 +10,7 @@ import 'package:spotshare/features/spot/presentation/spot_providers.dart';
 import 'package:spotshare/features/spot/presentation/widgets/spot_image.dart';
 import 'package:spotshare/features/spot_detail/presentation/pages/fullscreen_gallery_page.dart';
 
+import '../../../../helpers/app_overrides.dart';
 import '../../../../helpers/fixtures.dart';
 import '../../../../helpers/pump_app.dart';
 
@@ -63,11 +62,10 @@ void main() {
     (tester) async {
       const paths = ['/test-only/first.jpg', '/test-only/second.jpg'];
       final spot = fakeSpot.copyWith(photoUrls: [], localPhotoPaths: paths);
-      SharedPreferences.setMockInitialValues({});
-      final prefs = await SharedPreferences.getInstance();
+      final app = await appOverrides();
       final container = ProviderContainer.test(
         overrides: [
-          sharedPreferencesProvider.overrideWithValue(prefs),
+          ...app,
           authStateProvider.overrideWithValue(AsyncData(fakeUser)),
           spotProvider(spot.id).overrideWithValue(AsyncData(spot)),
           reviewsProvider(spot.id).overrideWithValue(const AsyncData([])),
