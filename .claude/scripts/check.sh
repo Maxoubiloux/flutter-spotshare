@@ -38,6 +38,14 @@ else
     step "functions build" npm --prefix functions run build
     step "functions test"  npm --prefix functions test
   fi
+  # Optional: needs the Firebase CLI, Java 21+ and `npm ci` in rules-test.
+  if command -v firebase >/dev/null && [[ -d rules-test/node_modules ]]; then
+    step "security rules"  firebase emulators:exec --project demo-spotshare \
+      --only firestore,storage "npm --prefix rules-test test"
+  else
+    echo ""
+    echo "==> security rules: SKIPPED (Firebase CLI or rules-test/node_modules missing)"
+  fi
 fi
 
 echo ""

@@ -33,6 +33,20 @@ if ($Fast) {
     Invoke-Step "functions build" { npm --prefix functions run build }
     Invoke-Step "functions test" { npm --prefix functions test }
   }
+  # Optional: needs the Firebase CLI, Java 21+ and `npm ci` in rules-test.
+  if (-not (Get-Command firebase -ErrorAction SilentlyContinue) -or -not (Test-Path rules-test/node_modules)) {
+    Write-Host "`n==> security rules: SKIPPED (Firebase CLI or rules-test/node_modules missing)"
+  } elseif (Get-NetTCPConnection -LocalPort 8080 -State Listen -ErrorAction SilentlyContinue) {
+    Write-Host "`n==> security rules: SKIPPED (port 8080 in use: stop the running emulators first)"
+  } else {
+    Invoke-Step "security rules" {
+      firebase emulators:exec --project demo-spotshare --only firestore,storage "npm --prefix rules-test test"
+    }
+    # On Windows the CLI can leave its Firestore emulator running: stop that one only.
+    Get-CimInstance Win32_Process -Filter "Name='java.exe'" |
+      Where-Object { $_.CommandLine -like '*cloud-firestore-emulator*--project_id demo-spotshare*' } |
+      ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+  }
 }
 
 Write-Host ""
