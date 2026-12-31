@@ -1,11 +1,14 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:drift/native.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:spotshare/core/database/app_database.dart';
 import 'package:spotshare/core/error/result.dart';
 import 'package:spotshare/features/social/data/datasources/like_remote_data_source.dart';
 import 'package:spotshare/features/social/data/repositories/like_repository_impl.dart';
 
 import '../../../../helpers/fixtures.dart';
+import '../../../../helpers/sync_helpers.dart';
 
 void main() {
   const uid = 'u1';
@@ -18,11 +21,17 @@ void main() {
   DocumentReference<Map<String, dynamic>> favoriteDoc(String spotId) =>
       firestore.doc('users/$uid/favorites/$spotId');
 
+  late AppDatabase db;
+
+  tearDown(() => db.close());
+
   setUp(() {
+    db = AppDatabase(NativeDatabase.memory());
     firestore = FakeFirebaseFirestore();
     now = fixedNow;
     repository = LikeRepositoryImpl(
       LikeRemoteDataSource(firestore),
+      testWriter(db),
       clock: () => now,
     );
   });

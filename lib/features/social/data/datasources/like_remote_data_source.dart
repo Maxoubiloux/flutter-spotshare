@@ -21,6 +21,11 @@ class LikeRemoteDataSource {
     return _like(spotId, uid).snapshots().map((snapshot) => snapshot.exists);
   }
 
+  /// Read on the server, never from the Firestore cache.
+  Future<bool> isLiked({required String spotId, required String uid}) async =>
+      (await _like(spotId, uid).get(const GetOptions(source: Source.server)))
+          .exists;
+
   Stream<List<FavoriteDto>> watchFavorites(String uid) {
     return _favorites(uid)
         .orderBy('createdAt', descending: true)

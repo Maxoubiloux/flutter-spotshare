@@ -20,3 +20,21 @@ FavoriteDto favoriteDtoFromSpot(Spot spot, DateTime createdAt) {
     createdAt: createdAt,
   );
 }
+
+// Like <-> JSON, to keep a like or an unlike in the outbox.
+
+Map<String, Object?> likeToJson(FavoriteDto favorite, {required bool liked}) =>
+    {
+      'liked': liked,
+      'title': favorite.title,
+      'thumbUrl': favorite.thumbUrl,
+      'createdAt': favorite.createdAt.millisecondsSinceEpoch,
+    };
+
+FavoriteDto favoriteDtoFromJson(String spotId, Map<String, Object?> json) =>
+    FavoriteDto(
+      spotId: spotId,
+      title: json['title']! as String,
+      thumbUrl: json['thumbUrl'] as String?,
+      createdAt: DateTime.fromMillisecondsSinceEpoch(json['createdAt']! as int),
+    );

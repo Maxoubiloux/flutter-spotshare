@@ -1,57 +1,68 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:spotshare/core/error/failure_mapper.dart';
 import 'package:spotshare/core/error/result.dart';
+import 'package:spotshare/core/utils/combine_streams.dart';
 import 'package:spotshare/features/social/data/datasources/rating_remote_data_source.dart';
 import 'package:spotshare/features/social/data/mappers/review_mapper.dart';
 import 'package:spotshare/features/social/domain/entities/review.dart';
 import 'package:spotshare/features/social/domain/repositories/rating_repository.dart';
+import 'package:spotshare/features/sync/data/offline_writer.dart';
+import 'package:spotshare/features/sync/domain/entities/pending_op.dart';
 
+/// Offline, a review waits in the outbox and is shown among the others.
+///
 /// Writes only the review document: `ratingAvg` / `ratingCount` on the spot
 /// are computed by the `onRatingWritten` Cloud Function.
 class RatingRepositoryImpl implements RatingRepository {
-  const RatingRepositoryImpl(this._remote);
+  const RatingRepositoryImpl(this._remote, this._writer);
 
   final RatingRemoteDataSource _remote;
+  final OfflineWriter _writer;
 
   @override
-  Stream<List<Review>> watchReviews(String spotId, {int limit = 20}) async* {
-    try {
-      await for (final reviews in _remote.watchReviews(spotId, limit: limit)) {
-        yield reviews.map((dto) => reviewFromDto(dto, spotId)).toList();
-      }
-    } on FirebaseException catch (error) {
-      throw _mapFailure(error);
-    } catch (error) {
-      throw UnknownFailure('unknown', error);
-    }
-  }
+  Stream<List<Review>> watchReviews(String spotId, {int limit = 20}) =>
+      combineStreams(
+        _remote.watchReviews(spotId, limit: limit),
+        _writer.outbox.watchOps(),
+        (online, ops) {
+          final mine = _waiting(spotId, ops);
+          return [
+            ?mine,
+            for (final dto in online)
+              if (dto.userId != mine?.userId) reviewFromDto(dto, spotId),
+          ];
+        },
+      ).handleError((Object error) => throw failureFrom(error));
 
   @override
   Stream<Review?> watchMyReview({
     required String spotId,
     required String uid,
-  }) async* {
-    try {
-      await for (final dto in _remote.watchReview(spotId, uid)) {
-        yield dto == null ? null : reviewFromDto(dto, spotId);
-      }
-    } on FirebaseException catch (error) {
-      throw _mapFailure(error);
-    } catch (error) {
-      throw UnknownFailure('unknown', error);
-    }
+  }) => combineStreams(
+    _remote.watchReview(spotId, uid),
+    _writer.outbox.watchOps(),
+    (dto, ops) =>
+        _waiting(spotId, ops) ??
+        (dto == null ? null : reviewFromDto(dto, spotId)),
+  ).handleError((Object error) => throw failureFrom(error));
+
+  /// Last review of the user not sent yet, if any.
+  static Review? _waiting(String spotId, List<PendingOp> ops) {
+    final last = ops
+        .where(
+          (op) => op.type == PendingOpType.rateSpot && op.entityId == spotId,
+        )
+        .lastOrNull;
+    return last == null ? null : reviewFromJson(spotId, last.payload);
   }
 
   @override
-  Future<Result<void>> rate(Review review) async {
-    try {
-      await _remote.setReview(review.spotId, reviewToDto(review));
-      return const Success<void>(null);
-    } on FirebaseException catch (error) {
-      return Err(_mapFailure(error));
-    } catch (error) {
-      return Err(UnknownFailure('unknown', error));
-    }
-  }
+  Future<Result<void>> rate(Review review) => _writer.write(
+    type: PendingOpType.rateSpot,
+    spotId: review.spotId,
+    uid: review.userId,
+    payload: reviewToJson(review),
+    send: () => _remote.setReview(review.spotId, reviewToDto(review)),
+  );
 
   @override
   Future<Result<void>> deleteMyReview({
@@ -61,23 +72,8 @@ class RatingRepositoryImpl implements RatingRepository {
     try {
       await _remote.deleteReview(spotId, uid);
       return const Success<void>(null);
-    } on FirebaseException catch (error) {
-      return Err(_mapFailure(error));
     } catch (error) {
-      return Err(UnknownFailure('unknown', error));
-    }
-  }
-
-  Failure _mapFailure(FirebaseException error) {
-    switch (error.code) {
-      case 'permission-denied':
-        return const PermissionFailure();
-      case 'not-found':
-        return const NotFoundFailure();
-      case 'unavailable':
-        return const NetworkFailure();
-      default:
-        return UnknownFailure(error.code, error);
+      return Err(failureFrom(error));
     }
   }
 }

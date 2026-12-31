@@ -22,10 +22,16 @@ import 'package:spotshare/features/social/domain/usecases/build_share_payload.da
 import 'package:spotshare/features/social/domain/usecases/rate_spot.dart';
 import 'package:spotshare/features/social/domain/usecases/share_spot.dart';
 import 'package:spotshare/features/social/domain/usecases/toggle_like.dart';
+import 'package:spotshare/features/sync/presentation/sync_providers.dart';
+
+final commentRemoteDataSourceProvider = Provider<CommentRemoteDataSource>(
+  (ref) => CommentRemoteDataSource(ref.watch(firestoreProvider)),
+);
 
 final commentRepositoryProvider = Provider<CommentRepository>(
   (ref) => CommentRepositoryImpl(
-    CommentRemoteDataSource(ref.watch(firestoreProvider)),
+    ref.watch(commentRemoteDataSourceProvider),
+    ref.watch(offlineWriterProvider),
   ),
 );
 
@@ -46,9 +52,14 @@ final commentsProvider = StreamProvider.autoDispose
 
 // ---- Likes / favourites (F14) ----
 
+final likeRemoteDataSourceProvider = Provider<LikeRemoteDataSource>(
+  (ref) => LikeRemoteDataSource(ref.watch(firestoreProvider)),
+);
+
 final likeRepositoryProvider = Provider<LikeRepository>(
   (ref) => LikeRepositoryImpl(
-    LikeRemoteDataSource(ref.watch(firestoreProvider)),
+    ref.watch(likeRemoteDataSourceProvider),
+    ref.watch(offlineWriterProvider),
     clock: ref.watch(clockProvider),
   ),
 );
@@ -95,9 +106,14 @@ final shareSpotProvider = Provider<ShareSpot>(
 
 // ---- Ratings / reviews (F16) ----
 
+final ratingRemoteDataSourceProvider = Provider<RatingRemoteDataSource>(
+  (ref) => RatingRemoteDataSource(ref.watch(firestoreProvider)),
+);
+
 final ratingRepositoryProvider = Provider<RatingRepository>(
   (ref) => RatingRepositoryImpl(
-    RatingRemoteDataSource(ref.watch(firestoreProvider)),
+    ref.watch(ratingRemoteDataSourceProvider),
+    ref.watch(offlineWriterProvider),
   ),
 );
 
