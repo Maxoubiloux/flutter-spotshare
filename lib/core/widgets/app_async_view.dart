@@ -38,7 +38,9 @@ class AppAsyncView<T> extends StatelessWidget {
           key: const ValueKey('data'),
           child: data(value),
         ),
-        AsyncError(:final error) => AppErrorView(
+        // Riverpod retries a failed provider by itself: meanwhile the state
+        // is `AsyncLoading` with the last error, which must stay visible.
+        AsyncError(:final error) || AsyncLoading(:final error?) => AppErrorView(
           key: const ValueKey('error'),
           error: error,
           onRetry: onRetry,
