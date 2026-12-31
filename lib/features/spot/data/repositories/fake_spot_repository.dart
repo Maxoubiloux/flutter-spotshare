@@ -132,6 +132,13 @@ class FakeSpotRepository implements SpotRepository {
     return const Success(null);
   }
 
+  /// Nothing to undo: every write is applied at once in memory.
+  @override
+  Future<List<String>> discardLocalChanges(
+    String id, {
+    required bool neverPublished,
+  }) async => const [];
+
   /// Closes the change notifier; called by the provider's `onDispose`.
   void dispose() => _changes.close();
 
