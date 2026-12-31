@@ -8,6 +8,7 @@ import 'package:spotshare/core/theme/app_theme.dart';
 import 'package:spotshare/features/profile/presentation/controllers/profile_bootstrapper.dart';
 import 'package:spotshare/features/settings/presentation/controllers/locale_controller.dart';
 import 'package:spotshare/features/settings/presentation/controllers/theme_controller.dart';
+import 'package:spotshare/features/sync/presentation/sync_providers.dart';
 import 'package:spotshare/l10n/app_localizations.dart';
 
 /// Root widget of the application: themes, localizations and the
@@ -23,6 +24,8 @@ class SpotShareApp extends ConsumerWidget {
     ref.watch(profileBootstrapperProvider);
     // Opens the spots of incoming links; never rebuilds the app either.
     ref.watch(deepLinkListenerProvider);
+    // Sends the actions made offline; never rebuilds the app either.
+    ref.watch(syncStarterProvider);
     return MaterialApp.router(
       routerConfig: ref.watch(appRouterProvider),
       onGenerateTitle: (context) => context.l10n.appTitle,
