@@ -462,5 +462,15 @@
   "mapLocationDenied": "Position indisponible : la carte est centrée sur Paris",
   "mapOpenSettings": "Ouvrir les réglages",
   "@mapRadius": {"placeholders": {"km": {"type": "int"}}},
-  "@mapDistance": {"placeholders": {"km": {"type": "String"}}}
+  "@mapDistance": {"placeholders": {"km": {"type": "String"}}},
+  "settingsTitle": "Réglages",
+  "settingsTheme": "Thème",
+  "settingsThemeSystem": "Système",
+  "settingsThemeLight": "Clair",
+  "settingsThemeDark": "Sombre",
+  "settingsLanguage": "Langue",
+  "settingsLanguageSystem": "Langue du téléphone",
+  "settingsLanguageFr": "Français",
+  "settingsLanguageEn": "Anglais",
+  "settingsAbout": "À propos"
 }

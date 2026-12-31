@@ -159,5 +159,15 @@
   "mapShowList": "List",
   "mapShowMap": "Map",
   "mapLocationDenied": "Location unavailable: map centred on Paris",
-  "mapOpenSettings": "Open settings"
+  "mapOpenSettings": "Open settings",
+  "settingsTitle": "Settings",
+  "settingsTheme": "Theme",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsLanguage": "Language",
+  "settingsLanguageSystem": "Device language",
+  "settingsLanguageFr": "French",
+  "settingsLanguageEn": "English",
+  "settingsAbout": "About"
 }

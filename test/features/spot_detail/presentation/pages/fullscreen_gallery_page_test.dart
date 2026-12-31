@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spotshare/app.dart';
+import 'package:spotshare/core/di/core_providers.dart';
 import 'package:spotshare/core/router/app_router.dart';
 import 'package:spotshare/core/router/routes.dart';
 import 'package:spotshare/features/auth/presentation/auth_providers.dart';
@@ -61,8 +63,11 @@ void main() {
     (tester) async {
       const paths = ['/test-only/first.jpg', '/test-only/second.jpg'];
       final spot = fakeSpot.copyWith(photoUrls: [], localPhotoPaths: paths);
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
       final container = ProviderContainer.test(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
           authStateProvider.overrideWithValue(AsyncData(fakeUser)),
           spotProvider(spot.id).overrideWithValue(AsyncData(spot)),
           reviewsProvider(spot.id).overrideWithValue(const AsyncData([])),
