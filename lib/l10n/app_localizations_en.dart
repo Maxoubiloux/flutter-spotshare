@@ -594,4 +594,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashboardCreateFirst => 'Share my first spot';
+
+  @override
+  String get shareAction => 'Share';
+
+  @override
+  String shareMessage(String title, String url) {
+    return 'Check out \"$title\" on SpotShare: $url';
+  }
+
+  @override
+  String get shareSubject => 'A spot to discover';
 }

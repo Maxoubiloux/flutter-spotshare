@@ -3,6 +3,7 @@ import 'package:spotshare/core/theme/app_spacing.dart';
 import 'package:spotshare/features/social/presentation/widgets/comment_button.dart';
 import 'package:spotshare/features/social/presentation/widgets/like_button.dart';
 import 'package:spotshare/features/social/presentation/widgets/rate_button.dart';
+import 'package:spotshare/features/social/presentation/widgets/share_button.dart';
 
 class SpotActionsBar extends StatelessWidget {
   const SpotActionsBar({required this.spotId, super.key});
@@ -17,7 +18,7 @@ class SpotActionsBar extends StatelessWidget {
       LikeButton(spotId: spotId),
       RateButton(spotId: spotId),
       CommentButton(spotId: spotId, style: CommentButtonStyle.labeled),
-      // F23: ShareButton
+      ShareButton(spotId: spotId),
     ],
   );
 }
