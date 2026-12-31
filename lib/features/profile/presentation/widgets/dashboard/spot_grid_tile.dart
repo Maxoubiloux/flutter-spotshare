@@ -1,10 +1,10 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:spotshare/core/l10n/l10n_extension.dart';
 import 'package:spotshare/core/router/routes.dart';
 import 'package:spotshare/core/theme/app_spacing.dart';
 import 'package:spotshare/features/spot/presentation/hero_tags.dart';
 import 'package:spotshare/features/spot/presentation/widgets/spot_image.dart';
+import 'package:spotshare/features/sync/presentation/widgets/pending_sync_badge.dart';
 
 /// Square thumbnail of a spot, opening its page with a Hero animation.
 class SpotGridTile extends StatelessWidget {
@@ -51,18 +51,11 @@ class SpotGridTile extends StatelessWidget {
             alignment: Alignment.bottomCenter,
             child: _TileTitle(title: title),
           ),
-          if (isPendingSync)
-            PositionedDirectional(
-              top: spacing.sm,
-              end: spacing.sm,
-              child: Tooltip(
-                message: context.l10n.spotPendingSync,
-                child: const CircleAvatar(
-                  radius: 14,
-                  child: Icon(Icons.sync, size: 16),
-                ),
-              ),
-            ),
+          PositionedDirectional(
+            top: spacing.sm,
+            end: spacing.sm,
+            child: PendingSyncBadge(isPending: isPendingSync),
+          ),
           // On top, so that the ripple is drawn over the photo.
           Material(
             type: MaterialType.transparency,

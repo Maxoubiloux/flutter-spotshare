@@ -70,9 +70,11 @@ class SpotRemoteDataSource {
     return [for (final s in snapshots) ?s.data()];
   }
 
-  /// One read, without listening: `null` if the spot does not exist.
+  /// One read, without listening: `null` if the spot does not exist on the
+  /// server. The Firestore cache is ignored: it cannot prove an absence.
   Future<SpotDto?> fetchById(String id) async =>
-      (await _spots.doc(id).get()).data();
+      (await _spots.doc(id).get(const GetOptions(source: Source.server)))
+          .data();
 
   // Writes use the raw collection: `FieldValue.serverTimestamp()` is not a
   // value a typed [SpotDto] can hold.

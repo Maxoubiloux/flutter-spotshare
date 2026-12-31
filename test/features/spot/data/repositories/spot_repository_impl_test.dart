@@ -9,9 +9,6 @@ import 'package:mocktail/mocktail.dart';
 import 'package:spotshare/core/database/app_database.dart';
 import 'package:spotshare/core/error/result.dart';
 import 'package:spotshare/core/utils/geo.dart';
-import 'package:spotshare/features/media/domain/repositories/media_repository.dart';
-import 'package:spotshare/features/media/domain/repositories/photo_upload_repository.dart';
-import 'package:spotshare/features/media/domain/usecases/prepare_photos_for_upload.dart';
 import 'package:spotshare/features/spot/data/datasources/spot_remote_data_source.dart';
 import 'package:spotshare/features/spot/data/mappers/spot_mapper.dart';
 import 'package:spotshare/features/spot/data/repositories/spot_repository_impl.dart';
@@ -20,12 +17,9 @@ import 'package:uuid/uuid.dart';
 
 import '../../../../helpers/fixtures.dart';
 import '../../../../helpers/mocks.dart';
+import '../../../../helpers/sync_helpers.dart';
 
 class _MockRemote extends Mock implements SpotRemoteDataSource {}
-
-class _MockMedia extends Mock implements MediaRepository {}
-
-class _MockUploads extends Mock implements PhotoUploadRepository {}
 
 void main() {
   late AppDatabase db;
@@ -46,11 +40,11 @@ void main() {
         local: db.spotDao,
         connectivity: connectivity,
         clock: () => fixedNow,
-        // Writing is covered by spot_repository_impl_write_test.dart.
-        preparePhotos: PreparePhotosForUpload(_MockMedia()),
-        uploads: _MockUploads(),
         uuid: const Uuid(),
+        // Writing is covered by spot_repository_impl_offline_test.dart.
         currentAuthor: () => null,
+        outbox: testOutbox(db),
+        requestSync: () {},
       );
 
   /// Puts a spot in the local cache only.

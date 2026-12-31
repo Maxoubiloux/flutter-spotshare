@@ -605,4 +605,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareSubject => 'A spot to discover';
+
+  @override
+  String get syncOffline => 'Offline — your actions will be sent later';
+
+  @override
+  String get syncInProgress => 'Syncing…';
+
+  @override
+  String syncPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pending actions',
+      one: '1 pending action',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncFailed => 'Some actions could not be sent';
+
+  @override
+  String get syncRetry => 'Retry';
+
+  @override
+  String get syncDiscard => 'Discard';
+
+  @override
+  String get syncDone => 'Everything is synced';
+
+  @override
+  String get syncOpCreateSpot => 'New spot';
+
+  @override
+  String get syncOpUpdateSpot => 'Spot edition';
+
+  @override
+  String get syncOpLike => 'Like';
+
+  @override
+  String get syncOpComment => 'Comment';
+
+  @override
+  String get syncOpRating => 'Rating';
 }

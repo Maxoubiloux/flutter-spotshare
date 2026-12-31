@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:spotshare/core/l10n/l10n_extension.dart';
 import 'package:spotshare/features/social/domain/entities/comment.dart';
 import 'package:spotshare/features/spot/presentation/widgets/spot_image.dart';
+import 'package:spotshare/features/sync/presentation/widgets/pending_sync_badge.dart';
 
 class CommentTile extends StatelessWidget {
   const CommentTile({required this.comment, this.onDelete, super.key});
@@ -34,7 +35,15 @@ class CommentTile extends StatelessWidget {
                 ),
               ),
       ),
-      title: Text(name.isEmpty ? context.l10n.commentsAnonymous : name),
+      title: Row(
+        spacing: 8,
+        children: [
+          Flexible(
+            child: Text(name.isEmpty ? context.l10n.commentsAnonymous : name),
+          ),
+          PendingSyncBadge(isPending: comment.isPendingSync),
+        ],
+      ),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [Text(dateLabel), Text(comment.text)],

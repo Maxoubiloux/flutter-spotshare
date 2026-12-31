@@ -481,5 +481,18 @@
   "shareAction": "Partager",
   "shareMessage": "Découvre « {title} » sur SpotShare : {url}",
   "shareSubject": "Un spot à découvrir",
-  "@shareMessage": {"placeholders": {"title": {"type": "String"}, "url": {"type": "String"}}}
+  "@shareMessage": {"placeholders": {"title": {"type": "String"}, "url": {"type": "String"}}},
+  "syncOffline": "Hors ligne — vos actions seront envoyées plus tard",
+  "syncInProgress": "Synchronisation…",
+  "syncPending": "{count, plural, =1{1 action en attente} other{{count} actions en attente}}",
+  "syncFailed": "Certaines actions n'ont pas pu être envoyées",
+  "syncRetry": "Réessayer",
+  "syncDiscard": "Abandonner",
+  "syncDone": "Tout est synchronisé",
+  "syncOpCreateSpot": "Création d'un spot",
+  "syncOpUpdateSpot": "Modification d'un spot",
+  "syncOpLike": "J'aime",
+  "syncOpComment": "Commentaire",
+  "syncOpRating": "Note",
+  "@syncPending": {"placeholders": {"count": {"type": "int"}}}
 }

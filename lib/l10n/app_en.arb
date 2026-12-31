@@ -177,5 +177,17 @@
   "dashboardCreateFirst": "Share my first spot",
   "shareAction": "Share",
   "shareMessage": "Check out \"{title}\" on SpotShare: {url}",
-  "shareSubject": "A spot to discover"
+  "shareSubject": "A spot to discover",
+  "syncOffline": "Offline — your actions will be sent later",
+  "syncInProgress": "Syncing…",
+  "syncPending": "{count, plural, =1{1 pending action} other{{count} pending actions}}",
+  "syncFailed": "Some actions could not be sent",
+  "syncRetry": "Retry",
+  "syncDiscard": "Discard",
+  "syncDone": "Everything is synced",
+  "syncOpCreateSpot": "New spot",
+  "syncOpUpdateSpot": "Spot edition",
+  "syncOpLike": "Like",
+  "syncOpComment": "Comment",
+  "syncOpRating": "Rating"
 }

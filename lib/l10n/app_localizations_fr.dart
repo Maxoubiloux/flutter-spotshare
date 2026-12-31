@@ -609,4 +609,49 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shareSubject => 'Un spot à découvrir';
+
+  @override
+  String get syncOffline =>
+      'Hors ligne — vos actions seront envoyées plus tard';
+
+  @override
+  String get syncInProgress => 'Synchronisation…';
+
+  @override
+  String syncPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count actions en attente',
+      one: '1 action en attente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncFailed => 'Certaines actions n\'ont pas pu être envoyées';
+
+  @override
+  String get syncRetry => 'Réessayer';
+
+  @override
+  String get syncDiscard => 'Abandonner';
+
+  @override
+  String get syncDone => 'Tout est synchronisé';
+
+  @override
+  String get syncOpCreateSpot => 'Création d\'un spot';
+
+  @override
+  String get syncOpUpdateSpot => 'Modification d\'un spot';
+
+  @override
+  String get syncOpLike => 'J\'aime';
+
+  @override
+  String get syncOpComment => 'Commentaire';
+
+  @override
+  String get syncOpRating => 'Note';
 }

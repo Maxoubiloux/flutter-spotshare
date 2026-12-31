@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:spotshare/core/l10n/l10n_extension.dart';
 import 'package:spotshare/core/theme/app_spacing.dart';
 import 'package:spotshare/features/social/presentation/widgets/rating_summary.dart';
 import 'package:spotshare/features/spot/domain/entities/spot.dart';
 import 'package:spotshare/features/spot/presentation/widgets/category_chip.dart';
+import 'package:spotshare/features/sync/presentation/widgets/pending_sync_badge.dart';
 
 class SpotHeader extends StatelessWidget {
   const SpotHeader({required this.spot, super.key});
@@ -22,11 +22,7 @@ class SpotHeader extends StatelessWidget {
           spacing: spacing.sm,
           children: [
             CategoryChip(category: spot.category),
-            if (spot.isPendingSync)
-              Chip(
-                avatar: const Icon(Icons.sync),
-                label: Text(context.l10n.spotPendingSync),
-              ),
+            PendingSyncBadge(isPending: spot.isPendingSync),
           ],
         ),
         SizedBox(height: spacing.sm),

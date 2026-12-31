@@ -33,7 +33,8 @@ class SpotDetailView extends ConsumerWidget {
         : spot.photoUrls.length;
     final userId = ref.watch(currentUserIdProvider);
     final actions = [
-      if (userId != null && userId == spot.authorId)
+      // Hidden while a write is waiting: one at a time for a given spot.
+      if (userId != null && userId == spot.authorId && !spot.isPendingSync)
         IconButton(
           icon: const Icon(Icons.edit_outlined),
           tooltip: context.l10n.detailEdit,
