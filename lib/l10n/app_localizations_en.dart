@@ -579,4 +579,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAbout => 'About';
+
+  @override
+  String get dashboardMySpots => 'My spots';
+
+  @override
+  String get dashboardFavorites => 'My favourites';
+
+  @override
+  String get dashboardNoSpots => 'You haven\'t shared any spot yet';
+
+  @override
+  String get dashboardNoFavorites => 'No favourites yet';
+
+  @override
+  String get dashboardCreateFirst => 'Share my first spot';
 }

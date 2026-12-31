@@ -472,5 +472,10 @@
   "settingsLanguageSystem": "Langue du téléphone",
   "settingsLanguageFr": "Français",
   "settingsLanguageEn": "Anglais",
-  "settingsAbout": "À propos"
+  "settingsAbout": "À propos",
+  "dashboardMySpots": "Mes spots",
+  "dashboardFavorites": "Mes favoris",
+  "dashboardNoSpots": "Vous n'avez encore partagé aucun spot",
+  "dashboardNoFavorites": "Aucun favori pour l'instant",
+  "dashboardCreateFirst": "Partager mon premier spot"
 }

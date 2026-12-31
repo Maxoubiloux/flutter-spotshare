@@ -1117,6 +1117,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'À propos'**
   String get settingsAbout;
+
+  /// No description provided for @dashboardMySpots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes spots'**
+  String get dashboardMySpots;
+
+  /// No description provided for @dashboardFavorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes favoris'**
+  String get dashboardFavorites;
+
+  /// No description provided for @dashboardNoSpots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous n\'avez encore partagé aucun spot'**
+  String get dashboardNoSpots;
+
+  /// No description provided for @dashboardNoFavorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun favori pour l\'instant'**
+  String get dashboardNoFavorites;
+
+  /// No description provided for @dashboardCreateFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager mon premier spot'**
+  String get dashboardCreateFirst;
 }
 
 class _AppLocalizationsDelegate
