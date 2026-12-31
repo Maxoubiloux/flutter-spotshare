@@ -1,8 +1,7 @@
 import 'package:drift/drift.dart';
+import 'package:spotshare/core/database/pending_op_type.dart';
 
-/// Kinds of writes that can be deferred until the network is back.
-/// Stored by name (`textEnum`), so new values must be appended, never renamed.
-enum PendingOpType { createSpot, updateSpot, toggleLike, addComment, rateSpot }
+export 'package:spotshare/core/database/pending_op_type.dart';
 
 /// Outbox: every user write is saved here first, then replayed in
 /// `createdAt` order by the sync service once online.
