@@ -5,6 +5,8 @@ import 'package:spotshare/core/l10n/l10n_extension.dart';
 import 'package:spotshare/core/router/app_router.dart';
 import 'package:spotshare/core/theme/app_theme.dart';
 import 'package:spotshare/features/profile/presentation/controllers/profile_bootstrapper.dart';
+import 'package:spotshare/features/settings/presentation/controllers/locale_controller.dart';
+import 'package:spotshare/features/settings/presentation/controllers/theme_controller.dart';
 import 'package:spotshare/l10n/app_localizations.dart';
 
 /// Root widget of the application: themes, localizations and the
@@ -23,8 +25,9 @@ class SpotShareApp extends ConsumerWidget {
       onGenerateTitle: (context) => context.l10n.appTitle,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      // Follows the system for now; F12 makes it user-selectable.
-      themeMode: ThemeMode.system,
+      themeMode: ref.watch(themeControllerProvider),
+      // `null` follows the device language.
+      locale: ref.watch(localeControllerProvider),
       localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
     );

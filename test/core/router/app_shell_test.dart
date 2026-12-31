@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spotshare/app.dart';
+import 'package:spotshare/core/di/core_providers.dart';
 import 'package:spotshare/features/auth/domain/entities/app_user.dart';
 import 'package:spotshare/features/auth/presentation/auth_providers.dart';
 import 'package:spotshare/features/auth/presentation/pages/login_page.dart';
@@ -24,9 +26,12 @@ void main() {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(400, 800);
     addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
           authStateProvider.overrideWith((ref) => auth),
           // No Firebase in tests: an empty feed.
           feedProvider.overrideWith((ref) => Stream.value(const [])),
