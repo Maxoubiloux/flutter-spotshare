@@ -549,4 +549,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapOpenSettings => 'Open settings';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'Device language';
+
+  @override
+  String get settingsLanguageFr => 'French';
+
+  @override
+  String get settingsLanguageEn => 'English';
+
+  @override
+  String get settingsAbout => 'About';
 }

@@ -553,4 +553,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mapOpenSettings => 'Ouvrir les réglages';
+
+  @override
+  String get settingsTitle => 'Réglages';
+
+  @override
+  String get settingsTheme => 'Thème';
+
+  @override
+  String get settingsThemeSystem => 'Système';
+
+  @override
+  String get settingsThemeLight => 'Clair';
+
+  @override
+  String get settingsThemeDark => 'Sombre';
+
+  @override
+  String get settingsLanguage => 'Langue';
+
+  @override
+  String get settingsLanguageSystem => 'Langue du téléphone';
+
+  @override
+  String get settingsLanguageFr => 'Français';
+
+  @override
+  String get settingsLanguageEn => 'Anglais';
+
+  @override
+  String get settingsAbout => 'À propos';
 }

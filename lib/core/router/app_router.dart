@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:spotshare/core/router/app_shell.dart';
 import 'package:spotshare/core/router/auth_redirect.dart';
-import 'package:spotshare/core/router/placeholder_page.dart';
 import 'package:spotshare/core/router/router_refresh.dart';
 import 'package:spotshare/core/router/routes.dart';
 import 'package:spotshare/features/auth/presentation/auth_providers.dart';
@@ -14,6 +13,7 @@ import 'package:spotshare/features/feed/presentation/pages/feed_page.dart';
 import 'package:spotshare/features/map/presentation/pages/map_page.dart';
 import 'package:spotshare/features/profile/presentation/pages/edit_profile_page.dart';
 import 'package:spotshare/features/profile/presentation/pages/profile_page.dart';
+import 'package:spotshare/features/settings/presentation/pages/settings_page.dart';
 import 'package:spotshare/features/spot_detail/presentation/pages/fullscreen_gallery_page.dart';
 import 'package:spotshare/features/spot_detail/presentation/pages/spot_detail_page.dart';
 import 'package:spotshare/features/spot_editor/presentation/pages/spot_editor_page.dart';
@@ -38,11 +38,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   });
   return router;
 });
-
-/// Builds a temporary page titled with the route path.
-/// Each ticket replaces its own `_placeholder` with the real page.
-GoRouterWidgetBuilder _placeholder(String title) =>
-    (context, state) => PlaceholderPage(title: title);
 
 final _routes = <RouteBase>[
   // Public routes (F10).
@@ -93,7 +88,10 @@ final _routes = <RouteBase>[
     path: Routes.profileEdit,
     builder: (context, state) => const EditProfilePage(),
   ),
-  GoRoute(path: Routes.settings, builder: _placeholder(Routes.settings)),
+  GoRoute(
+    path: Routes.settings,
+    builder: (context, state) => const SettingsPage(),
+  ),
   // Declared BEFORE `/spot/:id`, otherwise "new" would be read as an id.
   GoRoute(
     path: Routes.spotNew,
