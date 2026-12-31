@@ -1,0 +1,10 @@
+# Release signing. Copy to key.properties (gitignored) and fill in.
+#
+# Create the keystore once, outside the repository:
+#   keytool -genkey -v -keystore <path>/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+#
+# Path with forward slashes, even on Windows.
+storeFile=C:/path/to/upload-keystore.jks
+storePassword=
+keyAlias=upload
+keyPassword=
