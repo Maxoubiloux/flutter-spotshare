@@ -8,17 +8,18 @@ import 'package:spotshare/core/router/routes.dart';
 import 'package:spotshare/core/theme/app_spacing.dart';
 import 'package:spotshare/core/widgets/snackbars.dart';
 import 'package:spotshare/features/auth/presentation/auth_providers.dart';
+import 'package:spotshare/features/profile/presentation/widgets/dashboard/dashboard_tabs.dart';
 import 'package:spotshare/features/profile/presentation/widgets/profile_header.dart';
 
-/// "Profile" tab: header, actions, then the dashboard (F17).
+/// "Profile" tab: header, actions, then the dashboard.
 ///
 /// Watches nothing itself: only [ProfileHeader] rebuilds when the profile
 /// changes.
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
-  /// Keeps the content readable on a tablet.
-  static const maxWidth = 600.0;
+  /// Keeps the header readable on a tablet; the grids use the full width.
+  static const maxHeaderWidth = 600.0;
 
   @override
   Widget build(BuildContext context) {
@@ -34,19 +35,22 @@ class ProfilePage extends StatelessWidget {
           ),
         ],
       ),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: maxWidth),
-          child: const Column(
-            children: [
-              ProfileHeader(),
-              _ProfileActions(),
-              // F17: dashboard tabs
-              Expanded(child: SizedBox.shrink()),
-            ],
+      // The header scrolls away with the grids: in landscape they would
+      // have no height left below it.
+      body: NestedScrollView(
+        headerSliverBuilder: (context, innerBoxIsScrolled) => [
+          SliverToBoxAdapter(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: maxHeaderWidth),
+                child: const Column(
+                  children: [ProfileHeader(), _ProfileActions()],
+                ),
+              ),
+            ),
           ),
-        ),
+        ],
+        body: const DashboardTabs(),
       ),
     );
   }
