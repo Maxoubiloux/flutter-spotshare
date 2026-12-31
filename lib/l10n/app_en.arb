@@ -174,5 +174,8 @@
   "dashboardFavorites": "My favourites",
   "dashboardNoSpots": "You haven't shared any spot yet",
   "dashboardNoFavorites": "No favourites yet",
-  "dashboardCreateFirst": "Share my first spot"
+  "dashboardCreateFirst": "Share my first spot",
+  "shareAction": "Share",
+  "shareMessage": "Check out \"{title}\" on SpotShare: {url}",
+  "shareSubject": "A spot to discover"
 }

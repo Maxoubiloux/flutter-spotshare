@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:spotshare/core/deeplink/deep_link_parser.dart';
 import 'package:spotshare/core/di/core_providers.dart';
 import 'package:spotshare/core/di/firebase_providers.dart';
 import 'package:spotshare/features/auth/presentation/auth_providers.dart';
@@ -8,14 +9,18 @@ import 'package:spotshare/features/social/data/datasources/rating_remote_data_so
 import 'package:spotshare/features/social/data/repositories/comment_repository_impl.dart';
 import 'package:spotshare/features/social/data/repositories/like_repository_impl.dart';
 import 'package:spotshare/features/social/data/repositories/rating_repository_impl.dart';
+import 'package:spotshare/features/social/data/share_service.dart';
 import 'package:spotshare/features/social/domain/entities/comment.dart';
 import 'package:spotshare/features/social/domain/entities/favorite_spot.dart';
 import 'package:spotshare/features/social/domain/entities/review.dart';
 import 'package:spotshare/features/social/domain/repositories/comment_repository.dart';
 import 'package:spotshare/features/social/domain/repositories/like_repository.dart';
 import 'package:spotshare/features/social/domain/repositories/rating_repository.dart';
+import 'package:spotshare/features/social/domain/repositories/share_gateway.dart';
 import 'package:spotshare/features/social/domain/usecases/add_comment.dart';
+import 'package:spotshare/features/social/domain/usecases/build_share_payload.dart';
 import 'package:spotshare/features/social/domain/usecases/rate_spot.dart';
+import 'package:spotshare/features/social/domain/usecases/share_spot.dart';
 import 'package:spotshare/features/social/domain/usecases/toggle_like.dart';
 
 final commentRepositoryProvider = Provider<CommentRepository>(
@@ -74,6 +79,19 @@ final favoritesProvider = StreamProvider.autoDispose<List<FavoriteSpot>>((ref) {
   if (uid == null) return Stream.value(const <FavoriteSpot>[]);
   return ref.watch(likeRepositoryProvider).watchFavorites(uid);
 });
+
+// ---- Native share sheet (F23) ----
+
+final shareGatewayProvider = Provider<ShareGateway>(
+  (ref) => const ShareService(),
+);
+
+final shareSpotProvider = Provider<ShareSpot>(
+  (ref) => ShareSpot(
+    ref.watch(shareGatewayProvider),
+    const BuildSharePayload(host: deepLinkHost),
+  ),
+);
 
 // ---- Ratings / reviews (F16) ----
 

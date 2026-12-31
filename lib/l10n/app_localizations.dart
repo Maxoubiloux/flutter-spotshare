@@ -1147,6 +1147,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Partager mon premier spot'**
   String get dashboardCreateFirst;
+
+  /// No description provided for @shareAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get shareAction;
+
+  /// No description provided for @shareMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Découvre « {title} » sur SpotShare : {url}'**
+  String shareMessage(String title, String url);
+
+  /// No description provided for @shareSubject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un spot à découvrir'**
+  String get shareSubject;
 }
 
 class _AppLocalizationsDelegate

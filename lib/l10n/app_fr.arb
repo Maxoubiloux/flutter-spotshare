@@ -477,5 +477,9 @@
   "dashboardFavorites": "Mes favoris",
   "dashboardNoSpots": "Vous n'avez encore partagé aucun spot",
   "dashboardNoFavorites": "Aucun favori pour l'instant",
-  "dashboardCreateFirst": "Partager mon premier spot"
+  "dashboardCreateFirst": "Partager mon premier spot",
+  "shareAction": "Partager",
+  "shareMessage": "Découvre « {title} » sur SpotShare : {url}",
+  "shareSubject": "Un spot à découvrir",
+  "@shareMessage": {"placeholders": {"title": {"type": "String"}, "url": {"type": "String"}}}
 }

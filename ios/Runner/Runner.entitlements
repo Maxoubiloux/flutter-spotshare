@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- Universal Links. Not linked to the Xcode project yet: the Associated
+     Domains capability needs a paid Apple account, and signing with a free
+     one would fail. With a paid account: Runner > Signing & Capabilities >
+     Code Signing Entitlements = Runner/Runner.entitlements. -->
+<dict>
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:esgi-spotshare.web.app</string>
+	</array>
+</dict>
+</plist>
