@@ -1165,6 +1165,78 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Un spot à découvrir'**
   String get shareSubject;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors ligne — vos actions seront envoyées plus tard'**
+  String get syncOffline;
+
+  /// No description provided for @syncInProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchronisation…'**
+  String get syncInProgress;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 action en attente} other{{count} actions en attente}}'**
+  String syncPending(int count);
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Certaines actions n\'ont pas pu être envoyées'**
+  String get syncFailed;
+
+  /// No description provided for @syncRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get syncRetry;
+
+  /// No description provided for @syncDiscard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abandonner'**
+  String get syncDiscard;
+
+  /// No description provided for @syncDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est synchronisé'**
+  String get syncDone;
+
+  /// No description provided for @syncOpCreateSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Création d\'un spot'**
+  String get syncOpCreateSpot;
+
+  /// No description provided for @syncOpUpdateSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modification d\'un spot'**
+  String get syncOpUpdateSpot;
+
+  /// No description provided for @syncOpLike.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'aime'**
+  String get syncOpLike;
+
+  /// No description provided for @syncOpComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commentaire'**
+  String get syncOpComment;
+
+  /// No description provided for @syncOpRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note'**
+  String get syncOpRating;
 }
 
 class _AppLocalizationsDelegate

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:spotshare/core/l10n/l10n_extension.dart';
 import 'package:spotshare/core/router/routes.dart';
 import 'package:spotshare/core/widgets/responsive_scaffold.dart';
+import 'package:spotshare/features/sync/presentation/widgets/offline_banner.dart';
 
 /// Tab shell around the feed / map / profile branches.
 ///
@@ -42,7 +43,12 @@ class AppShell extends StatelessWidget {
         onPressed: () => context.push(Routes.spotNew),
         child: const Icon(Icons.add),
       ),
-      body: navigationShell,
+      body: Column(
+        children: [
+          const OfflineBanner(),
+          Expanded(child: navigationShell),
+        ],
+      ),
     );
   }
 
