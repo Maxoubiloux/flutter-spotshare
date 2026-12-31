@@ -2,14 +2,14 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ---- Helpers shared by every collection (used by the next tickets) ----
+    // ---- Helpers shared by every collection ----
     function signedIn() { return request.auth != null; }
     function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
-    // True when the client does not try to change `field` on update.
-    function unchanged(field) {
-      return !(field in request.resource.data) || request.resource.data[field] == resource.data[field];
-    }
     function validString(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    // Optional URL: missing, null or a string.
+    function validUrl(data, field) {
+      return data.get(field, null) == null || validString(data[field], 1, 2048);
+    }
 
     // ---- users (F11) and their favourites (F14) ----
     match /users/{uid} {
@@ -65,6 +65,8 @@ service cloud.firestore {
           && data.category in ['cafe', 'viewpoint', 'streetArt', 'restaurant', 'park', 'other']
           && data.tags is list && data.tags.size() <= 10
           && data.address is string
+          && validUrl(data, 'thumbUrl')
+          && data.updatedAt is timestamp
           && data.geo.geopoint is latlng && data.geo.geohash is string
           && data.photoUrls is list
           && data.photoUrls.size() >= 1 && data.photoUrls.size() <= 6;
@@ -77,6 +79,9 @@ service cloud.firestore {
              'videoUrl', 'ratingAvg', 'ratingCount', 'likesCount', 'commentsCount',
              'createdAt', 'updatedAt'])
         && validSpot(request.resource.data)
+        // The type matters: a wrong one would crash every app reading the feed.
+        && request.resource.data.authorName is string
+        && validUrl(request.resource.data, 'videoUrl')
         // Counters can only start at zero: Cloud Functions own them.
         && request.resource.data.ratingAvg == 0 && request.resource.data.ratingCount == 0
         && request.resource.data.likesCount == 0 && request.resource.data.commentsCount == 0
@@ -136,8 +141,6 @@ service cloud.firestore {
         allow delete: if isSelf(resource.data.authorId);
       }
     }
-
-    // ---- Collection blocks are added by later tickets above this line ----
 
     // Deny-all by default: anything not explicitly allowed is refused.
     match /{document=**} { allow read, write: if false; }
