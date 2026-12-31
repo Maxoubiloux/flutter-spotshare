@@ -404,4 +404,149 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get annotationExporting => 'Saving image…';
+
+  @override
+  String get detailNotFound => 'This spot no longer exists';
+
+  @override
+  String get detailTitle => 'Spot details';
+
+  @override
+  String get detailAddress => 'Address';
+
+  @override
+  String get detailTags => 'Tags';
+
+  @override
+  String detailBy(String name) {
+    return 'Shared by $name';
+  }
+
+  @override
+  String detailCreatedOn(String date) {
+    return 'Added on $date';
+  }
+
+  @override
+  String get detailSeeMore => 'See more';
+
+  @override
+  String get detailSeeLess => 'See less';
+
+  @override
+  String get detailEdit => 'Edit';
+
+  @override
+  String detailPhotoLabel(int index, int count) {
+    return 'Photo $index of $count';
+  }
+
+  @override
+  String get detailCloseGallery => 'Close gallery';
+
+  @override
+  String get detailPreviousPhoto => 'Previous photo';
+
+  @override
+  String get detailNextPhoto => 'Next photo';
+
+  @override
+  String get editorCreateTitle => 'New spot';
+
+  @override
+  String get editorEditTitle => 'Edit spot';
+
+  @override
+  String get editorTitle => 'Title';
+
+  @override
+  String get editorDescription => 'Description';
+
+  @override
+  String get editorTags => 'Tags';
+
+  @override
+  String get editorTagsHint => 'Add a tag then press Enter';
+
+  @override
+  String get editorPhotos => 'Photos';
+
+  @override
+  String get editorAnnotateHint => 'Tap a new photo to annotate it';
+
+  @override
+  String get editorLocation => 'Location';
+
+  @override
+  String get editorUseMyPosition => 'Use my position';
+
+  @override
+  String get editorSearchAddress => 'Search an address';
+
+  @override
+  String get editorPublish => 'Publish';
+
+  @override
+  String get editorSaveChanges => 'Save changes';
+
+  @override
+  String get editorPublished => 'Spot saved';
+
+  @override
+  String get editorDelete => 'Delete spot';
+
+  @override
+  String get editorDeleteConfirm => 'Delete this spot permanently?';
+
+  @override
+  String get editorDiscardConfirm => 'Discard changes?';
+
+  @override
+  String get feedEmpty => 'No spots yet';
+
+  @override
+  String get feedAddSpot => 'Add a spot';
+
+  @override
+  String get feedAllCategories => 'All';
+
+  @override
+  String get feedOpenDetail => 'View spot';
+
+  @override
+  String get feedVideoLabel => 'Spot video';
+
+  @override
+  String get mapTitle => 'Map';
+
+  @override
+  String mapRadius(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get mapMyLocation => 'My location';
+
+  @override
+  String get mapNoSpots => 'No spots within this radius';
+
+  @override
+  String mapDistance(String km) {
+    return '$km km away';
+  }
+
+  @override
+  String get mapViewSpot => 'View spot';
+
+  @override
+  String get mapShowList => 'List';
+
+  @override
+  String get mapShowMap => 'Map';
+
+  @override
+  String get mapLocationDenied => 'Location unavailable: map centred on Paris';
+
+  @override
+  String get mapOpenSettings => 'Open settings';
 }

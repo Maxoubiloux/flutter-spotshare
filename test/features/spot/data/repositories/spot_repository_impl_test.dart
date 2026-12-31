@@ -9,15 +9,23 @@ import 'package:mocktail/mocktail.dart';
 import 'package:spotshare/core/database/app_database.dart';
 import 'package:spotshare/core/error/result.dart';
 import 'package:spotshare/core/utils/geo.dart';
+import 'package:spotshare/features/media/domain/repositories/media_repository.dart';
+import 'package:spotshare/features/media/domain/repositories/photo_upload_repository.dart';
+import 'package:spotshare/features/media/domain/usecases/prepare_photos_for_upload.dart';
 import 'package:spotshare/features/spot/data/datasources/spot_remote_data_source.dart';
 import 'package:spotshare/features/spot/data/mappers/spot_mapper.dart';
 import 'package:spotshare/features/spot/data/repositories/spot_repository_impl.dart';
 import 'package:spotshare/features/spot/domain/entities/spot.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../../helpers/fixtures.dart';
 import '../../../../helpers/mocks.dart';
 
 class _MockRemote extends Mock implements SpotRemoteDataSource {}
+
+class _MockMedia extends Mock implements MediaRepository {}
+
+class _MockUploads extends Mock implements PhotoUploadRepository {}
 
 void main() {
   late AppDatabase db;
@@ -38,6 +46,11 @@ void main() {
         local: db.spotDao,
         connectivity: connectivity,
         clock: () => fixedNow,
+        // Writing is covered by spot_repository_impl_write_test.dart.
+        preparePhotos: PreparePhotosForUpload(_MockMedia()),
+        uploads: _MockUploads(),
+        uuid: const Uuid(),
+        currentAuthor: () => null,
       );
 
   /// Puts a spot in the local cache only.
@@ -120,6 +133,34 @@ void main() {
         emitsThrough(fakeSpot.title),
       );
     });
+
+    test(
+      'keeps the cached spot and local photos when Firestore is offline',
+      () async {
+        final local = fakeSpot.copyWith(
+          photoUrls: [],
+          localPhotoPaths: ['/tmp/cached-spot-photo.jpg'],
+        );
+        await cache(local);
+        final remote = _MockRemote();
+        when(() => remote.watchById(local.id)).thenAnswer(
+          (_) => Stream.error(
+            FirebaseException(plugin: 'firestore', code: 'unavailable'),
+          ),
+        );
+        final events = <Spot?>[];
+        final errors = <Object>[];
+        final subscription = repository(remote: remote)
+            .watchSpot(local.id)
+            .listen(events.add, onError: errors.add);
+        await pumpEventQueue();
+        await subscription.cancel();
+
+        expect(events.single?.title, local.title);
+        expect(events.single?.localPhotoPaths, local.localPhotoPaths);
+        expect(errors, isEmpty);
+      },
+    );
 
     test('removes a cached spot deleted on the server', () async {
       await cache(fakeSpot);

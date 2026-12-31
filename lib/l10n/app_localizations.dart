@@ -787,6 +787,276 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Enregistrement de l\'image…'**
   String get annotationExporting;
+
+  /// No description provided for @detailNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce spot n’existe plus'**
+  String get detailNotFound;
+
+  /// No description provided for @detailTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiche spot'**
+  String get detailTitle;
+
+  /// No description provided for @detailAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse'**
+  String get detailAddress;
+
+  /// No description provided for @detailTags.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tags'**
+  String get detailTags;
+
+  /// No description provided for @detailBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partagé par {name}'**
+  String detailBy(String name);
+
+  /// No description provided for @detailCreatedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté le {date}'**
+  String detailCreatedOn(String date);
+
+  /// No description provided for @detailSeeMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir plus'**
+  String get detailSeeMore;
+
+  /// No description provided for @detailSeeLess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir moins'**
+  String get detailSeeLess;
+
+  /// No description provided for @detailEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get detailEdit;
+
+  /// No description provided for @detailPhotoLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo {index} sur {count}'**
+  String detailPhotoLabel(int index, int count);
+
+  /// No description provided for @detailCloseGallery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer la galerie'**
+  String get detailCloseGallery;
+
+  /// No description provided for @detailPreviousPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo précédente'**
+  String get detailPreviousPhoto;
+
+  /// No description provided for @detailNextPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo suivante'**
+  String get detailNextPhoto;
+
+  /// No description provided for @editorCreateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau spot'**
+  String get editorCreateTitle;
+
+  /// No description provided for @editorEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le spot'**
+  String get editorEditTitle;
+
+  /// No description provided for @editorTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get editorTitle;
+
+  /// No description provided for @editorDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get editorDescription;
+
+  /// No description provided for @editorTags.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tags'**
+  String get editorTags;
+
+  /// No description provided for @editorTagsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un tag puis Entrée'**
+  String get editorTagsHint;
+
+  /// No description provided for @editorPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos'**
+  String get editorPhotos;
+
+  /// No description provided for @editorAnnotateHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez une nouvelle photo pour l’annoter'**
+  String get editorAnnotateHint;
+
+  /// No description provided for @editorLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Localisation'**
+  String get editorLocation;
+
+  /// No description provided for @editorUseMyPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser ma position'**
+  String get editorUseMyPosition;
+
+  /// No description provided for @editorSearchAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une adresse'**
+  String get editorSearchAddress;
+
+  /// No description provided for @editorPublish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier'**
+  String get editorPublish;
+
+  /// No description provided for @editorSaveChanges.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer les modifications'**
+  String get editorSaveChanges;
+
+  /// No description provided for @editorPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spot enregistré'**
+  String get editorPublished;
+
+  /// No description provided for @editorDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le spot'**
+  String get editorDelete;
+
+  /// No description provided for @editorDeleteConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer définitivement ce spot ?'**
+  String get editorDeleteConfirm;
+
+  /// No description provided for @editorDiscardConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abandonner les modifications ?'**
+  String get editorDiscardConfirm;
+
+  /// No description provided for @feedEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun spot pour l’instant'**
+  String get feedEmpty;
+
+  /// No description provided for @feedAddSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un spot'**
+  String get feedAddSpot;
+
+  /// No description provided for @feedAllCategories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get feedAllCategories;
+
+  /// No description provided for @feedOpenDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le spot'**
+  String get feedOpenDetail;
+
+  /// No description provided for @feedVideoLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo du spot'**
+  String get feedVideoLabel;
+
+  /// No description provided for @mapTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte'**
+  String get mapTitle;
+
+  /// No description provided for @mapRadius.
+  ///
+  /// In fr, this message translates to:
+  /// **'{km} km'**
+  String mapRadius(int km);
+
+  /// No description provided for @mapMyLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma position'**
+  String get mapMyLocation;
+
+  /// No description provided for @mapNoSpots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun spot dans ce rayon'**
+  String get mapNoSpots;
+
+  /// No description provided for @mapDistance.
+  ///
+  /// In fr, this message translates to:
+  /// **'à {km} km'**
+  String mapDistance(String km);
+
+  /// No description provided for @mapViewSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le spot'**
+  String get mapViewSpot;
+
+  /// No description provided for @mapShowList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liste'**
+  String get mapShowList;
+
+  /// No description provided for @mapShowMap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte'**
+  String get mapShowMap;
+
+  /// No description provided for @mapLocationDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position indisponible : la carte est centrée sur Paris'**
+  String get mapLocationDenied;
+
+  /// No description provided for @mapOpenSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les réglages'**
+  String get mapOpenSettings;
 }
 
 class _AppLocalizationsDelegate

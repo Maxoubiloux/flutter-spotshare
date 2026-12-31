@@ -391,5 +391,76 @@
   "annotationExporting": "Enregistrement de l'image…",
   "@annotationExporting": {
     "description": "Shown while the annotated photo is saved."
-  }
+  },
+  "detailNotFound": "Ce spot n’existe plus",
+  "detailTitle": "Fiche spot",
+  "detailAddress": "Adresse",
+  "detailTags": "Tags",
+  "detailBy": "Partagé par {name}",
+  "detailCreatedOn": "Ajouté le {date}",
+  "detailSeeMore": "Voir plus",
+  "detailSeeLess": "Voir moins",
+  "@detailBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@detailCreatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "detailEdit": "Modifier",
+  "detailPhotoLabel": "Photo {index} sur {count}",
+  "detailCloseGallery": "Fermer la galerie",
+  "detailPreviousPhoto": "Photo précédente",
+  "detailNextPhoto": "Photo suivante",
+  "@detailPhotoLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editorCreateTitle": "Nouveau spot",
+  "editorEditTitle": "Modifier le spot",
+  "editorTitle": "Titre",
+  "editorDescription": "Description",
+  "editorTags": "Tags",
+  "editorTagsHint": "Ajouter un tag puis Entrée",
+  "editorPhotos": "Photos",
+  "editorAnnotateHint": "Touchez une nouvelle photo pour l’annoter",
+  "editorLocation": "Localisation",
+  "editorUseMyPosition": "Utiliser ma position",
+  "editorSearchAddress": "Rechercher une adresse",
+  "editorPublish": "Publier",
+  "editorSaveChanges": "Enregistrer les modifications",
+  "editorPublished": "Spot enregistré",
+  "editorDelete": "Supprimer le spot",
+  "editorDeleteConfirm": "Supprimer définitivement ce spot ?",
+  "editorDiscardConfirm": "Abandonner les modifications ?",
+  "feedEmpty": "Aucun spot pour l’instant",
+  "feedAddSpot": "Ajouter un spot",
+  "feedAllCategories": "Tout",
+  "feedOpenDetail": "Voir le spot",
+  "feedVideoLabel": "Vidéo du spot",
+  "mapTitle": "Carte",
+  "mapRadius": "{km} km",
+  "mapMyLocation": "Ma position",
+  "mapNoSpots": "Aucun spot dans ce rayon",
+  "mapDistance": "à {km} km",
+  "mapViewSpot": "Voir le spot",
+  "mapShowList": "Liste",
+  "mapShowMap": "Carte",
+  "mapLocationDenied": "Position indisponible : la carte est centrée sur Paris",
+  "mapOpenSettings": "Ouvrir les réglages",
+  "@mapRadius": {"placeholders": {"km": {"type": "int"}}},
+  "@mapDistance": {"placeholders": {"km": {"type": "String"}}}
 }

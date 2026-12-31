@@ -70,6 +70,19 @@ class SpotRemoteDataSource {
     return [for (final s in snapshots) ?s.data()];
   }
 
+  /// One read, without listening: `null` if the spot does not exist.
+  Future<SpotDto?> fetchById(String id) async =>
+      (await _spots.doc(id).get()).data();
+
+  // Writes use the raw collection: `FieldValue.serverTimestamp()` is not a
+  // value a typed [SpotDto] can hold.
+
+  Future<void> create(String id, Map<String, dynamic> data) =>
+      _db.collection('spots').doc(id).set(data);
+
+  Future<void> update(String id, Map<String, dynamic> data) =>
+      _db.collection('spots').doc(id).update(data);
+
   Future<void> delete(String id) => _spots.doc(id).delete();
 
   static List<SpotDto> _dtos(QuerySnapshot<SpotDto> snapshot) => [

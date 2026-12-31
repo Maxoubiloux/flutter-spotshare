@@ -10,8 +10,13 @@ import 'package:spotshare/features/auth/presentation/auth_providers.dart';
 import 'package:spotshare/features/auth/presentation/pages/forgot_password_page.dart';
 import 'package:spotshare/features/auth/presentation/pages/login_page.dart';
 import 'package:spotshare/features/auth/presentation/pages/register_page.dart';
+import 'package:spotshare/features/feed/presentation/pages/feed_page.dart';
+import 'package:spotshare/features/map/presentation/pages/map_page.dart';
 import 'package:spotshare/features/profile/presentation/pages/edit_profile_page.dart';
 import 'package:spotshare/features/profile/presentation/pages/profile_page.dart';
+import 'package:spotshare/features/spot_detail/presentation/pages/fullscreen_gallery_page.dart';
+import 'package:spotshare/features/spot_detail/presentation/pages/spot_detail_page.dart';
+import 'package:spotshare/features/spot_editor/presentation/pages/spot_editor_page.dart';
 
 /// The application router.
 ///
@@ -58,11 +63,19 @@ final _routes = <RouteBase>[
     branches: [
       StatefulShellBranch(
         routes: [
-          GoRoute(path: Routes.feed, builder: _placeholder(Routes.feed)),
+          GoRoute(
+            path: Routes.feed,
+            builder: (context, state) => const FeedPage(),
+          ),
         ],
       ),
       StatefulShellBranch(
-        routes: [GoRoute(path: Routes.map, builder: _placeholder(Routes.map))],
+        routes: [
+          GoRoute(
+            path: Routes.map,
+            builder: (context, state) => const MapPage(),
+          ),
+        ],
       ),
       StatefulShellBranch(
         routes: [
@@ -82,17 +95,24 @@ final _routes = <RouteBase>[
   ),
   GoRoute(path: Routes.settings, builder: _placeholder(Routes.settings)),
   // Declared BEFORE `/spot/:id`, otherwise "new" would be read as an id.
-  GoRoute(path: Routes.spotNew, builder: _placeholder(Routes.spotNew)),
+  GoRoute(
+    path: Routes.spotNew,
+    builder: (context, state) => const SpotEditorPage(),
+  ),
   GoRoute(
     path: Routes.spotPattern,
-    builder: (context, state) =>
-        PlaceholderPage(title: Routes.spot(state.pathParameters['id']!)),
+    builder: (context, state) {
+      final extra = state.extra;
+      return SpotDetailPage(
+        spotId: state.pathParameters['id']!,
+        heroSource: extra is String ? extra : 'feed',
+      );
+    },
     routes: [
       GoRoute(
         path: Routes.spotEditSegment,
-        builder: (context, state) => PlaceholderPage(
-          title: Routes.spotEdit(state.pathParameters['id']!),
-        ),
+        builder: (context, state) =>
+            SpotEditorPage(spotId: state.pathParameters['id']),
       ),
       GoRoute(
         path: Routes.spotGallerySegment,
@@ -100,10 +120,15 @@ final _routes = <RouteBase>[
         pageBuilder: (context, state) {
           final id = state.pathParameters['id']!;
           final index = int.tryParse(state.uri.queryParameters['i'] ?? '') ?? 0;
+          final extra = state.extra;
           return MaterialPage(
             key: state.pageKey,
             fullscreenDialog: true,
-            child: PlaceholderPage(title: Routes.spotGallery(id, index)),
+            child: FullscreenGalleryPage(
+              spotId: id,
+              initialIndex: index,
+              heroSource: extra is String ? extra : 'feed',
+            ),
           );
         },
       ),
