@@ -76,11 +76,6 @@ class _ProfileActions extends StatelessWidget {
             icon: const Icon(Icons.edit_outlined),
             label: Text(l10n.profileEdit),
           ),
-          OutlinedButton.icon(
-            onPressed: () => context.push(Routes.settings),
-            icon: const Icon(Icons.settings_outlined),
-            label: Text(l10n.profileSettings),
-          ),
           const _SignOutButton(),
         ],
       ),
