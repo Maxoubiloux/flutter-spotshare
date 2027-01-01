@@ -106,6 +106,24 @@ void main() {
     expect(thumb.width, 400);
   });
 
+  test('finds a photo again after the app folder has moved', () async {
+    when(() => picker.pickImage(any()))
+        .thenAnswer((_) async => XFile(tempPhoto(800, 600)));
+    final photo =
+        (await repository.pick(PhotoSource.camera) as Success).value
+            as LocalPhoto;
+    final stale = p.join(
+      root.path,
+      'previous',
+      'pending_photos',
+      p.basename(photo.path),
+    );
+
+    final compressed = await repository.compress(photo.copyWith(path: stale));
+
+    expect((compressed as Success<LocalPhoto>).value.path, photo.path);
+  });
+
   test('deleteLocal also removes the thumbnail', () async {
     when(() => picker.pickImage(any()))
         .thenAnswer((_) async => XFile(tempPhoto(800, 600)));
