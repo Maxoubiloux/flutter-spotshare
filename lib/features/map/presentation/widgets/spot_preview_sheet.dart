@@ -27,6 +27,8 @@ class SpotPreviewSheet extends StatelessWidget {
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
+      // Above the shell: its '+' button would cover the sheet.
+      useRootNavigator: true,
       builder: (_) => SpotPreviewSheet(spot: spot, center: center),
     );
     if ((open ?? false) && context.mounted) {
