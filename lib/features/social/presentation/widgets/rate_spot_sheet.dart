@@ -22,6 +22,8 @@ class RateSpotSheet extends ConsumerStatefulWidget {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      // Above the shell: its '+' button would cover the sheet.
+      useRootNavigator: true,
       useSafeArea: true,
       showDragHandle: true,
       builder: (context) => RateSpotSheet(spotId: spotId),

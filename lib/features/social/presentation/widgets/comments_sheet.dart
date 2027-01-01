@@ -12,6 +12,8 @@ class CommentsSheet extends StatelessWidget {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      // Above the shell: its '+' button would cover the sheet.
+      useRootNavigator: true,
       useSafeArea: true,
       showDragHandle: true,
       builder: (context) => CommentsSheet(spotId: spotId),

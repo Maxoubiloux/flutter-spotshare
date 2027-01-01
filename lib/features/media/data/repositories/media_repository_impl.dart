@@ -68,8 +68,9 @@ class MediaRepositoryImpl implements MediaRepository {
 
   @override
   Future<Result<LocalPhoto>> compress(LocalPhoto photo) => _guard(() async {
-    final (width, height) = await _codec.compress(photo.path);
-    return photo.copyWith(width: width, height: height);
+    final path = await _files.resolve(photo.path);
+    final (width, height) = await _codec.compress(path);
+    return photo.copyWith(path: path, width: width, height: height);
   });
 
   @override
@@ -81,7 +82,8 @@ class MediaRepositoryImpl implements MediaRepository {
 
   /// Deletes the photo and its thumbnail, if one was built.
   @override
-  Future<void> deleteLocal(String path) async {
+  Future<void> deleteLocal(String storedPath) async {
+    final path = await _files.resolve(storedPath);
     await _files.delete(path);
     await _files.delete(_files.sibling(path, '_thumb'));
   }

@@ -86,4 +86,33 @@ void main() {
       isEmpty,
     );
   });
+
+  testWidgets('covers the floating button of the shell', (tester) async {
+    await tester.pumpApp(
+      Scaffold(
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {},
+          child: const Icon(Icons.add),
+        ),
+        // Like a tab of the shell: its own navigator under the button.
+        body: Navigator(
+          onGenerateRoute: (_) => MaterialPageRoute<void>(
+            builder: (context) => TextButton(
+              onPressed: () => CommentsSheet.show(context, 'spot-1'),
+              child: const Text('Ouvrir'),
+            ),
+          ),
+        ),
+      ),
+      overrides: [
+        authStateProvider.overrideWithValue(const AsyncData(null)),
+        commentsProvider('spot-1').overrideWith((ref) => Stream.value([])),
+      ],
+    );
+
+    await tester.tap(find.text('Ouvrir'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(FloatingActionButton).hitTestable(), findsNothing);
+  });
 }

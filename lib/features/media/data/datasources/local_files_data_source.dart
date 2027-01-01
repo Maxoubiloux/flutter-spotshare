@@ -40,6 +40,14 @@ class LocalFilesDataSource {
     return file.path;
   }
 
+  /// Where a stored photo is now. iOS moves the app folder at each update, so
+  /// a path saved in the outbox may point to the previous location.
+  Future<String> resolve(String path) async {
+    if (File(path).existsSync()) return path;
+    final folder = await _folder();
+    return p.join(folder.path, p.basename(path));
+  }
+
   /// Path of a sibling file, e.g. the thumbnail of a photo.
   String sibling(String path, String suffix) =>
       p.join(p.dirname(path), '${p.basenameWithoutExtension(path)}$suffix.jpg');
