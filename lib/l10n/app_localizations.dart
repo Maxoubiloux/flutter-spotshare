@@ -1057,6 +1057,186 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ouvrir les réglages'**
   String get mapOpenSettings;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Système'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clair'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sombre'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageSystem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue du téléphone'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsLanguageFr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Français'**
+  String get settingsLanguageFr;
+
+  /// No description provided for @settingsLanguageEn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Anglais'**
+  String get settingsLanguageEn;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In fr, this message translates to:
+  /// **'À propos'**
+  String get settingsAbout;
+
+  /// No description provided for @dashboardMySpots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes spots'**
+  String get dashboardMySpots;
+
+  /// No description provided for @dashboardFavorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes favoris'**
+  String get dashboardFavorites;
+
+  /// No description provided for @dashboardNoSpots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous n\'avez encore partagé aucun spot'**
+  String get dashboardNoSpots;
+
+  /// No description provided for @dashboardNoFavorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun favori pour l\'instant'**
+  String get dashboardNoFavorites;
+
+  /// No description provided for @dashboardCreateFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager mon premier spot'**
+  String get dashboardCreateFirst;
+
+  /// No description provided for @shareAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager'**
+  String get shareAction;
+
+  /// No description provided for @shareMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Découvre « {title} » sur SpotShare : {url}'**
+  String shareMessage(String title, String url);
+
+  /// No description provided for @shareSubject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un spot à découvrir'**
+  String get shareSubject;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors ligne — vos actions seront envoyées plus tard'**
+  String get syncOffline;
+
+  /// No description provided for @syncInProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchronisation…'**
+  String get syncInProgress;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 action en attente} other{{count} actions en attente}}'**
+  String syncPending(int count);
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Certaines actions n\'ont pas pu être envoyées'**
+  String get syncFailed;
+
+  /// No description provided for @syncRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get syncRetry;
+
+  /// No description provided for @syncDiscard.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abandonner'**
+  String get syncDiscard;
+
+  /// No description provided for @syncDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est synchronisé'**
+  String get syncDone;
+
+  /// No description provided for @syncOpCreateSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Création d\'un spot'**
+  String get syncOpCreateSpot;
+
+  /// No description provided for @syncOpUpdateSpot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modification d\'un spot'**
+  String get syncOpUpdateSpot;
+
+  /// No description provided for @syncOpLike.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'aime'**
+  String get syncOpLike;
+
+  /// No description provided for @syncOpComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commentaire'**
+  String get syncOpComment;
+
+  /// No description provided for @syncOpRating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note'**
+  String get syncOpRating;
 }
 
 class _AppLocalizationsDelegate

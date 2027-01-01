@@ -13,43 +13,38 @@ class OutboxDao extends DatabaseAccessor<AppDatabase> with _$OutboxDaoMixin {
   Future<void> enqueue(PendingOpsTableCompanion op) =>
       into(pendingOpsTable).insert(op);
 
-  /// Ops ready to run at [now] (never failed, or backoff delay elapsed),
-  /// oldest first so that writes are replayed in the order the user made them.
-  Future<List<PendingOpRow>> nextBatch(DateTime now) {
-    return (select(pendingOpsTable)
-          ..where(
-            (o) =>
-                o.nextAttemptAt.isNull() |
-                o.nextAttemptAt.isSmallerOrEqualValue(now),
-          )
-          ..orderBy([(o) => OrderingTerm.asc(o.createdAt)]))
-        .get();
-  }
+  Future<List<PendingOpRow>> getAll() => _oldestFirst().get();
 
-  /// Number of ops still waiting, for the "pending sync" indicator.
-  Stream<int> watchPendingCount() {
-    final count = countAll();
-    return (selectOnly(
-      pendingOpsTable,
-    )..addColumns([count])).map((row) => row.read(count)!).watchSingle();
-  }
+  Stream<List<PendingOpRow>> watchAll() => _oldestFirst().watch();
+
+  /// The order in which the user acted. Dates are stored in seconds: within
+  /// the same second (like then unlike), the insertion order (`rowid`)
+  /// decides.
+  SimpleSelectStatement<$PendingOpsTableTable, PendingOpRow> _oldestFirst() =>
+      select(pendingOpsTable)..orderBy([
+        (o) => OrderingTerm.asc(o.createdAt),
+        (o) => OrderingTerm.asc(o.rowId),
+      ]);
 
   Future<void> remove(String id) =>
       (delete(pendingOpsTable)..where((o) => o.id.equals(id))).go();
 
-  /// Records a failed attempt: increments `attempts` in SQL and schedules
-  /// the next try at [nextAttemptAt].
-  Future<void> markFailed(
+  /// Saves the outcome of a try. Without [nextAttemptAt], it can run now.
+  Future<void> setAttempt(
     String id, {
-    required String error,
-    required DateTime nextAttemptAt,
-  }) {
-    return (update(pendingOpsTable)..where((o) => o.id.equals(id))).write(
-      PendingOpsTableCompanion.custom(
-        attempts: pendingOpsTable.attempts + const Constant(1),
-        lastError: Variable(error),
-        nextAttemptAt: Variable(nextAttemptAt),
-      ),
-    );
-  }
+    required int attempts,
+    String? error,
+    DateTime? nextAttemptAt,
+  }) => (update(pendingOpsTable)..where((o) => o.id.equals(id))).write(
+    PendingOpsTableCompanion(
+      attempts: Value(attempts),
+      lastError: Value(error),
+      nextAttemptAt: Value(nextAttemptAt),
+    ),
+  );
+
+  /// Makes every op ready to run now.
+  Future<void> clearDelays() =>
+      update(pendingOpsTable)
+          .write(const PendingOpsTableCompanion(nextAttemptAt: Value(null)));
 }

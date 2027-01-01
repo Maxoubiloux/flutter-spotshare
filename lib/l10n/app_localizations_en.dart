@@ -549,4 +549,104 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapOpenSettings => 'Open settings';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'Device language';
+
+  @override
+  String get settingsLanguageFr => 'French';
+
+  @override
+  String get settingsLanguageEn => 'English';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get dashboardMySpots => 'My spots';
+
+  @override
+  String get dashboardFavorites => 'My favourites';
+
+  @override
+  String get dashboardNoSpots => 'You haven\'t shared any spot yet';
+
+  @override
+  String get dashboardNoFavorites => 'No favourites yet';
+
+  @override
+  String get dashboardCreateFirst => 'Share my first spot';
+
+  @override
+  String get shareAction => 'Share';
+
+  @override
+  String shareMessage(String title, String url) {
+    return 'Check out \"$title\" on SpotShare: $url';
+  }
+
+  @override
+  String get shareSubject => 'A spot to discover';
+
+  @override
+  String get syncOffline => 'Offline — your actions will be sent later';
+
+  @override
+  String get syncInProgress => 'Syncing…';
+
+  @override
+  String syncPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pending actions',
+      one: '1 pending action',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncFailed => 'Some actions could not be sent';
+
+  @override
+  String get syncRetry => 'Retry';
+
+  @override
+  String get syncDiscard => 'Discard';
+
+  @override
+  String get syncDone => 'Everything is synced';
+
+  @override
+  String get syncOpCreateSpot => 'New spot';
+
+  @override
+  String get syncOpUpdateSpot => 'Spot edition';
+
+  @override
+  String get syncOpLike => 'Like';
+
+  @override
+  String get syncOpComment => 'Comment';
+
+  @override
+  String get syncOpRating => 'Rating';
 }

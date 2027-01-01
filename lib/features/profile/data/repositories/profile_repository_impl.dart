@@ -52,6 +52,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
     String? bio,
     String? avatarUrl,
     String? locale,
+    bool clearLocale = false,
     AppThemePreference? themeMode,
   }) {
     // Only the given fields are sent: the rules check the changed keys.
@@ -62,6 +63,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
       'bio': ?bio,
       'avatarUrl': ?avatarUrl,
       'locale': ?locale,
+      if (clearLocale) 'locale': null,
       'themeMode': ?themeMode?.name,
     };
     if (fields.isEmpty) return Future.value(const Success<void>(null));

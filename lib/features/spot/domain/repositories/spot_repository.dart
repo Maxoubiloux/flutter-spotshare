@@ -23,10 +23,18 @@ abstract interface class SpotRepository {
     required double radiusKm,
   });
 
+  /// Saved on the device at once, then sent when the network allows it.
   Future<Result<Spot>> create(SpotDraft draft);
 
   /// Edits the spot whose id is `draft.id`.
   Future<Result<Spot>> update(SpotDraft draft);
 
   Future<Result<void>> delete(String id);
+
+  /// Undoes a creation ([neverPublished]) or an edition refused by the
+  /// server. Returns the local photos that are no longer used.
+  Future<List<String>> discardLocalChanges(
+    String id, {
+    required bool neverPublished,
+  });
 }

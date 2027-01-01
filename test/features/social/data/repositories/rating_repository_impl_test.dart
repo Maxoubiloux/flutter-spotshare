@@ -1,10 +1,14 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:drift/native.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:spotshare/core/database/app_database.dart';
 import 'package:spotshare/core/error/result.dart';
 import 'package:spotshare/features/social/data/datasources/rating_remote_data_source.dart';
 import 'package:spotshare/features/social/data/repositories/rating_repository_impl.dart';
 import 'package:spotshare/features/social/domain/entities/review.dart';
+
+import '../../../../helpers/sync_helpers.dart';
 
 void main() {
   const spotId = 'spot-1';
@@ -27,9 +31,17 @@ void main() {
     createdAt: at ?? now,
   );
 
+  late AppDatabase db;
+
+  tearDown(() => db.close());
+
   setUp(() {
+    db = AppDatabase(NativeDatabase.memory());
     firestore = FakeFirebaseFirestore();
-    repository = RatingRepositoryImpl(RatingRemoteDataSource(firestore));
+    repository = RatingRepositoryImpl(
+      RatingRemoteDataSource(firestore),
+      testWriter(db, uid: 'user-1'),
+    );
   });
 
   test('rate writes ratings/{uid}', () async {

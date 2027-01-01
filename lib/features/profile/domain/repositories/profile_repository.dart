@@ -14,12 +14,14 @@ abstract interface class ProfileRepository {
   Future<Result<void>> ensureProfile(AppUser user);
 
   /// Updates the given fields; a `null` argument leaves the field unchanged.
+  /// [clearLocale] resets the language to "follow the device".
   Future<Result<void>> updateProfile(
     String uid, {
     String? displayName,
     String? bio,
     String? avatarUrl,
     String? locale,
+    bool clearLocale = false,
     AppThemePreference? themeMode,
   });
 

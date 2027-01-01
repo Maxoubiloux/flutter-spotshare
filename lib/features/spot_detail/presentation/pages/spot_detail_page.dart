@@ -4,6 +4,7 @@ import 'package:spotshare/core/l10n/l10n_extension.dart';
 import 'package:spotshare/core/widgets/app_empty_state.dart';
 import 'package:spotshare/core/widgets/app_error_view.dart';
 import 'package:spotshare/core/widgets/app_loader.dart';
+import 'package:spotshare/core/widgets/back_or_feed_button.dart';
 import 'package:spotshare/features/spot/presentation/spot_providers.dart';
 import 'package:spotshare/features/spot_detail/presentation/widgets/spot_detail_view.dart';
 
@@ -68,7 +69,10 @@ class _SpotDetailMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(context.l10n.detailTitle)),
+    appBar: AppBar(
+      leading: const BackOrFeedButton(),
+      title: Text(context.l10n.detailTitle),
+    ),
     body: SafeArea(child: child),
   );
 }

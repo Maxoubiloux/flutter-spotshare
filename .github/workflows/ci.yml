@@ -3,9 +3,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, develop]
   push:
-    branches: [main]
+    branches: [main, develop]
 
 # A new push on the same PR cancels the run still in progress.
 concurrency:
@@ -87,3 +87,31 @@ jobs:
 
       - name: Test
         run: npm test
+
+  rules:
+    name: Security rules (Firestore, Storage)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: rules-test/package-lock.json
+
+      # Required by the Firestore emulator.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: rules-test
+
+      - name: Test the rules on the emulators
+        run: >
+          npx --yes firebase-tools@15 emulators:exec --project demo-spotshare
+          --only firestore,storage "npm --prefix rules-test test"

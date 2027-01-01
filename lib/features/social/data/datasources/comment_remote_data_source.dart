@@ -20,6 +20,13 @@ class CommentRemoteDataSource {
         );
   }
 
+  /// Read on the server, never from the Firestore cache.
+  Future<bool> exists(String spotId, String commentId) async =>
+      (await _comments(spotId)
+              .doc(commentId)
+              .get(const GetOptions(source: Source.server)))
+          .exists;
+
   Future<void> addComment(String spotId, CommentDto comment) {
     return _comments(spotId).doc(comment.id).set(comment.toFirestore());
   }

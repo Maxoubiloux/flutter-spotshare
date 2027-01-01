@@ -3,6 +3,7 @@ import 'package:spotshare/core/theme/app_spacing.dart';
 import 'package:spotshare/features/social/presentation/widgets/rating_stars.dart';
 import 'package:spotshare/features/spot/domain/entities/spot.dart';
 import 'package:spotshare/features/spot/presentation/widgets/category_chip.dart';
+import 'package:spotshare/features/sync/presentation/widgets/pending_sync_badge.dart';
 
 /// Title, category, rating and address over the photo.
 class FeedInfoOverlay extends StatelessWidget {
@@ -25,7 +26,14 @@ class FeedInfoOverlay extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: text.headlineSmall?.copyWith(color: Colors.white),
           ),
-          CategoryChip(category: spot.category),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: context.spacing.sm,
+            children: [
+              CategoryChip(category: spot.category),
+              PendingSyncBadge(isPending: spot.isPendingSync),
+            ],
+          ),
           if (spot.ratingCount > 0) RatingStars(value: spot.ratingAvg),
           Text(
             spot.address,

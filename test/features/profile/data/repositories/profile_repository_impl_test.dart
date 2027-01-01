@@ -106,6 +106,14 @@ void main() {
     });
   });
 
+  test('updateProfile can reset the language to the device one', () async {
+    await userDoc('u1').set({'displayName': 'Alice', 'locale': 'en'});
+
+    await repository.updateProfile('u1', clearLocale: true);
+
+    expect((await userDoc('u1').get()).data()!['locale'], isNull);
+  });
+
   test('uploadAvatar maps a Storage refusal to PermissionFailure', () async {
     when(() => avatars.upload('u1', '/tmp/a.jpg')).thenThrow(
       FirebaseException(plugin: 'firebase_storage', code: 'unauthorized'),

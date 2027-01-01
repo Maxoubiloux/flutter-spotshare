@@ -10,6 +10,7 @@ import 'package:spotshare/features/spot/presentation/spot_providers.dart';
 import 'package:spotshare/features/spot/presentation/widgets/spot_image.dart';
 import 'package:spotshare/features/spot_detail/presentation/pages/fullscreen_gallery_page.dart';
 
+import '../../../../helpers/app_overrides.dart';
 import '../../../../helpers/fixtures.dart';
 import '../../../../helpers/pump_app.dart';
 
@@ -61,8 +62,10 @@ void main() {
     (tester) async {
       const paths = ['/test-only/first.jpg', '/test-only/second.jpg'];
       final spot = fakeSpot.copyWith(photoUrls: [], localPhotoPaths: paths);
+      final app = await appOverrides();
       final container = ProviderContainer.test(
         overrides: [
+          ...app,
           authStateProvider.overrideWithValue(AsyncData(fakeUser)),
           spotProvider(spot.id).overrideWithValue(AsyncData(spot)),
           reviewsProvider(spot.id).overrideWithValue(const AsyncData([])),
